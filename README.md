@@ -4,7 +4,7 @@ StudyQue turns lectures, notes, and documents into summaries,
 explanations, quizzes, flashcards, tests, oral exams, and an AI study
 assistant. This repository is the **frontend** (React 19 + Vite 8 +
 Firebase 12). The backend is a separate Flask service:
-[`m-talha1021/StudyFlow-AI-backend`](https://github.com/m-talha1021/StudyQue-backend).
+[`m-talha1021/StudyQue-backend`](https://github.com/m-talha1021/StudyQue-backend).
 
 Live site: **https://studyque-lac.vercel.app**
 
