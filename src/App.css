@@ -14124,14 +14124,14 @@ html[data-theme="dark"] body .app .sf2-plan-card-pro {
 ::-webkit-scrollbar { width: 10px; height: 10px; }
 ::-webkit-scrollbar-track { background: transparent; }
 ::-webkit-scrollbar-thumb {
-  background: linear-gradient(180deg, #818cf8, #6366f1);
+  background: linear-gradient(180deg, #312e81, #1e1b4b);
   border-radius: 999px; border: 2px solid transparent; background-clip: padding-box;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: linear-gradient(180deg, #6366f1, #4f46e5);
+  background: linear-gradient(180deg, #1e1b4b, #17143d);
   border: 2px solid transparent; background-clip: padding-box;
 }
-html { scrollbar-width: thin; scrollbar-color: #818cf8 transparent; }
+html { scrollbar-width: thin; scrollbar-color: #312e81 transparent; }
 ::selection { background: #c7d2fe; color: #1e1b4b; }
 html[data-theme="dark"] ::selection { background: #4338ca; color: #fff; }
 html body .auth-shell .lp a,
