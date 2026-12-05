@@ -15,6 +15,7 @@
 import { useEffect, useState } from "react";
 import { getFirebase } from "./firebase";
 import { SubPageShell } from "./phase2.jsx";
+import { showToast, showConfirm } from "./toast.jsx";
 
 // Weekday pickers, Monday first (values are JS getDay() numbers).
 export const PLANNER_WEEKDAYS = [
@@ -281,7 +282,7 @@ export function StudyPlannerPage({ user, onBack }) {
     const fb = await getFirebase();
     if (!fb.db || !uid) return;
     if (
-      !window.confirm(`Delete the plan "${plan.name}"? This cannot be undone.`)
+      !(await showConfirm(`Delete the plan "${plan.name}"? This cannot be undone.`, { confirmLabel: "Delete", danger: true }))
     ) {
       return;
     }
@@ -291,7 +292,7 @@ export function StudyPlannerPage({ user, onBack }) {
       setPlans((current) => (current || []).filter((p) => p.id !== plan.id));
       if (openPlanId === plan.id) setOpenPlanId(null);
     } catch (err) {
-      alert("Could not delete this plan. Please try again.");
+      showToast("Could not delete this plan. Please try again.");
     } finally {
       setDeletingId(null);
     }
