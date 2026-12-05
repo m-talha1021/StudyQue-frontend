@@ -14809,3 +14809,10 @@ html body .message-content p:empty {
     height: 32px;
   }
 }
+
+/* Footer brand column sits a little further left on desktop. */
+@media (min-width: 769px) {
+  .rich-footer-brand {
+    transform: translateX(-16px);
+  }
+}
