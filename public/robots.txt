@@ -12,4 +12,4 @@ Disallow: /quiz
 Disallow: /games
 
 # Sitemap
-Sitemap: https://studyque-lac.vercel.app/sitemap.xml
+Sitemap: https://studyque-ai.vercel.app/sitemap.xml
