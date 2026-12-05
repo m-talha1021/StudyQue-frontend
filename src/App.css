@@ -14655,3 +14655,11 @@ html body .auth-shell .lp-hero::after {
   right: calc(50% - 50vw);
 }
 
+
+/* Mobile mode options: keep two per row, just a little wider. */
+@media (max-width: 640px) {
+  html body .app .mode-buttons {
+    gap: 6px;
+    margin-inline: -6px;
+  }
+}
