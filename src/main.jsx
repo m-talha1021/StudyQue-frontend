@@ -3,6 +3,7 @@ import { createRoot } from 'react-dom/client'
 import './index.css'
 import App from './App.jsx'
 import ErrorBoundary from './ErrorBoundary.jsx'
+import { ToastHost } from './toast.jsx'
 import { firebaseConfigError, missingFirebaseConfig } from './firebase.js'
 
 // Google Analytics 4: loaded ONLY when VITE_GA_MEASUREMENT_ID is set.
@@ -100,6 +101,7 @@ createRoot(document.getElementById('root')).render(
   <StrictMode>
     <ErrorBoundary>
       {firebaseConfigError ? <FirebaseSetupNeeded /> : <App />}
+      <ToastHost />
     </ErrorBoundary>
   </StrictMode>,
 )

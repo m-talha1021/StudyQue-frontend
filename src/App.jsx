@@ -13,6 +13,7 @@ import { AGENT_ICON_DATA_URI } from "./agentIcon.js";
 import { mindmapToText } from "./mindmapText.js";
 import { detectAIText, aiDetectionReportAsText, remainingAIDetectorChecks, recordAIDetectorCheck, AI_DETECTOR_DAILY_LIMIT } from "./plagiarism.js";
 import { getPlanId, SAMPLE_LECTURE_TEXT } from "./planUtils.js";
+import { showToast, showConfirm } from "./toast.jsx";
 
 
 import "./App.css";
@@ -3137,7 +3138,7 @@ function App() {
 
   const handleSaveResult = async () => {
     if (!result?.trim() || resultSaved || saveBusyRef.current.result) return;
-    if (!user?.uid) { alert("Please sign in to save this result."); return; }
+    if (!user?.uid) { showToast("Please sign in to save this result."); return; }
     saveBusyRef.current.result = true;
     try {
       const saved = await saveGeneratedHistory({
@@ -3150,7 +3151,7 @@ function App() {
         contentMode: mode,
       });
       if (saved) setResultSaved(true);
-      else alert("Could not save this result. Please try again.");
+      else showToast("Could not save this result. Please try again.");
     } finally {
       saveBusyRef.current.result = false;
     }
@@ -3159,7 +3160,7 @@ function App() {
   const handleSaveFlashcards = async () => {
     const fb = await getFirebase();
     if (!flashcards?.length || flashcardsSaved || saveBusyRef.current.flashcards) return;
-    if (!user?.uid) { alert("Please sign in to save these flashcards."); return; }
+    if (!user?.uid) { showToast("Please sign in to save these flashcards."); return; }
     saveBusyRef.current.flashcards = true;
     try {
       // Flashcards have a second history store (the Content History
@@ -3192,10 +3193,10 @@ function App() {
         contentMode: "flashcards",
       });
       if (saved) setFlashcardsSaved(true);
-      else alert("Could not save these flashcards. Please try again.");
+      else showToast("Could not save these flashcards. Please try again.");
     } catch (error) {
       console.error("Could not save flashcards history:", error);
-      alert("Could not save these flashcards. Please try again.");
+      showToast("Could not save these flashcards. Please try again.");
     } finally {
       saveBusyRef.current.flashcards = false;
     }
@@ -3205,7 +3206,7 @@ function App() {
 
   const handleSaveTest = async () => {
     if (!testQuestions?.length || testSaved || saveBusyRef.current.test) return;
-    if (!user?.uid) { alert("Please sign in to save this test."); return; }
+    if (!user?.uid) { showToast("Please sign in to save this test."); return; }
     saveBusyRef.current.test = true;
     try {
       const saved = await saveGeneratedHistory({
@@ -3217,14 +3218,14 @@ function App() {
         contentMode: "test",
       });
       if (saved) setTestSaved(true);
-      else alert("Could not save this test. Please try again.");
+      else showToast("Could not save this test. Please try again.");
     } finally {
       saveBusyRef.current.test = false;
     }
   };
 
   const handleCheckAIDetection = async () => {
-    if (processing) { alert("Your study material is still processing. Please wait."); return; }
+    if (processing) { showToast("Your study material is still processing. Please wait."); return; }
     const documentText = getCurrentMaterialText();
     setAiDetectionNotice("");
     setAiDetectionReport(null);
@@ -3267,7 +3268,7 @@ function App() {
 
   const handleSaveAIDetection = async () => {
     if (!aiDetectionReport || aiDetectionSaved || saveBusyRef.current.aiDetector) return;
-    if (!user?.uid) { alert("Please sign in to save this AI detection report."); return; }
+    if (!user?.uid) { showToast("Please sign in to save this AI detection report."); return; }
     saveBusyRef.current.aiDetector = true;
     try {
       const sourceNames = getCurrentSourceFileNames().filter((name) => name !== "Pasted study material");
@@ -3280,7 +3281,7 @@ function App() {
         contentMode: "ai-detector",
       });
       if (saved) setAiDetectionSaved(true);
-      else alert("Could not save this AI detection report. Please try again.");
+      else showToast("Could not save this AI detection report. Please try again.");
     } finally {
       saveBusyRef.current.aiDetector = false;
     }
@@ -3404,7 +3405,7 @@ function App() {
       }).from(wrapper).save();
     } catch (error) {
       console.error("History PDF download failed:", error);
-      alert("Could not create the PDF. Please try again.");
+      showToast("Could not create the PDF. Please try again.");
     }
   };
 
@@ -3572,12 +3573,12 @@ function App() {
       : [...previousFiles, ...newlyAddedFiles];
 
     if (!newlyAddedFiles.length && !replaceExisting) {
-      alert("These files are already selected.");
+      showToast("These files are already selected.");
       return;
     }
 
     if (combinedFiles.length > 10) {
-      alert(`You can select up to 10 files in total. You currently have ${previousFiles.length} selected.`);
+      showToast(`You can select up to 10 files in total. You currently have ${previousFiles.length} selected.`);
       return;
     }
 
@@ -3719,7 +3720,7 @@ function App() {
     } catch (error) {
       if (requestId !== materialRequestIdRef.current) return;
       console.error("File processing error:", error);
-      alert(error.message || "Could not process the uploaded files.");
+      showToast(error.message || "Could not process the uploaded files.");
       // Restore the previous selection and its already-analysed material.
       setFiles(previousFiles);
       setFile(previousFiles[0] || null);
@@ -3746,7 +3747,7 @@ function App() {
       generationAbortControllerRef.current?.abort();
 
       if (wasGenerationRunning) {
-        alert(
+        showToast(
           "Cancelled, File(s) removed."
         );
       }
@@ -3876,7 +3877,7 @@ function App() {
     const rejectedCount = droppedFiles.length - validFiles.length;
 
     if (rejectedCount > 0) {
-      alert("Some files were skipped. Supported formats: PDF, DOCX, PPTX, JPG, PNG, WEBP, HEIC and HEIF.");
+      showToast("Some files were skipped. Supported formats: PDF, DOCX, PPTX, JPG, PNG, WEBP, HEIC and HEIF.");
     }
     if (!validFiles.length) return;
 
@@ -4045,7 +4046,7 @@ function App() {
   const processPastedText = async () => {
     const pastedText = text.trim();
     if (!pastedText) {
-      alert("Please paste your study material first.");
+      showToast("Please paste your study material first.");
       return false;
     }
 
@@ -4074,8 +4075,8 @@ function App() {
 
   const handleGenerateFlashcards = async () => {
     const fb = await getFirebase();
-    if (processing) { alert("Your study material is still processing. Please wait."); return; }
-    if (!getCurrentMaterialText()) { alert("Please upload or paste study material first."); return; }
+    if (processing) { showToast("Your study material is still processing. Please wait."); return; }
+    if (!getCurrentMaterialText()) { showToast("Please upload or paste study material first."); return; }
     generationAbortControllerRef.current?.abort();
     const generationController = new AbortController();
     generationAbortControllerRef.current = generationController;
@@ -4104,7 +4105,7 @@ function App() {
       }
 
       if (!ready && !file && !text.trim()) {
-        alert(
+        showToast(
           "Please upload document(s)/image(s) or paste your study content."
         );
 
@@ -4169,7 +4170,7 @@ function App() {
     } catch (error) {
       if (error.name !== "AbortError") {
         console.error("Flashcards error:", error);
-        alert(error.message || "Could not generate flashcards.");
+        showToast(error.message || "Could not generate flashcards.");
       }
     } finally {
       if (generationAbortControllerRef.current === generationController) {
@@ -4200,15 +4201,15 @@ function App() {
       );
     } catch (error) {
       console.error("Mind map PNG download failed:", error);
-      alert("Could not download the mind map PNG. Please try again.");
+      showToast("Could not download the mind map PNG. Please try again.");
     } finally {
       setMindmapDownloading(false);
     }
   };
 
   const handleGenerateMindmap = async () => {
-    if (processing) { alert("Your study material is still processing. Please wait."); return; }
-    if (!getCurrentMaterialText()) { alert("Please upload or paste study material first."); return; }
+    if (processing) { showToast("Your study material is still processing. Please wait."); return; }
+    if (!getCurrentMaterialText()) { showToast("Please upload or paste study material first."); return; }
     generationAbortControllerRef.current?.abort();
     const generationController = new AbortController();
     generationAbortControllerRef.current = generationController;
@@ -4237,7 +4238,7 @@ function App() {
       }
 
       if (!ready && !file && !text.trim()) {
-        alert(
+        showToast(
           "Please upload document(s)/image(s) or paste your study content."
         );
 
@@ -4277,7 +4278,7 @@ function App() {
     } catch (error) {
       if (error.name !== "AbortError") {
         console.error("Mind map error:", error);
-        alert(error.message || "Could not generate the mind map.");
+        showToast(error.message || "Could not generate the mind map.");
       }
     } finally {
       if (generationAbortControllerRef.current === generationController) {
@@ -4381,8 +4382,8 @@ function App() {
   };
 
   const handleGenerateTest = async () => {
-    if (processing) { alert("Your study material is still processing. Please wait."); return; }
-    if (!getCurrentMaterialText() && !text.trim()) { alert("Please upload or paste study material first."); return; }
+    if (processing) { showToast("Your study material is still processing. Please wait."); return; }
+    if (!getCurrentMaterialText() && !text.trim()) { showToast("Please upload or paste study material first."); return; }
     generationAbortControllerRef.current?.abort();
     const generationController = new AbortController();
     generationAbortControllerRef.current = generationController;
@@ -4404,7 +4405,7 @@ function App() {
       }
 
       if (!ready && files.length === 0 && !file && !text.trim()) {
-        alert("Please upload study material or paste your content first.");
+        showToast("Please upload study material or paste your content first.");
         return;
       }
 
@@ -4470,7 +4471,7 @@ function App() {
     } catch (error) {
       if (error.name !== "AbortError") {
         console.error("Test concepts error:", error);
-        alert(error.message || "Could not generate the test.");
+        showToast(error.message || "Could not generate the test.");
       }
     } finally {
       if (generationAbortControllerRef.current === generationController) {
@@ -4580,7 +4581,7 @@ function App() {
         } catch (error) {
           console.error("Oral exam evaluation error:", error);
           setOralExam(p => ({ ...p, listening: false, status: "error" }));
-          alert(error.message || "Could not evaluate your spoken answer.");
+          showToast(error.message || "Could not evaluate your spoken answer.");
         }
       };
       recognition.onerror = (event) => {
@@ -4623,7 +4624,7 @@ function App() {
         ready = true;
       }
       if (!ready && files.length === 0 && !file && !text.trim()) {
-        alert("Please upload study material or paste your content first.");
+        showToast("Please upload study material or paste your content first.");
         return;
       }
       const data = await apiRequest("/api/oral-exam", { method: "POST", body: JSON.stringify({ action: "start", materialText: getCurrentMaterialText() }), signal: generationController.signal });
@@ -4635,7 +4636,7 @@ function App() {
     } catch (error) {
       if (error.name !== "AbortError") {
         console.error("Oral exam start error:", error);
-        alert(error.message || "Could not start the oral test.");
+        showToast(error.message || "Could not start the oral test.");
       }
     } finally {
       if (generationAbortControllerRef.current === generationController) {
@@ -4704,7 +4705,7 @@ function App() {
     // second call; Cancel just closes it without generating.
     if (mode === "quiz" && !counts) {
       if (processing) {
-        alert("Your material is still processing. Please wait until processing finishes.");
+        showToast("Your material is still processing. Please wait until processing finishes.");
         return;
       }
 
@@ -4712,7 +4713,7 @@ function App() {
         materialReady || files.length > 0 || Boolean(file) || text.trim();
 
       if (!hasMaterial) {
-        alert(
+        showToast(
           "Please upload document(s)/image(s) or paste your study content."
         );
         return;
@@ -4723,7 +4724,7 @@ function App() {
     }
 
     if (processing) {
-      alert("Your material is still processing. Please wait until processing finishes.");
+      showToast("Your material is still processing. Please wait until processing finishes.");
       return;
     }
 
@@ -4766,7 +4767,7 @@ function App() {
         !file &&
         !text.trim()
       ) {
-        alert(
+        showToast(
           "Please upload document(s)/image(s) or paste your study content."
         );
 
@@ -4853,7 +4854,7 @@ function App() {
     } catch (error) {
       if (error.name !== "AbortError") {
         console.error("Generate error:", error);
-        alert(error.message || "Could not generate the result.");
+        showToast(error.message || "Could not generate the result.");
       }
     } finally {
       if (generationAbortControllerRef.current === generationController) {
@@ -4881,10 +4882,10 @@ function App() {
       });
       const shareUrl = `${window.location.origin}${window.location.pathname}?shared=${encodeURIComponent(shareId)}`;
       await navigator.clipboard.writeText(shareUrl);
-      alert("Share link copied.");
+      showToast("Share link copied.", "success");
     } catch (error) {
       console.error("Share result error:", error);
-      alert("Could not create the share link. Check your Firestore rules and clipboard permissions.");
+      showToast("Could not create the share link. Check your Firestore rules and clipboard permissions.");
     }
   };
 
@@ -4902,14 +4903,14 @@ function App() {
         result
       );
 
-      alert(
+      showToast(
         "Result copied to clipboard!"
       );
 
     } catch (error) {
       console.error(error);
 
-      alert(
+      showToast(
         "Could not copy the result."
       );
     }
@@ -5021,7 +5022,7 @@ function App() {
         error
       );
 
-      alert(
+      showToast(
         error.message ||
         "Could not download the PDF."
       );
@@ -5108,7 +5109,7 @@ function App() {
       }).from(wrapper).save();
     } catch (error) {
       console.error("Shared PDF download failed:", error);
-      alert("Could not create the PDF. Please try again.");
+      showToast("Could not create the PDF. Please try again.");
     }
   };
 
@@ -5124,7 +5125,7 @@ function App() {
     if (
       !("speechSynthesis" in window)
     ) {
-      alert(
+      showToast(
         "Text-to-Speech is not supported in this browser."
       );
 
@@ -8159,7 +8160,7 @@ function App() {
                   <button
                     type="button"
                     className="generate-button test-submit-button"
-                    onClick={() => {
+                    onClick={async () => {
                       const unanswered =
                         testQuestions.length - Object.keys(testAnswers).length;
 
@@ -8169,7 +8170,7 @@ function App() {
                           }. Are you sure you want to submit?`
                           : "Are you sure you want to submit your test?";
 
-                      if (window.confirm(message)) {
+                      if (await showConfirm(message, { confirmLabel: "Submit" })) {
                         finishTest();
                       }
                     }}
