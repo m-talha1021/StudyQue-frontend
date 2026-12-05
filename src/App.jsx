@@ -6473,30 +6473,6 @@ function App() {
               </div>
             </div>
 
-            {!dashboardHistoryType && !dashboardLoading && dashboardMaterialsHistory.length === 0 && dashboardFlashcardHistory.length === 0 && dashboardGeneratedHistory.length === 0 && (
-              <div className="dashboard-empty-state" role="status">
-                <span aria-hidden="true" className="dashboard-empty-state-icon">📚</span>
-                <h3>Upload your first lecture</h3>
-                <p>Paste your notes, upload a file, or transcribe a recording — StudyQue will turn it into a summary, quiz and flashcards.</p>
-                <div className="dashboard-empty-state-actions">
-                  <button
-                    type="button"
-                    className="dashboard-empty-state-primary"
-                    onClick={() => document.getElementById("inputcard")?.scrollIntoView({ behavior: "smooth", block: "start" })}
-                  >
-                    Upload your first lecture
-                  </button>
-                  <button
-                    type="button"
-                    className="dashboard-empty-state-secondary"
-                    onClick={loadSampleLecture}
-                  >
-                    ✨ Try the sample lecture
-                  </button>
-                </div>
-              </div>
-            )}
-
             {dashboardLoading ? (
               <div>
                 Loading your dashboard...
