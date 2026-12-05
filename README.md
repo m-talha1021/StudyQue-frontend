@@ -6,7 +6,7 @@ assistant. This repository is the **frontend** (React 19 + Vite 8 +
 Firebase 12). The backend is a separate Flask service:
 [`m-talha1021/StudyQue-backend`](https://github.com/m-talha1021/StudyQue-backend).
 
-Live site: **https://studyque-lac.vercel.app**
+Live site: **https://studyque-ai.vercel.app**
 
 ## Features
 
