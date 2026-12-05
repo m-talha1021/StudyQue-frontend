@@ -14774,3 +14774,14 @@ html[data-theme="dark"] .sq-confirm-cancel {
   border-color: #475569;
   color: #e2e8f0;
 }
+
+/* Generated results: no blank space between paragraphs/headings. */
+html body .result-content :is(p, h1, h2, h3, h4, h5, h6, ul, ol, li, blockquote, pre, table),
+html body .message-content :is(p, h1, h2, h3, h4, h5, h6, ul, ol, li, blockquote, pre, table) {
+  margin-top: 0 !important;
+  margin-bottom: 0 !important;
+}
+html body .result-content p:empty,
+html body .message-content p:empty {
+  display: none !important;
+}
