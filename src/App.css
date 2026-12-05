@@ -14785,3 +14785,27 @@ html body .result-content p:empty,
 html body .message-content p:empty {
   display: none !important;
 }
+
+/* History actions: Open and download buttons are exactly the same size. */
+.dashboard-history-actions .dashboard-history-open {
+  width: 70px;
+  min-width: 70px;
+  height: 36px;
+  padding: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+}
+.dashboard-history-actions .dashboard-history-open svg {
+  width: 18px;
+  height: 18px;
+  display: block;
+}
+@media (max-width: 700px) {
+  .dashboard-history-actions .dashboard-history-open {
+    width: 58px;
+    min-width: 58px;
+    height: 32px;
+  }
+}
