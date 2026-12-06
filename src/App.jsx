@@ -466,8 +466,11 @@ const decodeAudioFile = async (file) => {
   }
 };
 
-const transcribeFileInSegments = async (file, onProgress, forcedLanguage) => {
+const transcribeFileInSegments = async (file, onProgress, forcedLanguage, signal) => {
   const audioBuffer = await decodeAudioFile(file);
+  if (signal?.aborted) {
+    throw new DOMException("Transcription cancelled.", "AbortError");
+  }
   const pcm = toMono16k(audioBuffer);
 
   const segmentLength = TRANSCRIPTION_SAMPLE_RATE * TRANSCRIPTION_SEGMENT_SECONDS;
@@ -493,6 +496,7 @@ const transcribeFileInSegments = async (file, onProgress, forcedLanguage) => {
     const data = await apiRequest("/api/transcribe", {
       method: "POST",
       body: formData,
+      signal,
     });
     transcripts[index] = data.transcript?.trim() || "";
     completedSegments += 1;
@@ -525,6 +529,9 @@ const transcribeFileInSegments = async (file, onProgress, forcedLanguage) => {
     { length: Math.min(concurrency, remainingIndexes.length) },
     async () => {
       while (cursor < remainingIndexes.length) {
+        if (signal?.aborted) {
+          throw new DOMException("Transcription cancelled.", "AbortError");
+        }
         const index = remainingIndexes[cursor];
         cursor += 1;
         const data = await transcribeSegment(index, language);
@@ -2435,6 +2442,9 @@ function App() {
   // Lecture transcription
   const [transcriptionFile, setTranscriptionFile] = useState(null);
   const [transcriptionLoading, setTranscriptionLoading] = useState(false);
+  // Allows the in-flight transcription to be cancelled when the user
+  // removes the file with the × button mid-run.
+  const transcriptionAbortControllerRef = useRef(null);
   const [transcriptionText, setTranscriptionText] = useState("");
   const [transcriptionLanguage, setTranscriptionLanguage] = useState("");
   const [transcriptionError, setTranscriptionError] = useState("");
@@ -4336,11 +4346,31 @@ function App() {
     event.target.value = "";
   };
 
+  // × on the selected transcription file. While a transcription is
+  // running this cancels the in-flight request(s) and clears the file;
+  // when idle it just removes the file. Cancelling never shows an error.
+  const removeTranscriptionFile = () => {
+    if (transcriptionLoading) {
+      transcriptionAbortControllerRef.current?.abort();
+      transcriptionAbortControllerRef.current = null;
+      setTranscriptionLoading(false);
+      setTranscriptionProgress("");
+    }
+    setTranscriptionFile(null);
+    setTranscriptionError("");
+    setTranscriptionNotice("");
+    setTranscriptionText("");
+    setTranscriptionLanguage("");
+    setTranscriptionProgress("");
+  };
+
   const transcribeLecture = async () => {
     if (!transcriptionFile) {
       setTranscriptionError("Please choose an audio or video file first.");
       return;
     }
+    const transcriptionController = new AbortController();
+    transcriptionAbortControllerRef.current = transcriptionController;
     setTranscriptionLoading(true);
     setTranscriptionError("");
     setTranscriptionNotice("");
@@ -4364,6 +4394,7 @@ function App() {
         data = await apiRequest("/api/transcribe", {
           method: "POST",
           body: formData,
+          signal: transcriptionController.signal,
         });
       } else {
         // Files over 4 MB: decode in the browser and upload small WAV
@@ -4372,7 +4403,7 @@ function App() {
         // large file as one request.
         data = await transcribeFileInSegments(transcriptionFile, (part, total) => {
           setTranscriptionProgress(`Transcribing part ${part} of ${total}…`);
-        }, forcedLanguage);
+        }, forcedLanguage, transcriptionController.signal);
       }
 
       setTranscriptionText(data.transcript || "");
@@ -4391,10 +4422,20 @@ function App() {
       }
     } catch (error) {
       console.error("Lecture transcription error:", error);
-      setTranscriptionError(error.message || "Could not transcribe this lecture. Please try again.");
+      // A user-cancelled run (× button) is intentional, not a failure —
+      // stay silent instead of showing an error message.
+      if (error?.name !== "AbortError" && !transcriptionController.signal.aborted) {
+        setTranscriptionError(error.message || "Could not transcribe this lecture. Please try again.");
+      }
     } finally {
-      setTranscriptionLoading(false);
-      setTranscriptionProgress("");
+      // Only the run that still owns the ref clears the loading state,
+      // so a cancelled run can never switch off a newer transcription
+      // started right after it.
+      if (transcriptionAbortControllerRef.current === transcriptionController) {
+        transcriptionAbortControllerRef.current = null;
+        setTranscriptionLoading(false);
+        setTranscriptionProgress("");
+      }
     }
   };
 
@@ -8078,14 +8119,7 @@ function App() {
                   <strong>{transcriptionFile.name}</strong>
                   <small>{(transcriptionFile.size / (1024 * 1024)).toFixed(2)} MB</small>
                 </div>
-                <button type="button" onClick={() => {
-                  setTranscriptionFile(null);
-                  setTranscriptionError("");
-                  setTranscriptionNotice("");
-                  setTranscriptionText("");
-                  setTranscriptionLanguage("");
-                  setTranscriptionProgress("");
-                }} disabled={transcriptionLoading} aria-label="Remove selected file">×</button>
+                <button type="button" onClick={removeTranscriptionFile} aria-label={transcriptionLoading ? "Cancel transcription and remove file" : "Remove selected file"}>×</button>
               </div>
             )}
 

@@ -409,11 +409,16 @@ html[data-theme="dark"] .transcription-selected-file {
 }
 
 html[data-theme="dark"] .transcription-selected-file strong {
-  color: #e0e7ff;
+  /* Off-white file name: the light-mode rule in App.css carries
+     !important, so this needs it too or the dark-navy name wins
+     in dark mode and is unreadable on the dark chip. */
+  color: #f8fafc !important;
 }
 
 html[data-theme="dark"] .transcription-selected-file small {
-  color: #a5b4fc;
+  /* Same latent bug as the name: keep the intended indigo-300 size
+     text, just make it actually win over the light !important rule. */
+  color: #a5b4fc !important;
 }
 
 html[data-theme="dark"] .transcription-message,
