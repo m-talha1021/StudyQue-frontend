@@ -14708,12 +14708,15 @@ html body .auth-shell .lp-hero::after {
 }
 
 /* On-screen notifications (replace browser alert/confirm dialogs).
-   Anchored just below the 90px navbar so a toast never covers the
-   nav buttons. */
+   Absolute, not fixed: the toast lives in the page where the old
+   quota banner used to sit — 111px from the top of the document
+   (95px sticky navbar + the banner's 16px gap) — so it never covers
+   the nav buttons and scrolls away with the page like the banner did.
+   #root is position: relative, so this anchors to the document top. */
 .sq-toast-wrap {
-  position: fixed;
+  position: absolute;
   left: 50%;
-  top: 104px;
+  top: 111px;
   transform: translateX(-50%);
   z-index: 9999;
   width: min(520px, calc(100vw - 32px));
