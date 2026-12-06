@@ -349,7 +349,14 @@ const apiRequestStream = async (endpoint, options = {}, callbacks = {}) => {
 
   return {
     success: true,
-    result: fullText,
+    // Round 119: the backend attaches the cleaned full text to the
+    // done event (the streamed tokens are raw — the non-streaming
+    // path already cleans, the stream never did). Prefer it so the
+    // saved / shared result has no literal Markdown markers.
+    result:
+      typeof done.result === "string" && done.result
+        ? done.result
+        : fullText,
     language: done.language || "english",
     provider: done.provider,
     model: done.model,
@@ -725,19 +732,211 @@ function isResultHeadingLine(line, hasFollowingContent) {
   return true;
 }
 
+// Round 119: inline Markdown for the on-screen result renderer.
+// AI text is untrusted, so Markdown is parsed into React elements —
+// never dangerouslySetInnerHTML. Handles **bold**, __bold__,
+// *italic*, _italic_ and `code`. An unmatched marker is left as
+// literal text, so a half-arrived token mid-stream just flashes the
+// raw marker briefly instead of breaking the render.
+function renderInlineMarkdown(text, keyPrefix) {
+  const nodes = [];
+  let rest = String(text ?? "");
+  let key = 0;
+  while (rest.length > 0) {
+    let nextIndex = -1;
+    let nextMarker = null;
+    for (const marker of ["**", "__", "`", "*", "_"]) {
+      const at = rest.indexOf(marker);
+      if (at >= 0 && (nextIndex < 0 || at < nextIndex)) {
+        nextIndex = at;
+        nextMarker = marker;
+      }
+    }
+    if (nextIndex < 0) {
+      if (rest) nodes.push(rest);
+      break;
+    }
+    const before = rest.slice(0, nextIndex);
+    // "_" italic only when it is not inside a word (snake_case
+    // must stay literal): the char before must not be a word char.
+    if (nextMarker === "_" && nextIndex > 0 && /[\w]/.test(rest[nextIndex - 1])) {
+      nodes.push(rest.slice(0, nextIndex + 1));
+      rest = rest.slice(nextIndex + 1);
+      continue;
+    }
+    const afterOpen = rest.slice(nextIndex + nextMarker.length);
+    // An opening marker followed by a space (or nothing) is not
+    // formatting — leave it literal.
+    if (afterOpen.length === 0 || afterOpen[0] === " " || afterOpen[0] === "\n") {
+      nodes.push(rest.slice(0, nextIndex + nextMarker.length));
+      rest = rest.slice(nextIndex + nextMarker.length);
+      continue;
+    }
+    const closeIndex = afterOpen.indexOf(nextMarker);
+    if (closeIndex < 0) {
+      // Unmatched (e.g. mid-stream) — leave the rest literal.
+      nodes.push(rest);
+      break;
+    }
+    const inner = afterOpen.slice(0, closeIndex);
+    if (!inner || inner.endsWith(" ") || inner.includes("\n")) {
+      nodes.push(rest.slice(0, nextIndex + nextMarker.length));
+      rest = rest.slice(nextIndex + nextMarker.length);
+      continue;
+    }
+    if (nextMarker === "*" || nextMarker === "_") {
+      // Single * / _ must not swallow a **bold** span or a word:
+      // the inner text must not contain the marker, and the char
+      // after the closing marker must not be a word char.
+      if (inner.includes("*") || inner.includes("_")) {
+        nodes.push(rest.slice(0, nextIndex + nextMarker.length));
+        rest = rest.slice(nextIndex + nextMarker.length);
+        continue;
+      }
+      const afterClose = afterOpen.slice(closeIndex + nextMarker.length);
+      if (afterClose.length > 0 && /[\w]/.test(afterClose[0])) {
+        nodes.push(rest.slice(0, nextIndex + nextMarker.length));
+        rest = rest.slice(nextIndex + nextMarker.length);
+        continue;
+      }
+    }
+    if (before) nodes.push(before);
+    const nodeKey = `${keyPrefix}-${key++}`;
+    if (nextMarker === "`") {
+      nodes.push(<code key={nodeKey}>{inner}</code>);
+    } else if (nextMarker === "*" || nextMarker === "_") {
+      nodes.push(<em key={nodeKey}>{inner}</em>);
+    } else {
+      nodes.push(<strong key={nodeKey}>{inner}</strong>);
+    }
+    rest = afterOpen.slice(closeIndex + nextMarker.length);
+  }
+  return nodes;
+}
+
+// Round 119: strip line-level Markdown the same way the PDF helpers
+// do (cleanPdfMarkdownLine): "# ..." and a whole line wrapped in
+// **...** / __...__ is a heading signal, not literal text.
+function cleanResultLine(line) {
+  let text = String(line ?? "").trim();
+  let markdownHeading = false;
+  const atx = text.match(/^#{1,6}\s+(.*)$/);
+  if (atx) {
+    text = atx[1].trim();
+    markdownHeading = true;
+  }
+  const wholeBold =
+    text.match(/^\*\*(.+?)\*\*\s*$/) || text.match(/^__(.+?)__\s*$/);
+  if (wholeBold) {
+    text = wholeBold[1].trim();
+    markdownHeading = true;
+  }
+  return { text, markdownHeading };
+}
+
+function isResultHeadingLineForRender(cleanedText, markdownHeading, hasFollowingContent) {
+  if (!cleanedText || !hasFollowingContent) return false;
+  if (markdownHeading) {
+    // Same guards as the PDF heading rule: a **-wrapped line counts
+    // as a heading even when numbered ("**3. Contact Information**"),
+    // but not if it is a sentence, too long, or too wordy.
+    if (/[.!?۔؟]$/.test(cleanedText)) return false;
+    if (cleanedText.length > 60) return false;
+    if (cleanedText.split(/\s+/).length > 7) return false;
+    return true;
+  }
+  return isResultHeadingLine(cleanedText, hasFollowingContent);
+}
+
+function parseResultTableRow(line) {
+  const text = String(line ?? "").trim();
+  if (!text.startsWith("|")) return null;
+  const cells = text
+    .replace(/^\||\|$/g, "")
+    .split("|")
+    .map((cell) => cell.trim());
+  if (cells.length < 2) return null;
+  return cells;
+}
+
+function isResultTableSeparatorRow(cells) {
+  return cells.every((cell) => /^:?-{2,}:?$/.test(cell));
+}
+
+// Round 119: the on-screen renderer now parses the Markdown the
+// model still emits even though the prompts forbid it, so a freshly
+// generated result no longer shows literal **, `, # or | pipes:
+// whole-line **...** / "# ..." lines become headings, inline
+// **bold** / *italic* / `code` render as elements, consecutive
+// "| a | b |" rows become a real <table>, and "---" becomes <hr />.
+// Plain lines, bullets, numbered items, empty lines and the
+// isResultHeadingLine rule for plain short lines are unchanged.
 function renderResultLines(text) {
   const lines = (text || "").split("\n");
-  return lines.map((line, index) => {
+  const out = [];
+  let i = 0;
+  while (i < lines.length) {
+    const rawLine = lines[i];
+    const cells = parseResultTableRow(rawLine);
+    if (cells) {
+      const rows = [];
+      while (i < lines.length) {
+        const rowCells = parseResultTableRow(lines[i]);
+        if (!rowCells) break;
+        if (!isResultTableSeparatorRow(rowCells)) rows.push(rowCells);
+        i += 1;
+      }
+      if (rows.length) {
+        const tableKey = `table-${i}`;
+        out.push(
+          <table key={tableKey} className="result-table">
+            <thead>
+              <tr>
+                {rows[0].map((cell, cellIndex) => (
+                  <th key={cellIndex}>
+                    {renderInlineMarkdown(cell, `${tableKey}-th-${cellIndex}`)}
+                  </th>
+                ))}
+              </tr>
+            </thead>
+            <tbody>
+              {rows.slice(1).map((row, rowIndex) => (
+                <tr key={rowIndex}>
+                  {row.map((cell, cellIndex) => (
+                    <td key={cellIndex}>
+                      {renderInlineMarkdown(cell, `${tableKey}-td-${rowIndex}-${cellIndex}`)}
+                    </td>
+                  ))}
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        );
+      }
+      continue;
+    }
+    if (/^([-*_])\1{2,}\s*$/.test(rawLine.trim())) {
+      out.push(<hr key={`hr-${i}`} />);
+      i += 1;
+      continue;
+    }
+    const { text, markdownHeading } = cleanResultLine(rawLine);
     const hasFollowingContent = lines
-      .slice(index + 1)
+      .slice(i + 1)
       .some((later) => later.trim() !== "");
-    const heading = isResultHeadingLine(line, hasFollowingContent);
-    return (
-      <p key={index}>
-        {heading ? <strong>{line}</strong> : line || "\u00A0"}
+    const heading = isResultHeadingLineForRender(text, markdownHeading, hasFollowingContent);
+    out.push(
+      <p key={i} className={heading ? "result-heading" : undefined}>
+        {text
+          ? heading
+            ? <strong>{renderInlineMarkdown(text, `h-${i}`)}</strong>
+            : renderInlineMarkdown(text, `p-${i}`)
+          : "\u00A0"}
       </p>
     );
-  });
+    i += 1;
+  }
+  return out;
 }
 
 // Round 118: PDF sanitization shared by the two html2pdf download
