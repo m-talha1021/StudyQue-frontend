@@ -489,9 +489,11 @@ export function aiDetectionReportAsText(report) {
 
 // ------------------------------------------------------------
 // Daily limit (Round 72, Task G): 2 AI Detector checks per day.
-// Client-side only — the detector runs locally, so the counter
-// lives in localStorage, keyed by the local calendar date. The
-// count resets when the stored date is not today (midnight
+// The detector runs locally, but for signed-in users the count lives
+// on the server (POST /api/detector-check, UTC day in Firestore), so
+// changing the device clock cannot reset it. This localStorage counter
+// is only the signed-out / offline fallback: it is keyed by the local
+// calendar date and resets when the stored date is not today (midnight
 // local time). Each run on non-empty material consumes 1 check;
 // re-checking the same document counts again (no dedup).
 // ------------------------------------------------------------

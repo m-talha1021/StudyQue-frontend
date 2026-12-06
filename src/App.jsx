@@ -2497,8 +2497,9 @@ function App() {
   // AI Detector (local only, no backend, no quota): the report
   // for the current document — AI likelihood + verdict + signals.
   // The report is NEVER auto-saved; see handleSaveAIDetection.
-  // Daily limit (2 checks/day) is a localStorage counter; see
-  // src/plagiarism.js (AI_DETECTOR_DAILY_LIMIT).
+  // Daily limit (2 checks/day) is counted server-side for signed-in
+  // users (see /api/detector-check); the localStorage counter in
+  // src/plagiarism.js is only the signed-out / offline fallback.
   const [aiDetectionReport, setAiDetectionReport] = useState(null);
   const [aiDetectionSaved, setAiDetectionSaved] = useState(false);
   const [aiDetectionChecking, setAiDetectionChecking] = useState(false);
@@ -2506,6 +2507,15 @@ function App() {
   const [aiDetectionRemaining, setAiDetectionRemaining] = useState(() =>
     remainingAIDetectorChecks()
   );
+
+  // Keep the detector's remaining count in step with the server quota
+  // (server clock) once it loads; the localStorage count is only the
+  // signed-out / offline fallback.
+  useEffect(() => {
+    if (quota?.detector && typeof quota.detector.remaining === "number") {
+      setAiDetectionRemaining(quota.detector.remaining);
+    }
+  }, [quota]);
   const [testQuestions, setTestQuestions] = useState([]);
   const [testAnswers, setTestAnswers] = useState({});
   const [testIndex, setTestIndex] = useState(0);
@@ -3660,8 +3670,28 @@ function App() {
       setTimeout(() => document.getElementById("result-section")?.scrollIntoView({ behavior: "smooth", block: "start" }), 100);
       return;
     }
-    // Daily limit: 2 AI Detector checks per day (localStorage counter).
-    if (remainingAIDetectorChecks() <= 0) {
+    // Daily limit: 2 Plagiarism Checker checks per day. Signed-in users
+    // count on the server (server clock — changing the device clock
+    // cannot reset it); signed-out users, or a failed server call, fall
+    // back to the localStorage counter.
+    let serverRemaining = null;
+    if (user?.uid) {
+      try {
+        const data = await apiRequest("/api/detector-check", {
+          method: "POST",
+        });
+        if (data?.success) serverRemaining = data.remaining;
+      } catch (error) {
+        if (error?.quotaExceeded) {
+          setAiDetectionNotice(`You've used your ${AI_DETECTOR_DAILY_LIMIT} Plagiarism Checker checks for today — come back tomorrow. Upgrade your Plan`);
+          setTimeout(() => document.getElementById("result-section")?.scrollIntoView({ behavior: "smooth", block: "start" }), 100);
+          return;
+        }
+        // Network/server error: fall through to the local counter so a
+        // backend hiccup does not break a local-only feature.
+      }
+    }
+    if (serverRemaining === null && remainingAIDetectorChecks() <= 0) {
       setAiDetectionNotice(`You've used your ${AI_DETECTOR_DAILY_LIMIT} Plagiarism Checker checks for today — come back tomorrow. Upgrade your Plan`);
       setTimeout(() => document.getElementById("result-section")?.scrollIntoView({ behavior: "smooth", block: "start" }), 100);
       return;
@@ -3673,8 +3703,12 @@ function App() {
       // Local and synchronous — one tick so the "Checking…" state paints.
       await new Promise((resolve) => setTimeout(resolve, 50));
       const report = detectAIText(documentText);
-      recordAIDetectorCheck();
-      setAiDetectionRemaining(remainingAIDetectorChecks());
+      if (serverRemaining !== null) {
+        setAiDetectionRemaining(serverRemaining);
+      } else {
+        recordAIDetectorCheck();
+        setAiDetectionRemaining(remainingAIDetectorChecks());
+      }
       setAiDetectionReport(report);
     } finally {
       setAiDetectionChecking(false);
