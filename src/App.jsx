@@ -44,9 +44,6 @@ const TermsOfServicePage = lazy(() =>
 const AboutPage = lazy(() =>
   import("./phase2.jsx").then((m) => ({ default: m.AboutPage }))
 );
-const AuthActionPage = lazy(() =>
-  import("./phase2.jsx").then((m) => ({ default: m.AuthActionPage }))
-);
 const OnboardingModal = lazy(() =>
   import("./phase2.jsx").then((m) => ({ default: m.OnboardingModal }))
 );
@@ -2260,13 +2257,7 @@ function App() {
   // shows this view when the path is not a real entry point.
   const [authView, setAuthView] = useState(() => {
     try {
-      const path = window.location.pathname.replace(/\/+$/, "") || "/";
-      // Round 120: Firebase email links (verification + password
-      // reset) point here once the custom action URL is set in the
-      // Firebase console to https://studyque-ai.vercel.app/__/auth/action
-      // — Firebase appends ?mode=&oobCode=&apiKey=&lang=. It must not
-      // fall through to the branded 404 below.
-      if (path === "/__/auth/action") return "auth-action";
+      const path = window.location.pathname;
       if (path !== "/" && path !== "/index.html") return "notfound";
       const page = new URLSearchParams(window.location.search).get("page");
       return page === "privacy" || page === "terms" || page === "plans" || page === "about" ? page : "welcome";
@@ -5878,25 +5869,6 @@ function App() {
             </div>
           )}
         </section>
-      </div>
-    );
-  }
-
-  // Round 120: Firebase email-action handler. Placed before the
-  // signed-in loading screen and the signed-out check on purpose: a
-  // user may click a verification/reset link while signed out OR
-  // signed in, and the handler must render either way instead of
-  // the welcome page, the workspace, or the 404.
-  if (authView === "auth-action") {
-    return (
-      <div className="auth-shell">
-        <Suspense fallback={<LazyPageFallback />}>
-          <AuthActionPage
-            onBack={() => openPublicPage("welcome")}
-            onSignIn={() => openAuth("login")}
-          />
-        </Suspense>
-        <CookieConsent onPrivacy={() => openPublicPage("privacy")} />
       </div>
     );
   }
