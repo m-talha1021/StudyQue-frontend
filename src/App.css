@@ -13058,6 +13058,18 @@ html[data-theme="dark"] .ai-detector-verdict {
 html[data-theme="dark"] .ai-detector-limit {
   color: #94a3b8 !important;
 }
+.quota-plans-link {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: #4f46e5;
+  font: inherit;
+  text-decoration: underline;
+  cursor: pointer;
+}
+html[data-theme="dark"] .quota-plans-link {
+  color: #a5b4fc;
+}
 
 /* Welcome feature cards are clickable (Task H). */
 .feature-grid > div {

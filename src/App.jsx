@@ -2288,6 +2288,28 @@ function App() {
     setTheme((current) => (current === "dark" ? "light" : "dark"));
   // Plan from users/{uid}.plan; a missing field means "free".
   const [userPlan, setUserPlan] = useState("free");
+  // Daily quota from GET /api/quota (null = not loaded yet). The backend
+  // enforces the limits with Firestore transactions; this is only a
+  // proactive UX layer — a failed quota read never locks the user out.
+  const [quota, setQuota] = useState(null);
+
+  // Call after every AI action (success or 429) so the lockout UI
+  // updates without a reload. On failure the previous quota stays.
+  const refreshQuota = async () => {
+    try {
+      const data = await apiRequest("/api/quota");
+      if (data?.success) setQuota(data);
+    } catch {
+      // Leave the previous quota state untouched.
+    }
+  };
+
+  // Lockout flags: only when quota is loaded AND remaining is 0.
+  // quota === null locks nothing.
+  const generationLocked = quota?.generation?.remaining === 0;
+  const transcriptionLocked =
+    quota !== null &&
+    Number(quota?.transcription_minutes?.remaining) <= 0;
   const [showOnboarding, setShowOnboarding] = useState(false);
   const [oralUnsupported, setOralUnsupported] = useState(false);
   const [googleLoading, setGoogleLoading] = useState(false);
@@ -2696,6 +2718,7 @@ function App() {
       setDashboardFlashcardHistory([]);
       setDashboardGeneratedHistory([]);
       setDashboardHistoryType(null);
+      setQuota(null);
       return;
     }
 
@@ -2781,6 +2804,7 @@ function App() {
     };
 
     loadDashboardStats();
+    refreshQuota();
 
     return () => {
       cancelled = true;
@@ -4423,6 +4447,7 @@ function App() {
         setTranscriptionLoading(false);
         setTranscriptionProgress("");
       }
+      refreshQuota();
     }
   };
 
@@ -4589,6 +4614,7 @@ function App() {
         generationAbortControllerRef.current = null;
       }
       setFlashcardsLoading(false);
+      refreshQuota();
     }
   };
 
@@ -4697,6 +4723,7 @@ function App() {
         generationAbortControllerRef.current = null;
       }
       setMindmapLoading(false);
+      refreshQuota();
     }
   };
 
@@ -4890,6 +4917,7 @@ function App() {
         generationAbortControllerRef.current = null;
       }
       setTestLoading(false);
+      refreshQuota();
     }
   };
 
@@ -4983,6 +5011,7 @@ function App() {
             status: data.completed ? "completed" : "feedback",
             active: !data.completed
           }));
+          refreshQuota();
           if (data.completed) {
             speakOralText(data.final_message || `Oral test complete. Your score is ${data.score} out of ${data.total_questions}.`, oralExam.language);
             return;
@@ -4994,6 +5023,7 @@ function App() {
           console.error("Oral exam evaluation error:", error);
           setOralExam(p => ({ ...p, listening: false, status: "error" }));
           showToast(error.message || "Could not evaluate your spoken answer.");
+          refreshQuota();
         }
       };
       recognition.onerror = (event) => {
@@ -5055,6 +5085,7 @@ function App() {
         generationAbortControllerRef.current = null;
       }
       setGenerating(false);
+      refreshQuota();
     }
   };
 
@@ -5273,6 +5304,7 @@ function App() {
         generationAbortControllerRef.current = null;
       }
       setGenerating(false);
+      refreshQuota();
     }
   };
 
@@ -5675,6 +5707,10 @@ function App() {
     async (event) => {
       event.preventDefault();
 
+      // Locked out (Free plan used up its AI calls): the send button is
+      // disabled, and this also blocks submitting with the Enter key.
+      if (generationLocked) return;
+
       const question =
         chatQuestion.trim();
 
@@ -5823,6 +5859,7 @@ function App() {
 
       } finally {
         setChatLoading(false);
+        refreshQuota();
       }
     };
 
@@ -7675,7 +7712,8 @@ function App() {
               testLoading ||
               mindmapLoading ||
               aiDetectionChecking ||
-              oralExam.listening
+              oralExam.listening ||
+              (mode !== "ai-detector" && generationLocked)
             }
           >
             {aiDetectionChecking
@@ -7696,6 +7734,21 @@ function App() {
                         ? "✨ Generate Mind Map"
                         : `✨ Generate ${mode}`}
           </button>
+
+          {mode !== "ai-detector" && quota?.generation && (
+            <p className="ai-detector-limit">
+              {generationLocked ? (
+                <>
+                  Daily AI limit reached —{" "}
+                  <button type="button" className="quota-plans-link" onClick={() => setAppView("plans")}>
+                    View Plans
+                  </button>
+                </>
+              ) : (
+                `${quota.generation.remaining} of ${quota.generation.limit} AI calls left today`
+              )}
+            </p>
+          )}
 
           {mode === "ai-detector" && (
             <p className="ai-detector-limit">
@@ -8048,7 +8101,7 @@ function App() {
               onChange={handleTranscriptionFileChange}
               disabled={transcriptionLoading}
             />
-            <button type="button" className="transcription-choose-button" onClick={() => transcriptionInputRef.current?.click()} disabled={transcriptionLoading}>
+            <button type="button" className="transcription-choose-button" onClick={() => transcriptionInputRef.current?.click()} disabled={transcriptionLoading || transcriptionLocked}>
               <span aria-hidden="true">📁</span>
               {transcriptionFile ? "Choose another file" : "Choose audio or video"}
             </button>
@@ -8093,9 +8146,23 @@ function App() {
               </div>
             )}
 
-            <button type="button" className="transcription-submit-button" onClick={transcribeLecture} disabled={!transcriptionFile || transcriptionLoading}>
+            <button type="button" className="transcription-submit-button" onClick={transcribeLecture} disabled={!transcriptionFile || transcriptionLoading || transcriptionLocked}>
               {transcriptionLoading ? "Transcribing..." : "Transcribe"}
             </button>
+            {quota?.transcription_minutes && (
+              <p className="ai-detector-limit">
+                {transcriptionLocked ? (
+                  <>
+                    Daily transcription limit reached —{" "}
+                    <button type="button" className="quota-plans-link" onClick={() => setAppView("plans")}>
+                      View Plans
+                    </button>
+                  </>
+                ) : (
+                  `${Math.round(quota.transcription_minutes.remaining * 10) / 10} min transcription left today`
+                )}
+              </p>
+            )}
             {transcriptionLoading && (
               <div className="transcription-progress" role="status">
                 <span className="transcription-spinner" />
@@ -8217,7 +8284,7 @@ function App() {
                   type="button"
                   className="secondary-button"
                   onClick={handleGenerateFlashcards}
-                  disabled={flashcardsLoading}
+                  disabled={flashcardsLoading || generationLocked}
                 >
                   {flashcardsLoading
                     ? "⏳ Generating..."
@@ -8367,7 +8434,7 @@ function App() {
                   type="button"
                   className="secondary-button"
                   onClick={handleGenerateMindmap}
-                  disabled={mindmapLoading}
+                  disabled={mindmapLoading || generationLocked}
                 >
                   {mindmapLoading
                     ? "⏳ Generating..."
@@ -8465,7 +8532,7 @@ function App() {
                   type="button"
                   className="secondary-button"
                   onClick={handleGenerateTest}
-                  disabled={testLoading}
+                  disabled={testLoading || generationLocked}
                 >
                   {testLoading ? "Generating..." : "Regenerate test"}
                 </button>
@@ -8558,7 +8625,7 @@ function App() {
                 <p>You completed the Test concepts exam.</p>
                 <div className="test-result-actions">
                   <button type="button" className="generate-button" onClick={startTest}>Retake Test</button>
-                  <button type="button" className="secondary-button" onClick={handleGenerateTest}>Generate New Test</button>
+                  <button type="button" className="secondary-button" onClick={handleGenerateTest} disabled={generationLocked}>Generate New Test</button>
                 </div>
               </div>
             )}
@@ -9018,7 +9085,8 @@ function App() {
                 disabled={
                   !materialReady ||
                   chatLoading ||
-                  !chatQuestion.trim()
+                  !chatQuestion.trim() ||
+                  generationLocked
                 }
               >
 
