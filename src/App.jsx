@@ -4117,6 +4117,14 @@ function App() {
       setProcessedMaterialText(combinedMaterialText);
       setMaterialReady(true);
 
+      // Uploading is free, but generation is not: when the daily limit
+      // is already reached, warn immediately with the same toast a 429
+      // shows, instead of letting the user discover the locked
+      // Generate button only after the file is ready.
+      if (generationLocked) {
+        showToast("You've reached today's Free plan limit. Upgrade your Plan");
+      }
+
       // Count/save only newly added files, in the background. The material
       // is ready immediately; Firestore bookkeeping must not keep the
       // analysing state (or the Generate buttons) waiting.
