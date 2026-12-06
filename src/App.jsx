@@ -7739,7 +7739,7 @@ function App() {
             <p className="ai-detector-limit">
               {generationLocked ? (
                 <>
-                  Daily AI limit reached —{" "}
+                  Daily free limit reached —{" "}
                   <button type="button" className="quota-plans-link" onClick={() => setAppView("plans")}>
                     View Plans
                   </button>
