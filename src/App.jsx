@@ -740,6 +740,209 @@ function renderResultLines(text) {
   });
 }
 
+// Round 118: PDF sanitization shared by the two html2pdf download
+// paths (history PDF + shared PDF). The downloaded PDF showed black
+// boxes for characters the PDF font cannot render (subscript digits
+// like ₂, the arrow →, the non-breaking hyphen in "Light-dependent")
+// and literal Markdown (** headings, | tables). The same
+// normalization the backend generator applies is applied here:
+// sub/superscripts become real <sub>/<sup> elements, unsafe symbols
+// become ASCII, Markdown markers are stripped, **-wrapped lines
+// become headings, and | rows become a real HTML table. Every
+// paragraph also gets break-inside: avoid so a line is never sliced
+// in half across a page boundary.
+const PDF_SUBSCRIPT_DIGITS = {
+  "₀": "0", "₁": "1", "₂": "2", "₃": "3", "₄": "4",
+  "₅": "5", "₆": "6", "₇": "7", "₈": "8", "₉": "9",
+};
+const PDF_SUPERSCRIPT_DIGITS = {
+  "⁰": "0", "¹": "1", "²": "2", "³": "3", "⁴": "4",
+  "⁵": "5", "⁶": "6", "⁷": "7", "⁸": "8", "⁹": "9",
+  "⁺": "+", "⁻": "-",
+};
+const PDF_CHAR_REPLACEMENTS = {
+  "→": "->", "←": "<-", "↑": "^", "↓": "v", "↔": "<->",
+  "⇒": "=>", "⇐": "<=", "⇔": "<=>",
+  "−": "-", "‐": "-", "‑": "-", "­": "",
+  "​": "", "‌": "", "‍": "",
+  "✓": "[x]", "✔": "[x]", "☑": "[x]",
+  "★": "*", "☆": "*", "●": "-", "○": "o", "◆": "-", "■": "-", "□": "-",
+  "≤": "<=", "≥": ">=", "≠": "!=", "≈": "~", "∞": "infinity",
+  "α": "alpha", "β": "beta", "γ": "gamma", "δ": "delta",
+  "ε": "epsilon", "λ": "lambda", "π": "pi", "σ": "sigma",
+  "φ": "phi", "ω": "omega", "Δ": "Delta", "Ω": "Ohm", "θ": "theta",
+};
+
+function sanitizePdfPlainText(text) {
+  let out = String(text ?? "");
+  for (const [from, to] of Object.entries(PDF_CHAR_REPLACEMENTS)) {
+    out = out.split(from).join(to);
+  }
+  return out;
+}
+
+function cleanPdfMarkdownLine(line) {
+  let text = String(line ?? "").trim();
+  let markdownHeading = false;
+  const atx = text.match(/^#{1,6}\s+(.*)$/);
+  if (atx) {
+    text = atx[1].trim();
+    markdownHeading = true;
+  }
+  const wholeBold =
+    text.match(/^\*\*(.+?)\*\*\s*$/) || text.match(/^__(.+?)__\s*$/);
+  if (wholeBold) {
+    text = wholeBold[1].trim();
+    markdownHeading = true;
+  }
+  text = text.replace(/`([^`]*)`/g, "$1");
+  return { text, markdownHeading };
+}
+
+function isPdfHeadingLine(cleanedText, markdownHeading, hasFollowingContent) {
+  if (!cleanedText || !hasFollowingContent) return false;
+  if (markdownHeading) {
+    if (/[.!?۔؟]$/.test(cleanedText)) return false;
+    if (cleanedText.length > 60) return false;
+    if (cleanedText.split(/\s+/).length > 7) return false;
+    return true;
+  }
+  return isResultHeadingLine(cleanedText, hasFollowingContent);
+}
+
+function parsePdfTableRow(line) {
+  const text = String(line ?? "").trim();
+  if (!text.startsWith("|")) return null;
+  const cells = text
+    .replace(/^\||\|$/g, "")
+    .split("|")
+    .map((cell) => cell.trim());
+  if (cells.length < 2) return null;
+  return cells;
+}
+
+function isPdfTableSeparatorRow(cells) {
+  return cells.every((cell) => /^:?-{2,}:?$/.test(cell));
+}
+
+// Appends a cleaned line into an element, turning **bold** into
+// <strong> and subscript/superscript characters into <sub>/<sup>.
+function appendPdfLineContent(el, text) {
+  const doc = el.ownerDocument;
+  const clean = sanitizePdfPlainText(text);
+  const tokenRe =
+    /(\*\*.+?\*\*|__.+?__|[₀₁₂₃₄₅₆₇₈₉⁰¹²³⁴⁵⁶⁷⁸⁹⁺⁻])/g;
+  let last = 0;
+  let match;
+  while ((match = tokenRe.exec(clean)) !== null) {
+    if (match.index > last) {
+      el.appendChild(doc.createTextNode(clean.slice(last, match.index)));
+    }
+    const token = match[0];
+    if (token.startsWith("**") || token.startsWith("__")) {
+      const strong = doc.createElement("strong");
+      strong.textContent = token.slice(2, -2);
+      el.appendChild(strong);
+    } else if (PDF_SUBSCRIPT_DIGITS[token] !== undefined) {
+      const sub = doc.createElement("sub");
+      sub.textContent = PDF_SUBSCRIPT_DIGITS[token];
+      el.appendChild(sub);
+    } else {
+      const sup = doc.createElement("sup");
+      sup.textContent = PDF_SUPERSCRIPT_DIGITS[token] ?? token;
+      el.appendChild(sup);
+    }
+    last = match.index + token.length;
+  }
+  if (last < clean.length) {
+    el.appendChild(doc.createTextNode(clean.slice(last)));
+  }
+}
+
+function buildPdfTable(doc, rows) {
+  const table = doc.createElement("table");
+  table.style.cssText =
+    "border-collapse: collapse; width: 100%; margin: 0 0 8px; font-size: 12px; break-inside: avoid; page-break-inside: avoid;";
+  const thead = doc.createElement("thead");
+  const headRow = doc.createElement("tr");
+  rows[0].forEach((cell) => {
+    const th = doc.createElement("th");
+    th.style.cssText =
+      "border: 1px solid #cbd5e1; padding: 6px 8px; background: #1e1b4b; color: #fff; text-align: left;";
+    appendPdfLineContent(th, cell);
+    headRow.appendChild(th);
+  });
+  thead.appendChild(headRow);
+  table.appendChild(thead);
+  const tbody = doc.createElement("tbody");
+  rows.slice(1).forEach((row) => {
+    const tr = doc.createElement("tr");
+    row.forEach((cell) => {
+      const td = doc.createElement("td");
+      td.style.cssText =
+        "border: 1px solid #cbd5e1; padding: 6px 8px; text-align: left;";
+      appendPdfLineContent(td, cell);
+      tr.appendChild(td);
+    });
+    tbody.appendChild(tr);
+  });
+  table.appendChild(tbody);
+  return table;
+}
+
+// Builds the PDF body for one generated result: one <p> per line
+// (headings bold), Markdown tables as real tables, and
+// break-inside: avoid on every block so no line is sliced across
+// a page boundary and no heading is orphaned at a page bottom.
+function appendPdfBodyLines(body, textContent) {
+  const doc = body.ownerDocument;
+  const lines = String(textContent || "").split("\n");
+  let i = 0;
+  while (i < lines.length) {
+    const rawLine = lines[i];
+    const cells = parsePdfTableRow(rawLine);
+    if (cells) {
+      const rows = [];
+      while (i < lines.length) {
+        const rowCells = parsePdfTableRow(lines[i]);
+        if (!rowCells) break;
+        if (!isPdfTableSeparatorRow(rowCells)) rows.push(rowCells);
+        i += 1;
+      }
+      if (rows.length) body.appendChild(buildPdfTable(doc, rows));
+      continue;
+    }
+    if (/^([-*_])\1{2,}\s*$/.test(rawLine.trim())) {
+      const hr = doc.createElement("hr");
+      hr.style.cssText =
+        "border: none; border-top: 1px solid #dce3ef; margin: 8px 0; break-inside: avoid; page-break-inside: avoid;";
+      body.appendChild(hr);
+      i += 1;
+      continue;
+    }
+    const { text, markdownHeading } = cleanPdfMarkdownLine(rawLine);
+    const hasFollowing = lines
+      .slice(i + 1)
+      .some((later) => later.trim() !== "");
+    const heading = isPdfHeadingLine(text, markdownHeading, hasFollowing);
+    const p = doc.createElement("p");
+    p.style.cssText = heading
+      ? "margin: 0 0 8px; break-inside: avoid; page-break-inside: avoid; break-after: avoid; page-break-after: avoid;"
+      : "margin: 0 0 8px; break-inside: avoid; page-break-inside: avoid;";
+    if (!text) {
+      p.innerHTML = "&nbsp;";
+    } else if (heading) {
+      const strong = doc.createElement("strong");
+      appendPdfLineContent(strong, text);
+      p.appendChild(strong);
+    } else {
+      appendPdfLineContent(p, text);
+    }
+    body.appendChild(p);
+    i += 1;
+  }
+}
+
 function WelcomePage({ onLogin, onSignup, onPrivacy, onTerms, onFeedback, onPlans, onAbout, theme, onToggleTheme }) {
   const [featureDetail, setFeatureDetail] = useState(null);
   // Round 99: FAQ accordion — index of the one open question (null = none).
@@ -3377,22 +3580,10 @@ function App() {
       const body = document.createElement("div");
       body.dir = /[\u0600-\u06ff]/.test(textContent) ? "auto" : "ltr";
       body.style.cssText = "font-size: 12px; line-height: 1.7; overflow-wrap: anywhere;";
-      // Round 101: headings bold in the PDF too — same rule as the
-      // on-screen renderer (isResultHeadingLine), one <p> per line.
-      const historyLines = textContent.split("\n");
-      historyLines.forEach((line, lineIndex) => {
-        const p = document.createElement("p");
-        p.style.cssText = "margin: 0 0 8px;";
-        const hasFollowing = historyLines.slice(lineIndex + 1).some((later) => later.trim() !== "");
-        if (isResultHeadingLine(line, hasFollowing)) {
-          const strong = document.createElement("strong");
-          strong.textContent = line;
-          p.appendChild(strong);
-        } else {
-          p.textContent = line || "\u00A0";
-        }
-        body.appendChild(p);
-      });
+      // Round 101/118: headings bold in the PDF too, Markdown
+      // cleaned, tables rendered, and no line sliced at a page
+      // break (appendPdfBodyLines).
+      appendPdfBodyLines(body, textContent);
       wrapper.appendChild(body);
 
       await html2pdf().set({
@@ -5080,22 +5271,10 @@ function App() {
       const body = document.createElement("div");
       body.dir = /[\u0600-\u06ff]/.test(result) ? "auto" : "ltr";
       body.style.cssText = "font-size: 12px; line-height: 1.7; overflow-wrap: anywhere;";
-      // Round 101: headings bold in the PDF too — same rule as the
-      // on-screen renderer (isResultHeadingLine), one <p> per line.
-      const sharedLines = result.split("\n");
-      sharedLines.forEach((line, lineIndex) => {
-        const p = document.createElement("p");
-        p.style.cssText = "margin: 0 0 8px;";
-        const hasFollowing = sharedLines.slice(lineIndex + 1).some((later) => later.trim() !== "");
-        if (isResultHeadingLine(line, hasFollowing)) {
-          const strong = document.createElement("strong");
-          strong.textContent = line;
-          p.appendChild(strong);
-        } else {
-          p.textContent = line || "\u00A0";
-        }
-        body.appendChild(p);
-      });
+      // Round 101/118: headings bold in the PDF too, Markdown
+      // cleaned, tables rendered, and no line sliced at a page
+      // break (appendPdfBodyLines).
+      appendPdfBodyLines(body, result);
       wrapper.appendChild(body);
 
       const fileTitle = (sharedPublicData?.title || mode || "Shared Result").replace(/[^a-z0-9-_ ]+/gi, "").trim() || "Shared Result";
