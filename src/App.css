@@ -14493,14 +14493,6 @@ html body .auth-shell .lp-actions .lp-primary::after {
 }
 html body .auth-shell .lp-actions .lp-primary:hover::after { left: 130%; }
 
-/* --- 3. Stats strip under the hero (real facts only: 13 tools in
-   FEATURE_DETAILS, 3 languages, 6 file types, 5 free AI calls/day). --- */
-html body .auth-shell .lp-stats { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin: 40px 0 0; padding: 0; list-style: none; }
-html body .auth-shell .lp-stats li { display: flex; align-items: baseline; gap: 8px; padding: 12px 20px; border-radius: 999px; background: rgba(255, 255, 255, 0.72); -webkit-backdrop-filter: blur(10px) saturate(1.4); backdrop-filter: blur(10px) saturate(1.4); border: 1px solid rgba(255, 255, 255, 0.85); box-shadow: 0 10px 22px -12px rgba(79, 70, 229, 0.35); }
-html body .auth-shell .lp-stats li strong { font-family: var(--sf-display); font-size: 18px; font-weight: 800; color: #4f46e5 !important; -webkit-text-fill-color: #4f46e5; letter-spacing: -0.02em; }
-html body .auth-shell .lp-stats li span { font-size: 13.5px; color: var(--lp-soft) !important; -webkit-text-fill-color: var(--lp-soft); }
-html[data-theme="dark"] body .auth-shell .lp-stats li { background: rgba(30, 38, 68, 0.66); border-color: rgba(129, 140, 248, 0.30); box-shadow: 0 10px 22px -12px rgba(0, 0, 0, 0.6); }
-html[data-theme="dark"] body .auth-shell .lp-stats li strong { color: #a5b4fc !important; -webkit-text-fill-color: #a5b4fc; }
 
 /* --- 4. Section headings: gradient underline --- */
 html body .auth-shell .lp-section h2::after { content: ""; display: block; width: 56px; height: 4px; margin: 14px auto 0; border-radius: 4px; background: linear-gradient(90deg, #4f46e5, #7c3aed); }

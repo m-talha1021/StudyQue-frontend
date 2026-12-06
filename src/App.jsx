@@ -1290,12 +1290,6 @@ function WelcomePage({ onLogin, onSignup, onPrivacy, onTerms, onFeedback, onPlan
 
           <ExampleCard />
           </div>
-          <ul className="lp-stats" aria-label="StudyQue at a glance">
-            <li><strong>13</strong><span>study tools</span></li>
-            <li><strong>3</strong><span>languages</span></li>
-            <li><strong>6</strong><span>file types</span></li>
-            <li><strong>5</strong><span>free AI calls a day</span></li>
-          </ul>
         </section>
 
         <section className="lp-section">
