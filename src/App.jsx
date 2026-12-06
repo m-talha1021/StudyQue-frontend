@@ -149,7 +149,7 @@ const apiRequest = async (endpoint, options = {}) => {
   // window event) so it can show a banner with a link to Plans.
   if (response.status === 429) {
     const quotaError = new Error(
-      "You've reached today's Free plan limit. OR Upgrade your Plan"
+      "You've reached today's Free plan limit. Upgrade your Plan"
     );
     quotaError.quotaExceeded = true;
     throw quotaError;
@@ -236,7 +236,7 @@ const apiRequestStream = async (endpoint, options = {}, callbacks = {}) => {
     if (data && typeof data === "object") {
       if (response.status === 429) {
         const quotaError = new Error(
-          "You've reached today's Free plan limit. OR Upgrade your Plan"
+          "You've reached today's Free plan limit. Upgrade your Plan"
         );
         quotaError.quotaExceeded = true;
         throw quotaError;
@@ -719,6 +719,7 @@ function resultTitleForMode(mode) {
   if (mode === "test") return "Test Concepts";
   if (mode === "mindmap") return "Mind Map";
   if (mode === "notes") return "Study Notes";
+  if (mode === "oral") return "Oral Test";
   return "Quiz";
 }
 
@@ -3637,7 +3638,7 @@ function App() {
     }
     // Daily limit: 2 AI Detector checks per day (localStorage counter).
     if (remainingAIDetectorChecks() <= 0) {
-      setAiDetectionNotice(`You've used your ${AI_DETECTOR_DAILY_LIMIT} Plagiarism Checker checks for today — come back tomorrow. OR Upgrade your Plan`);
+      setAiDetectionNotice(`You've used your ${AI_DETECTOR_DAILY_LIMIT} Plagiarism Checker checks for today — come back tomorrow. Upgrade your Plan`);
       setTimeout(() => document.getElementById("result-section")?.scrollIntoView({ behavior: "smooth", block: "start" }), 100);
       return;
     }
@@ -7700,7 +7701,7 @@ function App() {
             <p className="ai-detector-limit">
               {aiDetectionRemaining > 0
                 ? `${aiDetectionRemaining} free check${aiDetectionRemaining === 1 ? "" : "s"} left today`
-                : "No checks left today — come back tomorrow. OR Upgrade your Plan"}
+                : "No checks left today — come back tomorrow. Upgrade your Plan"}
             </p>
           )}
 
@@ -7748,7 +7749,9 @@ function App() {
                               ? "⏱️"
                               : mode === "mindmap"
                                 ? "🗺️"
-                                : "🧠"}
+                                : mode === "oral"
+                                  ? "🎙️"
+                                  : "🧠"}
 
                 </span>
 
@@ -7907,7 +7910,9 @@ function App() {
                       ? "Generating your quiz…"
                       : mode === "summary"
                         ? "Generating your summary…"
-                        : "Generating your explanation…"}
+                        : mode === "oral"
+                          ? "Starting your oral test…"
+                          : "Generating your explanation…"}
                   </strong>
                   <span className="result-generating-sub">
                     Please keep this page open.
