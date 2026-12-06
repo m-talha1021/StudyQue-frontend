@@ -742,6 +742,66 @@ textarea::placeholder {
 
 }
 
+/* Round 119: headings and Markdown tables rendered on screen by
+   renderResultLines — a real table, not raw | pipes. */
+
+.result-content p.result-heading,
+.message-content p.result-heading {
+
+  font-size: 17px;
+
+}
+
+.result-content table.result-table,
+.message-content table.result-table {
+
+  border-collapse: collapse;
+
+  width: 100%;
+
+  margin: 0 0 12px;
+
+  font-size: 14px;
+
+  overflow-wrap: anywhere;
+
+}
+
+.result-content table.result-table th,
+.message-content table.result-table th {
+
+  border: 1px solid #cbd5e1;
+
+  padding: 6px 8px;
+
+  background: #1e1b4b;
+
+  color: #fff;
+
+  text-align: left;
+
+}
+
+.result-content table.result-table td,
+.message-content table.result-table td {
+
+  border: 1px solid #cbd5e1;
+
+  padding: 6px 8px;
+
+  text-align: left;
+
+}
+
+html[data-theme="dark"] .result-content table.result-table th,
+html[data-theme="dark"] .message-content table.result-table th,
+html[data-theme="dark"] .result-content table.result-table td,
+html[data-theme="dark"] .message-content table.result-table td {
+
+  border-color: #475569;
+
+}
+
 /* ============================================================
    CHAT MESSAGES
 ============================================================ */
