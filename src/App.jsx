@@ -7521,6 +7521,17 @@ function App() {
 
           </div>
 
+          {/* Daily limit reached: warn here, where the user chooses what
+              to do, instead of only under the Generate button below. */}
+          {mode !== "ai-detector" && generationLocked && quota?.generation && (
+            <p className="ai-detector-limit">
+              Daily free limit reached —{" "}
+              <button type="button" className="quota-plans-link" onClick={() => setAppView("plans")}>
+                View Plans
+              </button>
+            </p>
+          )}
+
           {/* MODE BUTTONS */}
 
           <div className="mode-buttons">
@@ -7777,18 +7788,11 @@ function App() {
                         : `✨ Generate ${mode}`}
           </button>
 
-          {mode !== "ai-detector" && quota?.generation && (
+          {/* Remaining-count line only; the locked message now lives
+              under "What would you like to do?" above. */}
+          {mode !== "ai-detector" && quota?.generation && !generationLocked && (
             <p className="ai-detector-limit">
-              {generationLocked ? (
-                <>
-                  Daily free limit reached —{" "}
-                  <button type="button" className="quota-plans-link" onClick={() => setAppView("plans")}>
-                    View Plans
-                  </button>
-                </>
-              ) : (
-                `${quota.generation.remaining} of ${quota.generation.limit} AI calls left today`
-              )}
+              {`${quota.generation.remaining} of ${quota.generation.limit} AI calls left today`}
             </p>
           )}
 
