@@ -7225,14 +7225,6 @@ function App() {
             placeholder="Paste your study material here..."
           />
 
-          <button
-            type="button"
-            className="sf2-sample-lecture-button"
-            onClick={loadSampleLecture}
-          >
-            ✨ No material handy? Try the sample lecture
-          </button>
-
           {/* DIVIDER */}
 
           <div className="divider">
