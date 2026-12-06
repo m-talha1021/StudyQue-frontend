@@ -12422,6 +12422,10 @@ html[data-theme="dark"] .mode-buttons button.selected small {
 }
 html[data-theme="dark"] .selected-file-item {
   background: #1e293b !important;
+  /* The light-mode rule gives this row a 1px #e2e8f0 border (with
+     !important); on the dark card that light outline is the visible
+     border in the screenshot. Remove it in dark mode only. */
+  border: none !important;
 }
 html[data-theme="dark"] .selected-file-item strong,
 html[data-theme="dark"] .selected-file strong {
