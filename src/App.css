@@ -13071,6 +13071,12 @@ html[data-theme="dark"] .quota-plans-link {
   color: #a5b4fc;
 }
 
+/* Space between the daily-limit note under "What would you like to do?"
+   and the mode buttons below it. */
+.quota-heading-note {
+  margin-bottom: 16px;
+}
+
 /* Welcome feature cards are clickable (Task H). */
 .feature-grid > div {
   cursor: pointer;
