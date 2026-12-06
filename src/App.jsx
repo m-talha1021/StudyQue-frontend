@@ -7524,7 +7524,7 @@ function App() {
           {/* Daily limit reached: warn here, where the user chooses what
               to do, instead of only under the Generate button below. */}
           {mode !== "ai-detector" && generationLocked && quota?.generation && (
-            <p className="ai-detector-limit">
+            <p className="ai-detector-limit quota-heading-note">
               Daily free limit reached —{" "}
               <button type="button" className="quota-plans-link" onClick={() => setAppView("plans")}>
                 View Plans
