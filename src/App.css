@@ -10788,6 +10788,10 @@ section.result-section,
 
 .upload-icon svg { fill: #4338ca !important; }
 .converter-folder-icon svg { fill: #4338ca !important; }
+/* Dark mode: the upload icons sit on a dark card, so indigo is nearly
+   invisible — make both upload SVGs white in dark mode. */
+html[data-theme="dark"] .upload-icon svg,
+html[data-theme="dark"] .converter-folder-icon svg { fill: #ffffff !important; }
 /* The dashboard-history-open buttons are now indigo->violet gradient
    with white text, so the download arrow inside them must be white
    too (dark indigo on the gradient is unreadable). */
