@@ -10645,10 +10645,6 @@ section.result-section,
 .sf2-onboarding-actions { display: flex; flex-direction: column; gap: 10px; margin-top: 20px; }
 .sf2-onboarding-actions .sf2-secondary-button { text-align: center; }
 
-.sf2-quota-banner { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: center; margin: 16px auto 0; max-width: 1100px; padding: 14px 18px; border-radius: 12px; background: #fef3c7; color: #78350f; font-size: 15px; line-height: 1.6; }
-.sf2-quota-banner button { padding: 8px 14px; border-radius: 8px; border: none; background: #4f46e5; color: #fff; font-weight: 700; cursor: pointer; }
-.sf2-quota-banner .sf2-quota-dismiss { background: transparent; color: #78350f; padding: 8px; }
-
 .sf2-oral-unsupported { max-width: 1100px; margin: 24px auto; padding: 20px 24px; border-radius: 16px; background: #fef3c7; color: #78350f; line-height: 1.7; }
 .sf2-oral-unsupported h2 { margin: 0 0 8px; font-size: 20px; }
 .sf2-oral-unsupported button { margin-top: 10px; padding: 9px 16px; border-radius: 9px; border: none; background: #4f46e5; color: #fff; font-weight: 700; cursor: pointer; }
@@ -12643,13 +12639,6 @@ html[data-theme="dark"] .sf2-page .sf2-settings-message {
 html[data-theme="dark"] .sf2-page .sf2-error {
   color: #fca5a5 !important;
 }
-html[data-theme="dark"] .sf2-quota-banner {
-  background: #451a03 !important;
-  color: #fde68a !important;
-}
-html[data-theme="dark"] .sf2-quota-banner .sf2-quota-dismiss {
-  color: #fde68a !important;
-}
 html[data-theme="dark"] .sf2-oral-unsupported {
   background: #451a03 !important;
   color: #fde68a !important;
@@ -14212,11 +14201,6 @@ html body .app .sf2-plans-grid { gap: 24px; }
 html body .app .sf2-plan-card { border-radius: 20px; padding: 28px; }
 html body .auth-shell .auth-card { padding: 40px 36px; }
 html body .app .sf2-page { padding: 40px 24px 72px; }
-html body .app .sf2-quota-banner { border: 1px solid #fcd34d; box-shadow: 0 8px 20px -12px rgba(217, 119, 6, 0.4); }
-html body .app .sf2-quota-banner button { transition: transform var(--sf-ease), box-shadow var(--sf-ease); }
-html body .app .sf2-quota-banner button:hover { transform: translateY(-1px); }
-html[data-theme="dark"] body .app .sf2-quota-banner { background: #451a03; color: #fde68a; border-color: #92400e; }
-html[data-theme="dark"] body .app .sf2-quota-banner .sf2-quota-dismiss { color: #fde68a; }
 
 /* --- 15. Reduced motion: all new motion off, nothing hidden --- */
 @media (prefers-reduced-motion: reduce) {
@@ -14231,8 +14215,7 @@ html[data-theme="dark"] body .app .sf2-quota-banner .sf2-quota-dismiss { color: 
   html body .app .sf-planner-day-row,
   html body .app .sf-planner-weekday,
   html body .feature-modal-close,
-  html body .quiz-options-close,
-  html body .app .sf2-quota-banner button { transition: none !important; }
+  html body .quiz-options-close { transition: none !important; }
   html.sf-reveal-on body .auth-shell .lp :is(.lp-copy, .lp-preview, .lp-section, .feature-grid > div, .lp-steps li) { opacity: 1 !important; animation: none !important; }
 }
 
@@ -14724,11 +14707,13 @@ html body .auth-shell .lp-hero::after {
   }
 }
 
-/* On-screen notifications (replace browser alert/confirm dialogs). */
+/* On-screen notifications (replace browser alert/confirm dialogs).
+   Anchored just below the 90px navbar so a toast never covers the
+   nav buttons. */
 .sq-toast-wrap {
   position: fixed;
   left: 50%;
-  bottom: max(22px, env(safe-area-inset-bottom));
+  top: 104px;
   transform: translateX(-50%);
   z-index: 9999;
   width: min(520px, calc(100vw - 32px));

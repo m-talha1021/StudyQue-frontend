@@ -152,9 +152,6 @@ const apiRequest = async (endpoint, options = {}) => {
       "You've reached today's Free plan limit. OR Upgrade your Plan"
     );
     quotaError.quotaExceeded = true;
-    if (typeof window !== "undefined") {
-      window.dispatchEvent(new CustomEvent("studyflow:quota-exceeded"));
-    }
     throw quotaError;
   }
 
@@ -242,9 +239,6 @@ const apiRequestStream = async (endpoint, options = {}, callbacks = {}) => {
           "You've reached today's Free plan limit. OR Upgrade your Plan"
         );
         quotaError.quotaExceeded = true;
-        if (typeof window !== "undefined") {
-          window.dispatchEvent(new CustomEvent("studyflow:quota-exceeded"));
-        }
         throw quotaError;
       }
       if (response.status === 401) {
@@ -2294,7 +2288,6 @@ function App() {
   // Plan from users/{uid}.plan; a missing field means "free".
   const [userPlan, setUserPlan] = useState("free");
   const [showOnboarding, setShowOnboarding] = useState(false);
-  const [quotaNotice, setQuotaNotice] = useState(false);
   const [oralUnsupported, setOralUnsupported] = useState(false);
   const [googleLoading, setGoogleLoading] = useState(false);
   const [authLoading, setAuthLoading] = useState(false);
@@ -2631,13 +2624,6 @@ function App() {
       cancelled = true;
       if (unsubscribe) unsubscribe();
     };
-  }, []);
-
-  // When the backend answers 429, show a banner pointing at Plans.
-  useEffect(() => {
-    const handleQuotaExceeded = () => setQuotaNotice(true);
-    window.addEventListener("studyflow:quota-exceeded", handleQuotaExceeded);
-    return () => window.removeEventListener("studyflow:quota-exceeded", handleQuotaExceeded);
   }, []);
 
   // Wake the backend in the background once a user is signed in, so the
@@ -6693,27 +6679,6 @@ function App() {
             handleGenerate({ mcqCount, shortCount });
           }}
         />
-      )}
-
-      {quotaNotice && (
-        <div className="sf2-quota-banner" role="alert">
-          <span>
-            You&apos;ve reached today&apos;s Free plan limit. Your limit resets
-            tomorrow — <strong>OR Upgrade your Plan</strong>. Pro (coming soon) will raise it to
-            150 AI calls and 280 transcription minutes a day.
-          </span>
-          <button type="button" onClick={() => setAppView("plans")}>
-            View Plans
-          </button>
-          <button
-            type="button"
-            className="sf2-quota-dismiss"
-            onClick={() => setQuotaNotice(false)}
-            aria-label="Dismiss quota notice"
-          >
-            ✕
-          </button>
-        </div>
       )}
 
       {showOnboarding && (
