@@ -13391,7 +13391,8 @@ footer.rich-footer h3 {
   border-top: none !important;
   background: #1e1b4b !important;
   background-color: #1e1b4b !important;
-  padding: 30px 24px;
+  /* ROUND 139: shorter strip — vertical padding 30px -> 12px. */
+  padding: 12px 24px;
   text-align: center;
 }
 footer.rich-footer .rich-footer-bottom p {
@@ -13414,8 +13415,9 @@ footer.rich-footer .rich-footer-bottom p strong {
     padding: 20px 20px 16px;
   }
   .rich-footer-bottom {
-    /* ROUND 78: taller strip on mobile too. */
-    padding: 26px 20px;
+    /* ROUND 78: taller strip on mobile too.
+       ROUND 139: shorter strip — vertical padding 26px -> 12px. */
+    padding: 12px 20px;
   }
 }
 html[data-theme="dark"] footer.rich-footer {
@@ -13478,8 +13480,9 @@ html[data-theme="dark"] .rich-footer-col button:active {
 }
 html[data-theme="dark"] .rich-footer-bottom {
   border-top: none !important;
-  background: #1e1b4b !important;
-  background-color: #1e1b4b !important;
+  /* ROUND 139: black strip in dark mode (was indigo #1e1b4b). */
+  background: #000000 !important;
+  background-color: #000000 !important;
 }
 html[data-theme="dark"] footer.rich-footer .rich-footer-bottom p {
   color: #e2e8f0 !important;
