@@ -10,6 +10,7 @@ import { getFirebase } from "./firebase";
 
 import { LOGO_PNG_DATA_URI } from "./logoPng.js";
 import { AGENT_ICON_DATA_URI } from "./agentIcon.js";
+import { USER_AVATAR_DATA_URI } from "./userAvatar.js";
 import { mindmapToText } from "./mindmapText.js";
 import { detectAIText, aiDetectionReportAsText, remainingAIDetectorChecks, recordAIDetectorCheck, AI_DETECTOR_DAILY_LIMIT } from "./plagiarism.js";
 import { getPlanId, SAMPLE_LECTURE_TEXT } from "./planUtils.js";
@@ -6769,7 +6770,9 @@ function App() {
 
           <div className="mobile-account-block">
             <span>
-              👤 {user.displayName || user.email || "Account"}
+              {/* ROUND 157: profile photo instead of the 👤 emoji. */}
+              <img src={USER_AVATAR_DATA_URI} alt="Profile" style={{ width: 32, height: 32, borderRadius: "50%", objectFit: "cover", border: "2px solid rgba(255,255,255,0.85)", verticalAlign: "middle", marginRight: 8 }} />
+              {user.displayName || user.email || "Account"}
             </span>
             <button
               type="button"
@@ -6782,6 +6785,9 @@ function App() {
         </nav>
 
         <div className="app-nav-user desktop-nav-user">
+
+          {/* ROUND 157: profile photo in the desktop navbar. */}
+          <img src={USER_AVATAR_DATA_URI} alt="Profile" style={{ width: 36, height: 36, borderRadius: "50%", objectFit: "cover", border: "2px solid rgba(255,255,255,0.85)", flex: "none" }} />
 
           <ThemeToggle theme={theme} onToggle={toggleTheme} />
 
