@@ -55,9 +55,11 @@ const DashboardAnalytics = lazy(() =>
 // It uses the same .sf2-page shell as the loaded sub-pages (Planner,
 // Plans, Settings, …), so the loading view is exactly as wide as the
 // content that replaces it — no narrow loading state, no layout jump.
+// The min-height makes it roughly as tall as a loaded sub-page too,
+// so the page does not jump in height when the chunk arrives either.
 function LazyPageFallback() {
   return (
-    <main className="sf2-page">
+    <main className="sf2-page" style={{ minHeight: "70vh" }}>
       <div style={{ padding: "48px 24px", textAlign: "center" }}>Loading…</div>
     </main>
   );
