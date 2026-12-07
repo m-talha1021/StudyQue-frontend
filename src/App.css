@@ -15382,6 +15382,8 @@ html[data-theme="dark"] #root .ai-detector-source-row {
   #root .app section.hero::before {
     width: clamp(380px, 30vw, 540px);
     height: clamp(380px, 30vw, 540px);
+    /* ROUND 156: nudge the doodle a little above center (was top 50%). */
+    top: 42%;
   }
 }
 
