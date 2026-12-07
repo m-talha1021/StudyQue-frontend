@@ -15366,3 +15366,21 @@ html[data-theme="dark"] #root .chatbot-popup,
 html[data-theme="dark"] #root .ai-detector-source-row {
   border-color: #ffffff !important;
 }
+
+/* ================================================================
+   ROUND 153 (2026-12-07): bigger hero doodle on desktop only.
+   The study-doodle artwork (background.webp) behind the logged-in
+   dashboard heading was 300x300px. On desktop (min-width 1101px)
+   it is now clamp(380px, 30vw, 540px) — noticeably bigger on wide
+   screens, only slightly bigger on small desktops so it never
+   crowds the heading. Same selector as the original rule, later
+   in the file, so it wins. Mobile/tablet (max-width 1100px) keep
+   the centered faint 300px version. Both light and dark modes
+   (the rule is theme-agnostic; dark opacity 0.2 stays as is).
+   ================================================================ */
+@media (min-width: 1101px) {
+  #root .app section.hero::before {
+    width: clamp(380px, 30vw, 540px);
+    height: clamp(380px, 30vw, 540px);
+  }
+}
