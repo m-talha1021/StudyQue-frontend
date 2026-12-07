@@ -14388,7 +14388,7 @@ html[data-theme="dark"] body .auth-shell .lp-hero::before {
     radial-gradient(520px 300px at 92% 6%, rgba(139, 92, 246, 0.24), transparent 62%),
     radial-gradient(560px 300px at 78% 100%, rgba(59, 130, 246, 0.14), transparent 62%),
     radial-gradient(420px 240px at 28% 100%, rgba(99, 102, 241, 0.12), transparent 62%),
-    #0b1020;
+    #000000;
 }
 
 /* --- Section dividers: full content width. Was a short 120px
@@ -14983,15 +14983,36 @@ html[data-theme="dark"] body .app .assistant-message .message-content {
 }
 
 /* ============================================================
-   ROUND 128 (2026-12-07): welcome hero off-white in light mode.
-   The hero has several layered ::before/::after rules (Rounds
-   95-98 lavender mesh + drifting orbs); the last same-selector
-   rule wins, which is how the Round 98 lavender kept beating the
-   Round 126 off-white fix. This final override pins the outcome:
-   flat off-white hero, no light-mode orbs, off-white page base.
-   The dark-mode rules carry html[data-theme="dark"], which
-   outranks these plain selectors, so dark mode is untouched.
+   ROUND 128 (2026-12-07) + ROUND 133 fix: welcome hero
+   off-white in light mode. The hero has several layered
+   ::before/::after rules (Rounds 95-98 lavender mesh +
+   drifting orbs); the last same-selector rule wins, which is
+   how the Round 98 lavender kept beating the Round 126
+   off-white fix. This final override pins the outcome in
+   light mode only: flat off-white hero, no light-mode orbs,
+   off-white page base.
+   ROUND 133 CORRECTION: the first version used plain
+   selectors with !important, and !important beats the
+   higher-specificity dark-mode rules even when they carry
+   html[data-theme="dark"] — so the override also painted
+   the hero off-white in DARK mode (white text on a light
+   hero, dark card), exactly the bug in Muhammad's 2026-12-07
+   screenshot. The :not([data-theme="dark"]) scope below
+   means these rules never match in dark mode at all, so
+   dark mode is genuinely untouched now.
    ============================================================ */
-html body .auth-shell { background: #faf9f6 !important; }
-html body .auth-shell .lp-hero::before { background: #faf9f6 !important; }
-html body .auth-shell .lp-hero::after { background: none !important; }
+html:not([data-theme="dark"]) body .auth-shell { background: #faf9f6 !important; }
+html:not([data-theme="dark"]) body .auth-shell .lp-hero::before { background: #faf9f6 !important; }
+html:not([data-theme="dark"]) body .auth-shell .lp-hero::after { background: none !important; }
+
+/* ROUND 133 (2026-12-07): the chat popup header subtitle
+   ("Ask from your material") must be white. The header is an
+   indigo gradient in both modes, but `.app small` (0,1,1)
+   outranks `.chatbot-popup-header *` (0,1,0), so the subtitle
+   rendered in muted dark slate on the indigo header. White
+   in both modes, full opacity. */
+html body .app .chatbot-popup-header .chatbot-popup-title small {
+  color: #ffffff !important;
+  -webkit-text-fill-color: #ffffff !important;
+  opacity: 1 !important;
+}
