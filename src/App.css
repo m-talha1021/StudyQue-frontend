@@ -15443,8 +15443,8 @@ html body .app main.container { padding-bottom: 40px !important; }
    Light mode untouched.
    ================================================================ */
 html[data-theme="dark"] body .app .input-card {
-  background: radial-gradient(300px 190px at 6% 0%, rgba(139, 92, 246, 0.16), transparent 65%), #000000 !important;
-  background-image: radial-gradient(300px 190px at 6% 0%, rgba(139, 92, 246, 0.16), transparent 65%) !important;
+  background: radial-gradient(380px 240px at 50% 55%, rgba(139, 92, 246, 0.22), transparent 65%), radial-gradient(300px 190px at 6% 0%, rgba(139, 92, 246, 0.16), transparent 65%), #000000 !important;
+  background-image: radial-gradient(380px 240px at 50% 55%, rgba(139, 92, 246, 0.22), transparent 65%), radial-gradient(300px 190px at 6% 0%, rgba(139, 92, 246, 0.16), transparent 65%) !important;
 }
 html[data-theme="dark"] body .app .action-section {
   background-image: radial-gradient(280px 180px at 96% 8%, rgba(99, 102, 241, 0.16), transparent 65%) !important;
