@@ -703,8 +703,9 @@ const TESTIMONIALS = [
 // the model to use clear headings but forbids Markdown symbols (#, **),
 // so a heading arrives as a plain short line. A line counts as a heading
 // when it is short, carries no sentence-ending punctuation, is not a
-// bullet or numbered item, and more content follows it. Used by the main
-// result view, the shared-result viewer and chat messages so headings
+// bullet, numbered item, or MCQ option ("A) ...", "B. ..."), and more
+// content follows it. Used by the main result view, the shared-result
+// viewer and chat messages so headings look the same everywhere.
 // Round 103: one place that maps a generation mode to its display
 // title. The result header used to fall through to "Quiz" for every
 // mode that wasn't summary/explain/ai-detector, so a Mind Map
@@ -727,7 +728,8 @@ function resultTitleForMode(mode) {
 function isResultHeadingLine(line, hasFollowingContent) {
   const text = line.trim();
   if (!text || !hasFollowingContent) return false;
-  if (/^[•\-*]/.test(text) || /^\d+[.)]/.test(text)) return false;
+  // MCQ options ("A) ...", "B. ...") are never headings.
+  if (/^[•\-*]/.test(text) || /^\d+[.)]/.test(text) || /^[A-Za-z][.)]\s/.test(text)) return false;
   if (/[.!?۔؟]$/.test(text)) return false;
   if (text.length > 60) return false;
   if (text.split(/\s+/).length > 7) return false;
@@ -838,6 +840,9 @@ function cleanResultLine(line) {
 
 function isResultHeadingLineForRender(cleanedText, markdownHeading, hasFollowingContent) {
   if (!cleanedText || !hasFollowingContent) return false;
+  // MCQ options ("A) ...", "B. ...") are never headings, even when the
+  // model wraps them in **...**.
+  if (/^[A-Za-z][.)]\s/.test(cleanedText)) return false;
   if (markdownHeading) {
     // Same guards as the PDF heading rule: a **-wrapped line counts
     // as a heading even when numbered ("**3. Contact Information**"),
@@ -1002,6 +1007,9 @@ function cleanPdfMarkdownLine(line) {
 
 function isPdfHeadingLine(cleanedText, markdownHeading, hasFollowingContent) {
   if (!cleanedText || !hasFollowingContent) return false;
+  // MCQ options ("A) ...", "B. ...") are never headings, even when the
+  // model wraps them in **...**.
+  if (/^[A-Za-z][.)]\s/.test(cleanedText)) return false;
   if (markdownHeading) {
     if (/[.!?۔؟]$/.test(cleanedText)) return false;
     if (cleanedText.length > 60) return false;
