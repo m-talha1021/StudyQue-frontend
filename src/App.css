@@ -15477,3 +15477,45 @@ html[data-theme="dark"] #root section.hero {
   background: radial-gradient(900px 900px at 0% 50%, rgba(139, 92, 246, 0.40) 0%, rgba(139, 92, 246, 0.20) 60%, transparent 75%), transparent !important;
   background-image: radial-gradient(900px 900px at 0% 50%, rgba(139, 92, 246, 0.40) 0%, rgba(139, 92, 246, 0.20) 60%, transparent 75%) !important;
 }
+
+/* ================================================================
+   ROUND 179 (2026-12-07): make the logged-in gradients VISIBLE.
+   Muhammad's screenshot showed the logged-in page with no visible
+   gradient anywhere, even though the gradients are in the live CSS.
+   Root cause: the gradients are painted on the card/section
+   backgrounds, but the cards' solid black children cover them —
+   the paste textarea and upload box (var(--w-tint) = black) hide
+   the Study Material card's circle, and the mode cards
+   (var(--w-card) = black) hide the mode-cards section's circles.
+   Only the thin padding slivers and the gaps between sections
+   showed anything, so the page read as plain black.
+   Fixes, dark mode only:
+   (1) The app-canvas washes (Round 149) are strengthened so purple
+   shows clearly in the empty gaps between sections.
+   (2) The paste textarea and upload box go transparent, so the
+   Study Material card's circle shows through them.
+   (3) Non-active mode cards go transparent (the active card keeps
+   its tint so the selection is still marked), so the section's
+   circles show through the cards. Light mode untouched.
+   ================================================================ */
+html[data-theme="dark"] #root > div.app {
+  background:
+    radial-gradient(540px 340px at 10% 6%, rgba(139, 92, 246, 0.35), transparent 65%),
+    radial-gradient(480px 300px at 92% 32%, rgba(99, 102, 241, 0.32), transparent 65%),
+    radial-gradient(500px 320px at 22% 78%, rgba(139, 92, 246, 0.30), transparent 65%),
+    #000000 !important;
+}
+html[data-theme="dark"] .app {
+  background:
+    radial-gradient(540px 340px at 10% 6%, rgba(139, 92, 246, 0.35), transparent 65%),
+    radial-gradient(480px 300px at 92% 32%, rgba(99, 102, 241, 0.32), transparent 65%),
+    radial-gradient(500px 320px at 22% 78%, rgba(139, 92, 246, 0.30), transparent 65%),
+    #000000 !important;
+}
+html[data-theme="dark"] body .app .input-card textarea,
+html[data-theme="dark"] body .app .input-card .upload-box {
+  background: transparent !important;
+}
+html[data-theme="dark"] body .app .mode-buttons .mode.mode:not(.active) {
+  background: transparent !important;
+}
