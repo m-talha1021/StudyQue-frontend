@@ -14765,6 +14765,18 @@ html body .auth-shell .lp-hero::after {
 }
 .sq-toast-success .sq-toast-icon { background: #16a34a; }
 .sq-toast-message { flex: 1; }
+/* ROUND 138: the "Upgrade your Plan" link inside a limit toast.
+   The toast is dark navy in both modes, so the link is light indigo
+   (same as the dark-mode "View Plans" link) for contrast. */
+.sq-toast-plans-link {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: #a5b4fc;
+  font: inherit;
+  text-decoration: underline;
+  cursor: pointer;
+}
 .sq-toast-close {
   flex: 0 0 auto;
   border: 0;

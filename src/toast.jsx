@@ -34,6 +34,35 @@ export function ToastHost() {
   const [confirmState, setConfirmState] = useState(null);
   const timerRef = useRef(null);
 
+  // ROUND 138: "Upgrade your Plan" inside a limit toast is a link to
+  // the Plans page. The toast lives outside App (main.jsx), so the
+  // click asks App to navigate via a window event instead of calling
+  // setAppView directly. The toast is dismissed so it does not linger
+  // over the Plans page.
+  const openPlansFromToast = () => {
+    setToast(null);
+    window.dispatchEvent(new CustomEvent("studyque:view-plans"));
+  };
+
+  const renderToastMessage = (message) => {
+    const linkText = "Upgrade your Plan";
+    const index = String(message).indexOf(linkText);
+    if (index === -1) return message;
+    return (
+      <>
+        {String(message).slice(0, index)}
+        <button
+          type="button"
+          className="sq-toast-plans-link"
+          onClick={openPlansFromToast}
+        >
+          {linkText}
+        </button>
+        {String(message).slice(index + linkText.length)}
+      </>
+    );
+  };
+
   useEffect(() => {
     const onToast = (event) => {
       window.clearTimeout(timerRef.current);
@@ -66,7 +95,7 @@ export function ToastHost() {
             <span className="sq-toast-icon" aria-hidden="true">
               {toast.type === "success" ? "✓" : "!"}
             </span>
-            <span className="sq-toast-message">{toast.message}</span>
+            <span className="sq-toast-message">{renderToastMessage(toast.message)}</span>
             <button
               type="button"
               className="sq-toast-close"
