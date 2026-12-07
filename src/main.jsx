@@ -4,6 +4,7 @@ import './index.css'
 import App from './App.jsx'
 import ErrorBoundary from './ErrorBoundary.jsx'
 import { ToastHost } from './toast.jsx'
+import { setupPwaInstall } from './pwaInstall.js'
 import { firebaseConfigError, missingFirebaseConfig } from './firebase.js'
 
 // Google Analytics 4: loaded ONLY when VITE_GA_MEASUREMENT_ID is set.
@@ -28,17 +29,12 @@ function initAnalytics() {
 
 initAnalytics()
 
-// Service worker (Round 109): makes StudyQue installable and speeds up
-// repeat visits. The worker itself is deliberately conservative —
-// hashed /assets/ files cache-first, page loads network-first, API
-// calls never cached — so a deploy is never masked by a stale shell.
-if (import.meta.env.PROD && 'serviceWorker' in navigator) {
-  window.addEventListener('load', () => {
-    navigator.serviceWorker.register('/sw.js').catch(() => {
-      // Offline support is a bonus; never break the app for it.
-    })
-  })
-}
+// Service worker (Round 109) + mobile-only install (Round 167):
+// setupPwaInstall registers the worker on mobile only (so the app is
+// installable there) and removes it on desktop (so Chrome stops
+// offering to install it there). It also captures the
+// beforeinstallprompt event for the hero install button.
+setupPwaInstall()
 
 // Shown instead of the app when Firebase env vars are missing, so a
 // misconfigured deploy shows what to fix instead of a blank page.

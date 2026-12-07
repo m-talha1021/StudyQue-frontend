@@ -14,6 +14,13 @@ import { mindmapToText } from "./mindmapText.js";
 import { detectAIText, aiDetectionReportAsText, remainingAIDetectorChecks, recordAIDetectorCheck, AI_DETECTOR_DAILY_LIMIT } from "./plagiarism.js";
 import { getPlanId, SAMPLE_LECTURE_TEXT } from "./planUtils.js";
 import { showToast, showConfirm } from "./toast.jsx";
+import {
+  isMobileDevice,
+  isIosDevice,
+  isStandalone,
+  getDeferredInstallPrompt,
+  clearDeferredInstallPrompt,
+} from "./pwaInstall.js";
 
 
 import "./App.css";
@@ -1184,6 +1191,38 @@ function appendPdfBodyLines(body, textContent) {
 
 function WelcomePage({ onLogin, onSignup, onPrivacy, onTerms, onFeedback, onPlans, onAbout, theme, onToggleTheme }) {
   const [featureDetail, setFeatureDetail] = useState(null);
+  // Round 167: mobile-only install. The "Install .apk" button is
+  // rendered on phones only (never on desktop), and hidden once the
+  // app is installed (standalone mode) or the install was accepted.
+  const [installDone, setInstallDone] = useState(false);
+  const showInstallButton =
+    isMobileDevice() && !isStandalone() && !installDone;
+  const handleInstallClick = async () => {
+    const promptEvent = getDeferredInstallPrompt();
+    if (promptEvent) {
+      try {
+        promptEvent.prompt();
+        const choice = await promptEvent.userChoice;
+        clearDeferredInstallPrompt();
+        if (choice && choice.outcome === "accepted") setInstallDone(true);
+        return;
+      } catch {
+        // Fall through to the fallback below.
+      }
+    }
+    if (isIosDevice()) {
+      // iPhones have no install prompt: Safari needs the manual step.
+      showToast("To install on iPhone: tap Share, then Add to Home Screen.");
+      return;
+    }
+    // Android without a prompt (in-app browser, or the prompt was
+    // already used): fall back to the native APK download.
+    window.open(
+      "https://drive.google.com/file/d/1qo3fmN5Q5lNlrwNZDYPFpqBLkTdGUjRR/view?usp=sharing",
+      "_blank",
+      "noopener,noreferrer"
+    );
+  };
   // Round 99: FAQ accordion — index of the one open question (null = none).
   const [openFaq, setOpenFaq] = useState(null);
   // Round 107: newsletter signup (public — no sign-in needed).
@@ -1306,7 +1345,8 @@ function WelcomePage({ onLogin, onSignup, onPrivacy, onTerms, onFeedback, onPlan
               <button type="button" className="lp-secondary" onClick={onLogin}>
                 I already have an account
               </button>
-            <button type="button" className="download-apk">
+            {showInstallButton && (
+            <button type="button" className="download-apk" onClick={handleInstallClick}>
               <svg
                 xmlns="http://w3.org"
                 viewBox="0 0 24 24"
@@ -1318,8 +1358,9 @@ function WelcomePage({ onLogin, onSignup, onPrivacy, onTerms, onFeedback, onPlan
               >
                 <path d="M12,16L7,11L8.4,9.55l2.6,2.6V4h2v8.15l2.6-2.6L17,11l-5,5ZM6,20q-0.82,0-1.41-0.59T4,18V15H6v3H18V15h2v3q0,0.82-0.59,1.41T18,20H6Z" />
               </svg>
-              <a href="https://drive.google.com/file/d/1qo3fmN5Q5lNlrwNZDYPFpqBLkTdGUjRR/view?usp=sharing" target="_blank" rel="noopener noreferrer"> Install .apk</a>
+              Install .apk
             </button>
+            )}
             </div>
             <ul className="lp-points">
               <li>English, Urdu and Arabic summaries</li>
