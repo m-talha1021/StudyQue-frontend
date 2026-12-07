@@ -15384,3 +15384,23 @@ html[data-theme="dark"] #root .ai-detector-source-row {
     height: clamp(380px, 30vw, 540px);
   }
 }
+
+/* ================================================================
+   ROUND 154 (2026-12-07): the bigger doodle (Round 153, up to
+   540px) was taller than the compact hero (~240px: min-height 0
+   + 22px/18px padding), so its top and bottom were cut off behind
+   the navbar and the content below. On desktop the hero now grows
+   to fit the doodle — min-height is the same clamp as the image
+   plus 48px clearance — and the heading/paragraph are vertically
+   centered in it. Mobile/tablet keep the compact hero. Both
+   light and dark modes.
+   ================================================================ */
+@media (min-width: 1101px) {
+  html body .app main.container > section.hero {
+    min-height: calc(clamp(380px, 30vw, 540px) + 48px);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-start;
+  }
+}
