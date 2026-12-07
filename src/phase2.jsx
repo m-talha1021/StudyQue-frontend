@@ -797,19 +797,6 @@ export function AboutPage({ onBack }) {
           chat questions, 1 transcription and 1 study plan a day. A Pro
           plan with higher limits is coming soon.
         </p>
-        <h2>Who built it</h2>
-        <p>
-          StudyQue is built by Muhammad Talha, a computer science student
-          who wanted a faster way to revise his own lectures — and decided
-          to share it.
-        </p>
-        <h2>Contact</h2>
-        <p>
-          Questions, ideas, or something broken? Email us at{" "}
-          <a href="mailto:0562talha@gmail.com">0562talha@gmail.com</a>{" "}
-          or find the project on{" "}
-          <a href="https://github.com/m-talha1021" target="_blank" rel="noreferrer">GitHub</a>.
-        </p>
       </article>
     </SubPageShell>
   );
