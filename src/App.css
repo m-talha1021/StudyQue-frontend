@@ -14950,3 +14950,38 @@ html[data-theme="dark"] body .app .chat-input-form button:hover:not(:disabled) {
 html[data-theme="dark"] body .app .message-avatar {
   border-color: rgba(148, 163, 184, 0.35);
 }
+
+/* Chat bubbles — one bubble per message (Dec 2026). The message ROW
+   used to carry its own background (indigo gradient for the user,
+   surface for the assistant) while the inner .message-content had a
+   different one, and the content is capped at 80% of the row — so
+   every bubble rendered as two overlapping shapes, a blue bubble
+   with a purple tab in both modes. The row is now transparent; only
+   the inner bubble is painted. The user text color is forced with
+   !important (including -webkit-text-fill-color) because the user's
+   question was rendering dark slate (#334155) on the blue bubble in
+   light mode even though the plain color rules said white. */
+html body .app .chat-message.assistant-message,
+html body .app .chat-message.user-message {
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+}
+html body .app .user-message .message-content,
+html body .app .user-message .message-content p,
+html body .app .user-message .message-content strong,
+html body .app .user-message .message-content em,
+html body .app .user-message .message-content code {
+  color: #ffffff !important;
+  -webkit-text-fill-color: #ffffff !important;
+}
+html body .app .assistant-message .message-content {
+  background: #f1f5f9 !important;
+  color: #0f172a !important;
+  border: 1px solid #e2e8f0 !important;
+}
+html[data-theme="dark"] body .app .assistant-message .message-content {
+  background: rgba(255, 255, 255, 0.06) !important;
+  color: #e4e4e7 !important;
+  border: 1px solid rgba(255, 255, 255, 0.06) !important;
+}
