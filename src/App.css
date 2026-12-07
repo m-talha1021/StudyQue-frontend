@@ -15447,11 +15447,11 @@ html[data-theme="dark"] body .app .input-card {
   background-image: radial-gradient(380px 240px at 50% 55%, rgba(139, 92, 246, 0.22), transparent 65%), radial-gradient(300px 190px at 6% 0%, rgba(139, 92, 246, 0.16), transparent 65%) !important;
 }
 html[data-theme="dark"] body .app .action-section {
-  background-image: radial-gradient(280px 180px at 96% 8%, rgba(99, 102, 241, 0.16), transparent 65%) !important;
+  background-image: radial-gradient(380px 380px at 50% 50%, rgba(109, 40, 217, 0.50) 0%, rgba(109, 40, 217, 0.22) 60%, transparent 75%), radial-gradient(280px 180px at 96% 8%, rgba(99, 102, 241, 0.16), transparent 65%) !important;
 }
 html[data-theme="dark"] body .app .transcription-card {
-  background: radial-gradient(300px 190px at 4% 92%, rgba(139, 92, 246, 0.16), transparent 65%), #000000 !important;
-  background-image: radial-gradient(300px 190px at 4% 92%, rgba(139, 92, 246, 0.16), transparent 65%) !important;
+  background: radial-gradient(380px 380px at 50% 50%, rgba(109, 40, 217, 0.50) 0%, rgba(109, 40, 217, 0.22) 60%, transparent 75%), radial-gradient(300px 190px at 4% 92%, rgba(139, 92, 246, 0.16), transparent 65%), #000000 !important;
+  background-image: radial-gradient(380px 380px at 50% 50%, rgba(109, 40, 217, 0.50) 0%, rgba(109, 40, 217, 0.22) 60%, transparent 75%), radial-gradient(300px 190px at 4% 92%, rgba(139, 92, 246, 0.16), transparent 65%) !important;
 }
 html[data-theme="dark"] body .app .dashboard-history-panel {
   background: radial-gradient(280px 180px at 98% 88%, rgba(99, 102, 241, 0.16), transparent 65%), #000000 !important;
@@ -15459,20 +15459,19 @@ html[data-theme="dark"] body .app .dashboard-history-panel {
 }
 
 /* ================================================================
-   ROUND 169 (2026-12-07) + ROUND 171 (2026-12-07): a purple
-   gradient in a CIRCLE shape in the logged-in hero, dark mode
-   only. (Round 165's big diffuse washes were reverted in Round
-   166.) Round 169 put a soft 400px circle at 18% 50% — but it read
-   as a diffuse wash, not a circle, so Round 171 replaced it with a
-   DEFINED round orb centred behind the heading: a brighter violet
-   core (0.40) holding to 60%, then a short feather to transparent
-   at 75%, so the round edge actually reads. Same selector as the
-   dark hero rule (which sets the hero transparent), appended last
-   so it wins. The heading/paragraph keep z-index 1 and the doodle
-   ::before sits above the gradient, so both stay visible. Light
-   mode untouched.
+   ROUND 169 (2026-12-07) + ROUND 171 (2026-12-07) + ROUND 172
+   (2026-12-07): a purple gradient in a CIRCLE shape in the
+   logged-in hero, dark mode only. (Round 165's big diffuse washes
+   were reverted in Round 166.) Round 169 put a soft 400px circle
+   at 18% 50% — but it read as a diffuse wash, not a circle, so
+   Round 171 replaced it with a DEFINED round orb centred behind
+   the heading. Round 172: Muhammad asked for the gradient to sit
+   on the LEFT side instead of behind the heading, so the orb moved
+   to 15% 50% (same size and edge). The heading/paragraph keep
+   z-index 1 and the doodle ::before sits above the gradient, so
+   both stay visible. Light mode untouched.
    ================================================================ */
 html[data-theme="dark"] #root section.hero {
-  background: radial-gradient(420px 420px at 50% 50%, rgba(139, 92, 246, 0.40) 0%, rgba(139, 92, 246, 0.20) 60%, transparent 75%), transparent !important;
-  background-image: radial-gradient(420px 420px at 50% 50%, rgba(139, 92, 246, 0.40) 0%, rgba(139, 92, 246, 0.20) 60%, transparent 75%) !important;
+  background: radial-gradient(420px 420px at 15% 50%, rgba(139, 92, 246, 0.40) 0%, rgba(139, 92, 246, 0.20) 60%, transparent 75%), transparent !important;
+  background-image: radial-gradient(420px 420px at 15% 50%, rgba(139, 92, 246, 0.40) 0%, rgba(139, 92, 246, 0.20) 60%, transparent 75%) !important;
 }
