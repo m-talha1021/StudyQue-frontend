@@ -15386,6 +15386,20 @@ html[data-theme="dark"] #root .ai-detector-source-row {
 }
 
 /* ================================================================
+   ROUND 155 (2026-12-07): white border on the Study Material
+   section itself in dark mode. The section is .input-card#inputcard
+   — its border comes from var(--w-line) (white since Round 152),
+   but an older rule (line ~13791) sets it to 1px solid #000
+   !important with an ID selector, which beats the variable rule —
+   so the section had no visible border at all. This override uses
+   the same ID plus the dark-theme attribute, so it wins. Light
+   mode keeps its black border on the white card.
+   ================================================================ */
+html[data-theme="dark"] body .app:not(.shared-result-page) .input-card#inputcard {
+  border: 1px solid #ffffff !important;
+}
+
+/* ================================================================
    ROUND 154 (2026-12-07): the bigger doodle (Round 153, up to
    540px) was taller than the compact hero (~240px: min-height 0
    + 22px/18px padding), so its top and bottom were cut off behind
