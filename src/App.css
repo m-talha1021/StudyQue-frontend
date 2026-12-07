@@ -12165,8 +12165,14 @@ html[data-theme="dark"] {
 
 /* --- 1. Page canvas --- */
 html[data-theme="dark"] body {
-  background: linear-gradient(180deg, #1e1b4b 0%, #0f172a 340px) !important;
-  background-color: #0f172a !important;
+  /* ROUND 145: pure black page canvas (was a navy gradient
+     #1e1b4b -> #0f172a). The welcome page's section backgrounds were
+     still showing this navy in his browser even though .auth-shell
+     is black — making the body itself black removes the last navy
+     layer behind everything. The logged-in app keeps its own
+     backgrounds; only the bare page canvas changes. */
+  background: #000000 !important;
+  background-color: #000000 !important;
   color: #e2e8f0 !important;
 }
 html[data-theme="dark"] .app {
@@ -12226,7 +12232,8 @@ html[data-theme="dark"] .feature-grid > div:hover {
   box-shadow: 0 14px 28px -10px rgba(0, 0, 0, 0.6) !important;
 }
 html[data-theme="dark"] .feature-grid span {
-  background: #0f172a !important;
+  /* ROUND 145: black icon chip (was #0f172a). */
+  background: #000000 !important;
   border-color: #334155 !important;
 }
 html[data-theme="dark"] .feature-grid strong {
@@ -14530,7 +14537,9 @@ html body .auth-shell .lp .feature-grid > div::before {
 html body .auth-shell .lp .feature-grid > div:hover { transform: translateY(-4px); border-color: rgba(165, 180, 252, 0.9) !important; box-shadow: 0 2px 4px rgba(15, 23, 42, 0.05), 0 28px 46px -20px rgba(79, 70, 229, 0.45); }
 html body .auth-shell .lp .feature-grid > div:hover::before { opacity: 1; }
 html[data-theme="dark"] body .auth-shell .lp .feature-grid > div {
-  background: linear-gradient(160deg, rgba(38, 46, 84, 0.72), rgba(21, 27, 49, 0.60)) !important;
+  /* ROUND 145: pure black (was a navy glass gradient) — the glass
+     gradient beat --lp-card, so the cards stayed navy. Border kept. */
+  background: #000000 !important;
   border: 1px solid rgba(129, 140, 248, 0.28) !important;
   box-shadow: 0 1px 2px rgba(0, 0, 0, 0.4), 0 18px 34px -20px rgba(0, 0, 0, 0.65);
 }
@@ -14542,7 +14551,9 @@ html body .auth-shell .lp-steps li {
   border: 1px solid rgba(255, 255, 255, 0.75) !important;
 }
 html[data-theme="dark"] body .auth-shell .lp-steps li {
-  background: linear-gradient(160deg, rgba(38, 46, 84, 0.72), rgba(21, 27, 49, 0.60)) !important;
+  /* ROUND 145: pure black (was the same navy glass gradient as the
+     feature cards). Border kept. */
+  background: #000000 !important;
   border: 1px solid rgba(129, 140, 248, 0.28) !important;
 }
 
@@ -15082,7 +15093,10 @@ html[data-theme="dark"] body .auth-shell .lp-how::after {
    glow uses ::after). Cards keep their dark surfaces; the hero keeps
    its own glows/orbs; the CTA keeps its purple gradient. Light mode
    untouched. */
-html[data-theme="dark"] body .auth-shell .lp-section { background: #000000; }
+/* ROUND 142: every section black in dark mode. ROUND 145: !important
+   added — the section backgrounds were still showing the navy body
+   color in his browser, so the section black now wins outright. */
+html[data-theme="dark"] body .auth-shell .lp-section { background: #000000 !important; }
 html[data-theme="dark"] body .auth-shell .lp-features,
 html[data-theme="dark"] body .auth-shell .lp-testimonials,
 html[data-theme="dark"] body .auth-shell .lp-faq,
