@@ -14365,26 +14365,18 @@ html body .auth-shell .lp-badge {
   margin-right: auto;
 }
 
-/* --- Hero: full-bleed lavender background, edge to edge. Diagnosis:
-   the #f7f7fd on .auth-shell (line 13362) never renders — the
-   #root > div.auth-shell ID rule (line ~9843) wins and paints a
-   near-white gradient instead, so the hero band read as white at
-   the sides. Fix scoped to the hero only: the existing mesh
-   ::before (already absolute, inset 0) now bleeds to the viewport
-   edges and carries the lavender #f7f7fd as its base layer under
-   the same mesh gradients. html/body + .auth-shell already have
-   overflow-x: clip, so the 100vw bleed cannot scroll sideways. --- */
+/* --- Hero: full-bleed off-white background in light mode (Dec 2026).
+   The lavender #f7f7fd base + indigo mesh made the hero read purple;
+   light mode is now a flat off-white #faf9f6. Dark mode keeps its own
+   rule below, untouched. The ::before still bleeds to the viewport
+   edges; html/body + .auth-shell already have overflow-x: clip, so
+   the 100vw bleed cannot scroll sideways. --- */
 html body .auth-shell .lp-hero::before {
   top: 0;
   bottom: 0;
   left: calc(50% - 50vw);
   right: calc(50% - 50vw);
-  background:
-    radial-gradient(640px 340px at 10% 0%, rgba(99, 102, 241, 0.17), transparent 62%),
-    radial-gradient(520px 300px at 92% 6%, rgba(139, 92, 246, 0.15), transparent 62%),
-    radial-gradient(560px 300px at 78% 100%, rgba(59, 130, 246, 0.09), transparent 62%),
-    radial-gradient(420px 240px at 28% 100%, rgba(99, 102, 241, 0.08), transparent 62%),
-    #f7f7fd;
+  background: #faf9f6;
 }
 html[data-theme="dark"] body .auth-shell .lp-hero::before {
   top: 0;
