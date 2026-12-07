@@ -1215,13 +1215,11 @@ function WelcomePage({ onLogin, onSignup, onPrivacy, onTerms, onFeedback, onPlan
       showToast("To install on iPhone: tap Share, then Add to Home Screen.");
       return;
     }
-    // Android without a prompt (in-app browser, or the prompt was
-    // already used): fall back to the native APK download.
-    window.open(
-      "https://drive.google.com/file/d/1qo3fmN5Q5lNlrwNZDYPFpqBLkTdGUjRR/view?usp=sharing",
-      "_blank",
-      "noopener,noreferrer"
-    );
+    // No install prompt available right now (in-app browser, or the
+    // prompt was already used): point the user at the browser's own
+    // install option instead of downloading anything. The old Drive
+    // APK link is gone from this button on purpose.
+    showToast("To install: open this site in Chrome, tap the menu (⋮), then Install app.");
   };
   // Round 99: FAQ accordion — index of the one open question (null = none).
   const [openFaq, setOpenFaq] = useState(null);
