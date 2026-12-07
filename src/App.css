@@ -13785,7 +13785,7 @@ html body .app .dashboard-stats-grid .dashboard-stat-card :is(h3,p,small) { colo
 @media (prefers-reduced-motion: reduce) { html body .app .mode-buttons .mode { transition: none; } }
 html body .app .dashboard-section > .dashboard-welcome { border-radius: 24px !important; border: 0 !important; padding: 34px 24px !important; background-image: linear-gradient(135deg,#312e81,#6d28d9) !important; }
 html body .app .mode-buttons .mode.active small { color: var(--w-soft) !important; }
-html body .app .action-section { padding: 24px !important; border-radius: 24px !important; }
+html body .app .action-section { padding: 24px 24px 150px !important; border-radius: 24px !important; }
 
 /* Black border around the Study Material card */
 html body .app:not(.shared-result-page) .input-card#inputcard { border: 1px solid #000 !important; }
@@ -15447,11 +15447,11 @@ html[data-theme="dark"] body .app .input-card {
   background-image: radial-gradient(340px 340px at 78% 35%, rgba(139, 92, 246, 0.35) 0%, rgba(139, 92, 246, 0.18) 60%, transparent 75%), radial-gradient(380px 240px at 50% 55%, rgba(139, 92, 246, 0.22), transparent 65%), radial-gradient(300px 190px at 6% 0%, rgba(139, 92, 246, 0.16), transparent 65%) !important;
 }
 html[data-theme="dark"] body .app .action-section {
-  background-image: radial-gradient(340px 340px at 12% 88%, rgba(109, 40, 217, 0.50) 0%, rgba(109, 40, 217, 0.22) 60%, transparent 75%), radial-gradient(360px 360px at 50% 85%, rgba(139, 92, 246, 0.35) 0%, rgba(139, 92, 246, 0.18) 60%, transparent 75%), radial-gradient(380px 380px at 50% 50%, rgba(109, 40, 217, 0.50) 0%, rgba(109, 40, 217, 0.22) 60%, transparent 75%), radial-gradient(280px 180px at 96% 8%, rgba(99, 102, 241, 0.16), transparent 65%) !important;
+  background-image: radial-gradient(340px 340px at 12% 88%, rgba(167, 139, 250, 0.50) 0%, rgba(167, 139, 250, 0.22) 60%, transparent 75%), radial-gradient(360px 360px at 50% 85%, rgba(139, 92, 246, 0.35) 0%, rgba(139, 92, 246, 0.18) 60%, transparent 75%), radial-gradient(380px 380px at 50% 50%, rgba(109, 40, 217, 0.50) 0%, rgba(109, 40, 217, 0.22) 60%, transparent 75%), radial-gradient(280px 180px at 96% 8%, rgba(99, 102, 241, 0.16), transparent 65%) !important;
 }
 html[data-theme="dark"] body .app .transcription-card {
-  background: radial-gradient(380px 380px at 50% 50%, rgba(109, 40, 217, 0.50) 0%, rgba(109, 40, 217, 0.22) 60%, transparent 75%), radial-gradient(300px 190px at 4% 92%, rgba(139, 92, 246, 0.16), transparent 65%), #000000 !important;
-  background-image: radial-gradient(380px 380px at 50% 50%, rgba(109, 40, 217, 0.50) 0%, rgba(109, 40, 217, 0.22) 60%, transparent 75%), radial-gradient(300px 190px at 4% 92%, rgba(139, 92, 246, 0.16), transparent 65%) !important;
+  background: radial-gradient(320px 320px at 10% 10%, rgba(167, 139, 250, 0.45) 0%, rgba(167, 139, 250, 0.20) 60%, transparent 75%), radial-gradient(380px 380px at 50% 50%, rgba(109, 40, 217, 0.50) 0%, rgba(109, 40, 217, 0.22) 60%, transparent 75%), radial-gradient(300px 190px at 4% 92%, rgba(139, 92, 246, 0.16), transparent 65%), #000000 !important;
+  background-image: radial-gradient(320px 320px at 10% 10%, rgba(167, 139, 250, 0.45) 0%, rgba(167, 139, 250, 0.20) 60%, transparent 75%), radial-gradient(380px 380px at 50% 50%, rgba(109, 40, 217, 0.50) 0%, rgba(109, 40, 217, 0.22) 60%, transparent 75%), radial-gradient(300px 190px at 4% 92%, rgba(139, 92, 246, 0.16), transparent 65%) !important;
 }
 html[data-theme="dark"] body .app .dashboard-history-panel {
   background: radial-gradient(280px 180px at 98% 88%, rgba(99, 102, 241, 0.16), transparent 65%), #000000 !important;
