@@ -52,9 +52,14 @@ const DashboardAnalytics = lazy(() =>
 );
 
 // Minimal fallback while a lazy chunk loads (first visit to a sub-view).
+// It uses the same .sf2-page shell as the loaded sub-pages (Planner,
+// Plans, Settings, …), so the loading view is exactly as wide as the
+// content that replaces it — no narrow loading state, no layout jump.
 function LazyPageFallback() {
   return (
-    <div style={{ padding: "48px 24px", textAlign: "center" }}>Loading…</div>
+    <main className="sf2-page">
+      <div style={{ padding: "48px 24px", textAlign: "center" }}>Loading…</div>
+    </main>
   );
 }
 
