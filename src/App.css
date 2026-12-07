@@ -15096,7 +15096,27 @@ html[data-theme="dark"] body .auth-shell .lp-how::after {
 /* ROUND 142: every section black in dark mode. ROUND 145: !important
    added — the section backgrounds were still showing the navy body
    color in his browser, so the section black now wins outright. */
+/* ROUND 142: every section black in dark mode. ROUND 145: !important
+   added — the section backgrounds were still showing the navy body
+   color in his browser, so the section black now wins outright. */
 html[data-theme="dark"] body .auth-shell .lp-section { background: #000000 !important; }
+
+/* ROUND 146 (2026-12-07): the welcome-page canvas was still navy
+   even though the cards had gone black. The cause was an older rule
+   with an ID selector that beat the black .auth-shell rule:
+   html[data-theme=dark] #root>div.auth-shell sets
+   background-color #0f172a + a #312e81 gradient, both !important.
+   An ID (1,2,2) beats a class selector (0,2,2), so this override
+   uses the same #root ID (same specificity, later in the file) to
+   make the canvas pure black in dark mode. The logged-in app
+   (#root>div.app) is deliberately untouched. Light mode untouched. */
+html[data-theme="dark"] #root,
+html[data-theme="dark"] #root > div.auth-shell {
+  background: #000000 !important;
+  background-color: #000000 !important;
+  background-image: none !important;
+}
+
 html[data-theme="dark"] body .auth-shell .lp-features,
 html[data-theme="dark"] body .auth-shell .lp-testimonials,
 html[data-theme="dark"] body .auth-shell .lp-faq,
