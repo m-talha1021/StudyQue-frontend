@@ -467,12 +467,17 @@ const decodeAudioFile = async (file) => {
   }
 };
 
-const transcribeFileInSegments = async (file, onProgress, forcedLanguage, signal) => {
+const transcribeFileInSegments = async (file, onProgress, forcedLanguage, signal, runId, capSeconds) => {
   const audioBuffer = await decodeAudioFile(file);
   if (signal?.aborted) {
     throw new DOMException("Transcription cancelled.", "AbortError");
   }
-  const pcm = toMono16k(audioBuffer);
+  let pcm = toMono16k(audioBuffer);
+  // Round 139: Free plan caps a run at its first 2 minutes. Slice the PCM
+  // before segmenting so no audio past the cap is ever sent.
+  if (capSeconds) {
+    pcm = pcm.subarray(0, Math.min(pcm.length, capSeconds * TRANSCRIPTION_SAMPLE_RATE));
+  }
 
   const segmentLength = TRANSCRIPTION_SAMPLE_RATE * TRANSCRIPTION_SEGMENT_SECONDS;
   const totalSegments = Math.max(1, Math.ceil(pcm.length / segmentLength));
@@ -480,6 +485,9 @@ const transcribeFileInSegments = async (file, onProgress, forcedLanguage, signal
   const transcripts = new Array(totalSegments).fill("");
   let language = forcedLanguage || "unknown";
   let completedSegments = 0;
+  // Round 139: the backend answers `capped: true` once the Free 2-minute
+  // cap is hit — stop sending further segments after that.
+  let capped = false;
 
   const transcribeSegment = async (index, languageForSegment) => {
     const start = index * segmentLength;
@@ -487,6 +495,11 @@ const transcribeFileInSegments = async (file, onProgress, forcedLanguage, signal
     const wavBlob = encodeWavBlob(segment, TRANSCRIPTION_SAMPLE_RATE);
     const formData = new FormData();
     formData.append("file", wavBlob, `${baseName}-part-${index + 1}.wav`);
+    // Round 139: one run_id per run, so the backend reserves exactly one
+    // transcription per run and tracks the 2-minute cap across segments.
+    if (runId) {
+      formData.append("run_id", runId);
+    }
     if (
       languageForSegment &&
       languageForSegment !== "unknown" &&
@@ -500,6 +513,9 @@ const transcribeFileInSegments = async (file, onProgress, forcedLanguage, signal
       signal,
     });
     transcripts[index] = data.transcript?.trim() || "";
+    if (data.capped) {
+      capped = true;
+    }
     completedSegments += 1;
     if (onProgress) onProgress(completedSegments, totalSegments);
     return data;
@@ -523,30 +539,37 @@ const transcribeFileInSegments = async (file, onProgress, forcedLanguage, signal
   }
 
   // Three at a time is a large speedup for long lectures without flooding
-  // the provider/backend with every segment at once.
-  const concurrency = 3;
-  let cursor = 0;
-  const workers = Array.from(
-    { length: Math.min(concurrency, remainingIndexes.length) },
-    async () => {
-      while (cursor < remainingIndexes.length) {
-        if (signal?.aborted) {
-          throw new DOMException("Transcription cancelled.", "AbortError");
-        }
-        const index = remainingIndexes[cursor];
-        cursor += 1;
-        const data = await transcribeSegment(index, language);
-        if (data.language && data.language !== "unknown") {
-          language = data.language;
+  // the provider/backend with every segment at once. A capped run sends
+  // no further segments.
+  if (!capped) {
+    const concurrency = 3;
+    let cursor = 0;
+    const workers = Array.from(
+      { length: Math.min(concurrency, remainingIndexes.length) },
+      async () => {
+        while (cursor < remainingIndexes.length) {
+          if (signal?.aborted) {
+            throw new DOMException("Transcription cancelled.", "AbortError");
+          }
+          if (capped) {
+            return;
+          }
+          const index = remainingIndexes[cursor];
+          cursor += 1;
+          const data = await transcribeSegment(index, language);
+          if (data.language && data.language !== "unknown") {
+            language = data.language;
+          }
         }
       }
-    }
-  );
-  await Promise.all(workers);
+    );
+    await Promise.all(workers);
+  }
 
   return {
     transcript: transcripts.filter(Boolean).join(" ").trim(),
     language,
+    capped,
   };
 };
 
@@ -688,7 +711,7 @@ function ExampleCard() {
 
 const FAQ_ITEMS = [
   ["What is StudyQue?", "StudyQue turns your lectures and notes into study material — summaries, quizzes, flashcards, mind maps and practice tests — so you can revise faster."],
-  ["Is StudyQue free?", "Yes. StudyQue is free to use, with daily limits on the Free plan (5 AI generations, 10 chat questions, 20 transcription minutes and 1 study plan a day). A Pro plan with higher limits is coming soon."],
+  ["Is StudyQue free?", "Yes. StudyQue is free to use, with daily limits on the Free plan (5 AI generations, 10 chat questions, 1 transcription and 1 study plan a day). A Pro plan with higher limits is coming soon."],
   ["How does it turn my lecture into study material?", "Paste your notes, upload a file, or transcribe a recording. Pick a tool — Summary, Quiz, Flashcards, Mind Map or Test — and the AI builds it from your material in about a minute."],
   ["What can I upload?", "You can paste text, upload PDF, DOCX, PPTX or image files, or transcribe an audio or video lecture."],
   ["What happens to my uploads?", "Your files and generated results are saved to your own account only. Nothing is public unless you share it with a link, and you can delete saved results any time."],
@@ -2325,9 +2348,10 @@ function App() {
   // Chat has its own limit (Free 20 questions/day) — the 5/day
   // generation limit never blocks it.
   const chatLocked = quota?.chat?.remaining === 0;
-  const transcriptionLocked =
-    quota !== null &&
-    Number(quota?.transcription_minutes?.remaining) <= 0;
+  // Round 139: transcription is counted per run, not per minute —
+  // Free 1 transcription/day, Pro 150/day (GET /api/quota returns
+  // transcription: { used, limit, remaining }).
+  const transcriptionLocked = quota?.transcription?.remaining === 0;
   const [showOnboarding, setShowOnboarding] = useState(false);
   const [oralUnsupported, setOralUnsupported] = useState(false);
   const [googleLoading, setGoogleLoading] = useState(false);
@@ -4475,9 +4499,35 @@ function App() {
           ? transcriptionSourceLanguage
           : "";
 
-      if (transcriptionFile.size <= DIRECT_UPLOAD_LIMIT) {
+      // Round 139: one run_id per run, so the backend reserves exactly one
+      // transcription per run and tracks the 2-minute cap across segments.
+      const runId =
+        typeof crypto !== "undefined" && crypto.randomUUID
+          ? crypto.randomUUID()
+          : `run-${Date.now()}-${Math.random().toString(36).slice(2)}`;
+
+      // Round 139: Free plan allows 1 transcription a day of at most
+      // 2 minutes. If the recording is longer, transcribe only its first
+      // 2 minutes via the segmented path. Unknown plan (quota not loaded)
+      // is never capped client-side — the backend enforces.
+      let capSeconds = 0;
+      if (quota?.plan === "free") {
+        try {
+          const audioBuffer = await decodeAudioFile(transcriptionFile);
+          if (audioBuffer.duration > 120) {
+            capSeconds = 120;
+          }
+        } catch {
+          // Decoding failed here — fall through to the normal size-based
+          // routing below and let the backend enforce the cap instead.
+          capSeconds = 0;
+        }
+      }
+
+      if (transcriptionFile.size <= DIRECT_UPLOAD_LIMIT && capSeconds === 0) {
         const formData = new FormData();
         formData.append("file", transcriptionFile);
+        formData.append("run_id", runId);
         if (forcedLanguage) {
           formData.append("language", forcedLanguage);
         }
@@ -4490,15 +4540,24 @@ function App() {
         // Files over 4 MB: decode in the browser and upload small WAV
         // segments that stay under Vercel's 4.5 MB request-body limit.
         // This allows recordings up to 100 MB without sending the original
-        // large file as one request.
+        // large file as one request. Free recordings over 2 minutes also
+        // take this path (capSeconds 120) even when small.
         data = await transcribeFileInSegments(transcriptionFile, (part, total) => {
           setTranscriptionProgress(`Transcribing part ${part} of ${total}…`);
-        }, forcedLanguage, transcriptionController.signal);
+        }, forcedLanguage, transcriptionController.signal, runId, capSeconds || undefined);
       }
 
       setTranscriptionText(data.transcript || "");
       setTranscriptionLanguage(data.language || "unknown");
-      setTranscriptionNotice("Transcription completed.");
+      if (data.capped) {
+        // Round 139: capped run — show the partial text exactly like a
+        // normal success, with the cap as the notice. No limit toast:
+        // this notice plus the locked line under the button (after
+        // refreshQuota below) are the limit message.
+        setTranscriptionNotice("Only the first 2 minutes were transcribed — Free plan allows 1 transcription a day (up to 2 minutes each).");
+      } else {
+        setTranscriptionNotice("Transcription completed.");
+      }
       if (data.transcript?.trim()) {
         await saveGeneratedHistory({
           title: `${transcriptionFile.name.replace(/\.[^.]+$/, "")} Transcript`,
@@ -8244,14 +8303,15 @@ function App() {
 
             {/* Round 135: the Transcribe button is never disabled for
                 having no file yet — it stays enabled from the start and
-                only locks when the day's 20 transcription minutes are
-                used up (transcriptionLocked) or a run is in progress.
+                only locks when the day's transcription is used up
+                (Round 139: Free 1 transcription/day, Pro 150/day —
+                transcriptionLocked) or a run is in progress.
                 Clicking it with no file shows "Please choose an audio
                 or video file first" (handled in transcribeLecture). */}
             <button type="button" className="transcription-submit-button" onClick={transcribeLecture} disabled={transcriptionLoading || transcriptionLocked}>
               {transcriptionLoading ? "Transcribing..." : "Transcribe"}
             </button>
-            {quota?.transcription_minutes && (
+            {quota?.transcription && (
               <p className="ai-detector-limit">
                 {transcriptionLocked ? (
                   <>
@@ -8261,7 +8321,7 @@ function App() {
                     </button>
                   </>
                 ) : (
-                  `${Math.round(quota.transcription_minutes.remaining * 10) / 10} min transcription left today`
+                  `${quota.transcription.remaining} transcription${quota.transcription.remaining === 1 ? "" : "s"} left today`
                 )}
               </p>
             )}
