@@ -681,7 +681,7 @@ function ExampleCard() {
 
 const FAQ_ITEMS = [
   ["What is StudyQue?", "StudyQue turns your lectures and notes into study material — summaries, quizzes, flashcards, mind maps and practice tests — so you can revise faster."],
-  ["Is StudyQue free?", "Yes. StudyQue is free to use, with daily limits on the Free plan (5 AI generations and 20 transcription minutes a day). A Pro plan with higher limits is coming soon."],
+  ["Is StudyQue free?", "Yes. StudyQue is free to use, with daily limits on the Free plan (5 AI generations, 20 chat questions and 20 transcription minutes a day). A Pro plan with higher limits is coming soon."],
   ["How does it turn my lecture into study material?", "Paste your notes, upload a file, or transcribe a recording. Pick a tool — Summary, Quiz, Flashcards, Mind Map or Test — and the AI builds it from your material in about a minute."],
   ["What can I upload?", "You can paste text, upload PDF, DOCX, PPTX or image files, or transcribe an audio or video lecture."],
   ["What happens to my uploads?", "Your files and generated results are saved to your own account only. Nothing is public unless you share it with a link, and you can delete saved results any time."],
@@ -2315,6 +2315,9 @@ function App() {
   // Lockout flags: only when quota is loaded AND remaining is 0.
   // quota === null locks nothing.
   const generationLocked = quota?.generation?.remaining === 0;
+  // Chat has its own limit (Free 20 questions/day) — the 5/day
+  // generation limit never blocks it.
+  const chatLocked = quota?.chat?.remaining === 0;
   const transcriptionLocked =
     quota !== null &&
     Number(quota?.transcription_minutes?.remaining) <= 0;
@@ -5757,9 +5760,10 @@ function App() {
     async (event) => {
       event.preventDefault();
 
-      // Locked out (Free plan used up its AI calls): the send button is
-      // disabled, and this also blocks submitting with the Enter key.
-      if (generationLocked) return;
+      // Locked out (Free plan used up its 20 daily chat questions):
+      // the send button is disabled, and this also blocks submitting
+      // with the Enter key.
+      if (chatLocked) return;
 
       const question =
         chatQuestion.trim();
@@ -9007,6 +9011,16 @@ function App() {
 
             </div>
 
+            {/* CHAT QUOTA — chat has its own daily limit (Free 20
+                questions/day), separate from the 5 AI generations. */}
+            {quota?.chat && (
+              <p className="ai-detector-limit chat-quota-line">
+                {chatLocked
+                  ? "No chat questions left today — come back tomorrow. Upgrade your Plan"
+                  : `${quota.chat.remaining} of ${quota.chat.limit} chat questions left today`}
+              </p>
+            )}
+
             {/* CHAT MESSAGES */}
 
             <div
@@ -9137,7 +9151,7 @@ function App() {
                   !materialReady ||
                   chatLoading ||
                   !chatQuestion.trim() ||
-                  generationLocked
+                  chatLocked
                 }
               >
 

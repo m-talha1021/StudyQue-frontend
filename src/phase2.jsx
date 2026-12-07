@@ -27,7 +27,8 @@ async function newsletterAuthHeaders() {
 // PLANS
 // --------------------------------------------------------
 // Free quotas match the Phase 1 backend caps. Pro is fixed at 150 AI
-// calls and 280 transcription minutes per day.
+// calls and 280 transcription minutes per day. Chat has its own
+// counter: 20 questions/day on Free, 150/day on Pro.
 // The backend reads a `plan` field on users/{uid}; a missing
 // field means "free". Pro is NOT for sale yet — the upgrade
 // button is disabled and labelled "coming soon".
@@ -38,9 +39,11 @@ export const PLANS = {
     name: "Free",
     price: "Rs. 0",
     aiCallsPerDay: 5,
+    chatQuestionsPerDay: 20,
     transcriptionMinutesPerDay: 20,
     features: [
-      "5 AI calls per day (summary, quiz, flashcards, chat, tests, mind maps, oral exam)",
+      "5 AI calls per day (summary, quiz, flashcards, tests, mind maps, oral exam)",
+      "20 chat questions per day",
       "20 transcription minutes per day",
       "Plagiarism Checker — 2 document checks per day (AI or human-written)",
       "Study Planner with exam countdown",
@@ -54,9 +57,11 @@ export const PLANS = {
     name: "Pro",
     price: "Coming soon",
     aiCallsPerDay: 150,
+    chatQuestionsPerDay: 150,
     transcriptionMinutesPerDay: 280,
     features: [
       "150 AI calls per day — 30x the Free plan",
+      "150 chat questions per day",
       "280 transcription minutes per day — 14x the Free plan",
       "Everything in Free — Mind Maps, Study Planner, Plagiarism Checker and more",
       "Priority generation when the service is busy",
@@ -306,6 +311,8 @@ export function PlansPage({ currentPlan, onBack, backLabel = "Go back" }) {
               <p className="sf2-plan-price">{plan.price}</p>
               <p className="sf2-plan-limits">
                 <strong>{plan.aiCallsPerDay} AI calls / day</strong>
+                <br />
+                <strong>{plan.chatQuestionsPerDay} chat questions / day</strong>
                 <br />
                 <strong>{plan.transcriptionMinutesPerDay} transcription minutes / day</strong>
               </p>

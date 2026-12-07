@@ -14874,3 +14874,79 @@ html body .message-content p:empty {
     transform: translateX(-16px);
   }
 }
+
+/* Chatbot colors — theme-aware (Dec 2026). The chatbot's bubble and
+   input colors used to be dark-only values with no theme qualifier,
+   so in light mode the assistant's text (#e4e4e7 on a light surface)
+   was nearly invisible and the input bar was dark navy inside a white
+   popup. Light mode now gets light bubbles/input; dark mode keeps its
+   existing dark look, made explicit here so it wins over the old
+   unqualified rules. */
+html body .app .assistant-message .message-content {
+  background: #f1f5f9;
+  color: #0f172a;
+  border: 1px solid #e2e8f0;
+}
+html body .app .user-message .message-content {
+  background: #2563eb;
+  color: #ffffff;
+}
+html body .app .chat-input-form {
+  background: #ffffff;
+  border-top: 1px solid #e2e8f0;
+}
+html body .app .chat-input-form input {
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  color: #0f172a;
+}
+html body .app .chat-input-form input::placeholder {
+  color: #94a3b8;
+}
+html body .app .chat-input-form input:focus {
+  border-color: #4f46e5;
+  box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.12);
+}
+html body .app .chat-input-form button {
+  background: #4f46e5;
+  color: #ffffff;
+}
+html body .app .chat-input-form button:hover:not(:disabled) {
+  background: #4338ca;
+}
+html body .app .chat-quota-line {
+  margin: 0 16px 4px;
+  padding-top: 8px;
+}
+html[data-theme="dark"] body .app .assistant-message .message-content {
+  background: rgba(255, 255, 255, 0.06);
+  color: #e4e4e7;
+  border: 1px solid rgba(255, 255, 255, 0.06);
+}
+html[data-theme="dark"] body .app .user-message .message-content {
+  background: #2563eb;
+  color: #ffffff;
+}
+html[data-theme="dark"] body .app .chat-input-form {
+  background: #0b172a;
+  border-top: 1px solid rgba(96, 165, 250, 0.12);
+}
+html[data-theme="dark"] body .app .chat-input-form input {
+  background: #0f1f38;
+  border: 1px solid rgba(96, 165, 250, 0.16);
+  color: #f8fafc;
+}
+html[data-theme="dark"] body .app .chat-input-form input:focus {
+  border-color: #3b82f6;
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.12);
+}
+html[data-theme="dark"] body .app .chat-input-form button {
+  background: #2563eb;
+  color: #ffffff;
+}
+html[data-theme="dark"] body .app .chat-input-form button:hover:not(:disabled) {
+  background: #1d4ed8;
+}
+html[data-theme="dark"] body .app .message-avatar {
+  border-color: rgba(148, 163, 184, 0.35);
+}
