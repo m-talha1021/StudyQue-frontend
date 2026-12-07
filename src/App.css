@@ -15402,21 +15402,23 @@ html[data-theme="dark"] body .app:not(.shared-result-page) .input-card#inputcard
 }
 
 /* ================================================================
-   ROUND 154 (2026-12-07): the bigger doodle (Round 153, up to
-   540px) was taller than the compact hero (~240px: min-height 0
-   + 22px/18px padding), so its top and bottom were cut off behind
-   the navbar and the content below. On desktop the hero now grows
-   to fit the doodle — min-height is the same clamp as the image
-   plus 48px clearance — and the heading/paragraph are vertically
-   centered in it. Mobile/tablet keep the compact hero. Both
-   light and dark modes.
+   ROUND 158 (2026-12-07): center the hero text on screen.
+   The heading was left-aligned (Round 154 set align-items:
+   flex-start). Desktop: align-items center so the h1/p boxes
+   center in the flex column. All screens: text-align center on
+   the section so the two heading lines center (the paragraph was
+   already centered by its auto margins). The faint doodle stays
+   on the right as a background.
    ================================================================ */
+.app main.container > section.hero { position: relative; text-align: center; }
+
 @media (min-width: 1101px) {
   html body .app main.container > section.hero {
     min-height: calc(clamp(380px, 30vw, 540px) + 48px);
     display: flex;
     flex-direction: column;
     justify-content: center;
-    align-items: flex-start;
+    align-items: center;
+    text-align: center;
   }
 }
