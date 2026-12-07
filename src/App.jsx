@@ -681,7 +681,7 @@ function ExampleCard() {
 
 const FAQ_ITEMS = [
   ["What is StudyQue?", "StudyQue turns your lectures and notes into study material — summaries, quizzes, flashcards, mind maps and practice tests — so you can revise faster."],
-  ["Is StudyQue free?", "Yes. StudyQue is free to use, with daily limits on the Free plan (5 AI generations, 20 chat questions and 20 transcription minutes a day). A Pro plan with higher limits is coming soon."],
+  ["Is StudyQue free?", "Yes. StudyQue is free to use, with daily limits on the Free plan (5 AI generations, 20 chat questions, 20 transcription minutes and 1 study plan a day). A Pro plan with higher limits is coming soon."],
   ["How does it turn my lecture into study material?", "Paste your notes, upload a file, or transcribe a recording. Pick a tool — Summary, Quiz, Flashcards, Mind Map or Test — and the AI builds it from your material in about a minute."],
   ["What can I upload?", "You can paste text, upload PDF, DOCX, PPTX or image files, or transcribe an audio or video lecture."],
   ["What happens to my uploads?", "Your files and generated results are saved to your own account only. Nothing is public unless you share it with a link, and you can delete saved results any time."],
@@ -3969,13 +3969,15 @@ function App() {
 
   // Compress large camera/photos in the browser before uploading. This reduces
   // upload time and OCR latency; if the browser cannot decode the format, keep
-  // the original file and let the backend handle it.
+  // the original file and let the backend handle it. Camera photos are
+  // several MB at 4000px — 1600px is plenty for the model to read a page,
+  // and the smaller file uploads far faster on mobile data.
   const compressStudyImage = async (file) => {
-    if (!file || !file.type?.startsWith("image/") || file.size < 1.2 * 1024 * 1024) return file;
+    if (!file || !file.type?.startsWith("image/") || file.size < 0.8 * 1024 * 1024) return file;
     if (!("createImageBitmap" in window)) return file;
     try {
       const bitmap = await createImageBitmap(file);
-      const maxDimension = 2000;
+      const maxDimension = 1600;
       const scale = Math.min(1, maxDimension / Math.max(bitmap.width, bitmap.height));
       const canvas = document.createElement("canvas");
       canvas.width = Math.max(1, Math.round(bitmap.width * scale));

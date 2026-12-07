@@ -1,8 +1,10 @@
 // ========================================================
 // STUDYFLOW AI — STUDY PLANNER
 // ========================================================
-// Local, deterministic exam planner: no AI call, no quota,
-// no backend. A plan lives in users/{uid}/studyPlans:
+// Local, deterministic exam planner: no AI call. A plan lives in
+// users/{uid}/studyPlans. Creating a plan is limited server-side to
+// 1 a day on the Free plan (POST /api/plan-check); editing a plan or
+// ticking off days is never limited.
 //   { name, examDate (ISO "YYYY-MM-DD"), topics[],
 //     minutesPerDay, studyDays [0-6, JS getDay()],
 //     schedule [{ date, topic, minutes, done }], createdAt }
@@ -16,6 +18,17 @@ import { useEffect, useState } from "react";
 import { getFirebase } from "./firebase";
 import { SubPageShell } from "./phase2.jsx";
 import { showToast, showConfirm } from "./toast.jsx";
+
+// Same backend base as App.jsx (plan-check, Round 127).
+const API_BASE_URL =
+  (import.meta.env?.VITE_API_BASE_URL ||
+    "https://studyque-backend.vercel.app").replace(/\/+$/, "");
+
+async function planCheckHeaders() {
+  const fb = await getFirebase();
+  const token = await fb.getIdToken(fb.auth.currentUser);
+  return { "Content-Type": "application/json", Authorization: `Bearer ${token}` };
+}
 
 // Weekday pickers, Monday first (values are JS getDay() numbers).
 export const PLANNER_WEEKDAYS = [
@@ -231,6 +244,29 @@ export function StudyPlannerPage({ user, onBack }) {
       );
       return;
     }
+    // Free plan: 1 study plan a day, counted server-side
+    // (POST /api/plan-check, server clock — changing the device clock
+    // cannot reset it). A 429 means today's plan is already used.
+    // Any other failure (network, backend hiccup) lets the create go
+    // ahead; the check is a limiter, not a gate on a broken connection.
+    try {
+      const headers = await planCheckHeaders();
+      const check = await fetch(`${API_BASE_URL}/api/plan-check`, {
+        method: "POST",
+        headers,
+        body: JSON.stringify({}),
+      });
+      if (check.status === 429) {
+        const data = await check.json().catch(() => ({}));
+        setFormError(
+          data.error ||
+            "You've already created a study plan today. The Free plan allows 1 study plan a day — come back tomorrow."
+        );
+        return;
+      }
+    } catch {
+      // Fall through to creating the plan.
+    }
     setSaving(true);
     try {
       const ref = await fb.addDoc(fb.collection(fb.db, "users", uid, "studyPlans"), {
@@ -405,6 +441,10 @@ export function StudyPlannerPage({ user, onBack }) {
                   {formError}
                 </p>
               )}
+              <p className="sf-planner-meta">
+                Free plan: you can create 1 study plan a day. Editing a plan
+                or ticking off days never counts against it.
+              </p>
               <div className="sf-planner-form-actions">
                 <button
                   type="submit"
