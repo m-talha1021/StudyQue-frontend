@@ -15380,8 +15380,8 @@ html[data-theme="dark"] #root .ai-detector-source-row {
    ================================================================ */
 @media (min-width: 1101px) {
   #root .app section.hero::before {
-    width: clamp(380px, 30vw, 540px);
-    height: clamp(380px, 30vw, 540px);
+    width: clamp(340px, 26vw, 440px);
+    height: clamp(340px, 26vw, 440px);
     /* ROUND 156: nudge the doodle a little above center (was top 50%). */
     top: 42%;
   }
@@ -15402,19 +15402,22 @@ html[data-theme="dark"] body .app:not(.shared-result-page) .input-card#inputcard
 }
 
 /* ================================================================
-   ROUND 158 (2026-12-07): center the hero text on screen.
-   The heading was left-aligned (Round 154 set align-items:
-   flex-start). Desktop: align-items center so the h1/p boxes
-   center in the flex column. All screens: text-align center on
-   the section so the two heading lines center (the paragraph was
-   already centered by its auto margins). The faint doodle stays
-   on the right as a background.
+   ROUND 159 (2026-12-07): reduce the big empty gaps above and
+   below the Study Material section. The gaps came from the tall
+   hero: Round 153 grew the doodle to 540px and Round 154 grew the
+   hero to fit it (~588px), so ~440px of the hero was empty space
+   around the short centered heading. The doodle is now 440px max
+   (still ~47% bigger than the original 300px) and the hero shrinks
+   to match, so the doodle stays whole and the gaps shrink ~100px.
+   The "What would you like to do?" section also moves closer to
+   the card (margin-top 45px -> 24px), and the page bottom padding
+   is tightened (80px -> 40px). Both light and dark modes.
    ================================================================ */
 .app main.container > section.hero { position: relative; text-align: center; }
 
 @media (min-width: 1101px) {
   html body .app main.container > section.hero {
-    min-height: calc(clamp(380px, 30vw, 540px) + 48px);
+    min-height: calc(clamp(340px, 26vw, 440px) + 48px);
     display: flex;
     flex-direction: column;
     justify-content: center;
@@ -15422,3 +15425,6 @@ html[data-theme="dark"] body .app:not(.shared-result-page) .input-card#inputcard
     text-align: center;
   }
 }
+
+html body .app .action-section { margin-top: 24px !important; }
+html body .app main.container { padding-bottom: 40px !important; }
