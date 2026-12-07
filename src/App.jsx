@@ -7810,13 +7810,8 @@ function App() {
                         : `✨ Generate ${mode}`}
           </button>
 
-          {/* Remaining-count line only; the locked message now lives
-              under "What would you like to do?" above. */}
-          {mode !== "ai-detector" && quota?.generation && !generationLocked && (
-            <p className="ai-detector-limit">
-              {`${quota.generation.remaining} of ${quota.generation.limit} AI calls left today`}
-            </p>
-          )}
+          {/* The remaining-count line lives only under "What would
+              you like to do?" above (Round 130) — not here. */}
 
           {mode === "ai-detector" && (
             <p className="ai-detector-limit">
