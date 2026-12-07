@@ -13479,7 +13479,9 @@ html[data-theme="dark"] .rich-footer-col button:active {
   box-shadow: none !important;
 }
 html[data-theme="dark"] .rich-footer-bottom {
-  border-top: none !important;
+  /* ROUND 141: thin divider line above the strip — the footer main
+     area is black too since Round 140, so the strip blended into it. */
+  border-top: 1px solid #334155 !important;
   /* ROUND 139: black strip in dark mode (was indigo #1e1b4b). */
   background: #000000 !important;
   background-color: #000000 !important;
