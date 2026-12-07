@@ -2868,6 +2868,17 @@ function App() {
   // SCROLL LISTENER
   // ========================================================
 
+  // ROUND 138: the limit toast's "Upgrade your Plan" link (rendered
+  // by ToastHost outside App) asks to open the Plans page via this
+  // event — same destination as the "View Plans" buttons.
+  useEffect(() => {
+    const openPlans = () => setAppView("plans");
+    window.addEventListener("studyque:view-plans", openPlans);
+    return () => {
+      window.removeEventListener("studyque:view-plans", openPlans);
+    };
+  }, []);
+
   useEffect(() => {
     const handleScroll = () => {
       setShowGoUp(window.scrollY > 300);
