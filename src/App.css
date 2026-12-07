@@ -15460,18 +15460,20 @@ html[data-theme="dark"] body .app .dashboard-history-panel {
 
 /* ================================================================
    ROUND 169 (2026-12-07) + ROUND 171 (2026-12-07) + ROUND 172
-   (2026-12-07): a purple gradient in a CIRCLE shape in the
-   logged-in hero, dark mode only. (Round 165's big diffuse washes
-   were reverted in Round 166.) Round 169 put a soft 400px circle
-   at 18% 50% — but it read as a diffuse wash, not a circle, so
-   Round 171 replaced it with a DEFINED round orb centred behind
-   the heading. Round 172: Muhammad asked for the gradient to sit
-   on the LEFT side instead of behind the heading, so the orb moved
-   to 15% 50% (same size and edge). The heading/paragraph keep
-   z-index 1 and the doodle ::before sits above the gradient, so
+   (2026-12-07) + ROUND 174 (2026-12-07): a purple gradient in a
+   CIRCLE shape in the logged-in hero, dark mode only. (Round 165's
+   big diffuse washes were reverted in Round 166.) Round 169 put a
+   soft 400px circle at 18% 50% — but it read as a diffuse wash, not
+   a circle, so Round 171 replaced it with a DEFINED round orb
+   centred behind the heading. Round 172: Muhammad asked for the
+   gradient to sit on the LEFT side instead of behind the heading, so
+   the orb moved to 15% 50% (same size and edge). Round 174: he asked
+   for the circle to fill the FULL LEFT side, so the orb grew to
+   900px centred on the left edge (0% 50%). The heading/paragraph
+   keep z-index 1 and the doodle ::before sits above the gradient, so
    both stay visible. Light mode untouched.
    ================================================================ */
 html[data-theme="dark"] #root section.hero {
-  background: radial-gradient(420px 420px at 15% 50%, rgba(139, 92, 246, 0.40) 0%, rgba(139, 92, 246, 0.20) 60%, transparent 75%), transparent !important;
-  background-image: radial-gradient(420px 420px at 15% 50%, rgba(139, 92, 246, 0.40) 0%, rgba(139, 92, 246, 0.20) 60%, transparent 75%) !important;
+  background: radial-gradient(900px 900px at 0% 50%, rgba(139, 92, 246, 0.40) 0%, rgba(139, 92, 246, 0.20) 60%, transparent 75%), transparent !important;
+  background-image: radial-gradient(900px 900px at 0% 50%, rgba(139, 92, 246, 0.40) 0%, rgba(139, 92, 246, 0.20) 60%, transparent 75%) !important;
 }
