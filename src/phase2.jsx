@@ -793,9 +793,9 @@ export function AboutPage({ onBack }) {
         </p>
         <h2>Free to use</h2>
         <p>
-          StudyQue is free: the Free plan includes 5 AI generations and 1
-          transcription a day. A Pro plan with higher limits is
-          coming soon.
+          StudyQue is free: the Free plan includes 5 AI generations, 10
+          chat questions, 1 transcription and 1 study plan a day. A Pro
+          plan with higher limits is coming soon.
         </p>
         <h2>Who built it</h2>
         <p>
