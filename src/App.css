@@ -15189,11 +15189,14 @@ html[data-theme="dark"] .app {
     #000000 !important;
 }
 
-/* Navbar (was indigo #1e1b4b) + mobile menu panel. */
+/* Navbar: ROUND 150 — back to indigo #1e1b4b in dark mode (Muhammad
+   wants the logged-in navbar indigo again; Round 148 had made it
+   black). The border-bottom #312e81 and shadow from the original
+   rule still apply. Mobile menu panel indigo too. */
 html[data-theme="dark"] .app-navbar,
 html[data-theme="dark"] .app-navbar .app-nav-links.mobile-open {
-  background: #000000 !important;
-  background-color: #000000 !important;
+  background: #1e1b4b !important;
+  background-color: #1e1b4b !important;
   background-image: none !important;
 }
 
