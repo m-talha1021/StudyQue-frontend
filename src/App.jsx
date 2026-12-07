@@ -688,7 +688,7 @@ function ExampleCard() {
 
 const FAQ_ITEMS = [
   ["What is StudyQue?", "StudyQue turns your lectures and notes into study material — summaries, quizzes, flashcards, mind maps and practice tests — so you can revise faster."],
-  ["Is StudyQue free?", "Yes. StudyQue is free to use, with daily limits on the Free plan (5 AI generations, 20 chat questions, 20 transcription minutes and 1 study plan a day). A Pro plan with higher limits is coming soon."],
+  ["Is StudyQue free?", "Yes. StudyQue is free to use, with daily limits on the Free plan (5 AI generations, 10 chat questions, 20 transcription minutes and 1 study plan a day). A Pro plan with higher limits is coming soon."],
   ["How does it turn my lecture into study material?", "Paste your notes, upload a file, or transcribe a recording. Pick a tool — Summary, Quiz, Flashcards, Mind Map or Test — and the AI builds it from your material in about a minute."],
   ["What can I upload?", "You can paste text, upload PDF, DOCX, PPTX or image files, or transcribe an audio or video lecture."],
   ["What happens to my uploads?", "Your files and generated results are saved to your own account only. Nothing is public unless you share it with a link, and you can delete saved results any time."],
@@ -2479,6 +2479,12 @@ function App() {
   // Allows the in-flight transcription to be cancelled when the user
   // removes the file with the × button mid-run.
   const transcriptionAbortControllerRef = useRef(null);
+  // Guards the chat submit against a double submit (two rapid Enter
+  // presses / double-clicks before the loading state disables the
+  // button): one user message must reserve exactly one chat question,
+  // and the chatbot's reply — part of the same /api/chat response —
+  // is never counted separately.
+  const chatSubmitInFlightRef = useRef(false);
   const [transcriptionText, setTranscriptionText] = useState("");
   const [transcriptionLanguage, setTranscriptionLanguage] = useState("");
   const [transcriptionError, setTranscriptionError] = useState("");
@@ -5815,6 +5821,14 @@ function App() {
         return;
       }
 
+      // One user message = one chat question. Ignore a second submit
+      // while a question is already in flight (double Enter / double
+      // click), so it can never reserve a second question.
+      if (chatSubmitInFlightRef.current) {
+        return;
+      }
+      chatSubmitInFlightRef.current = true;
+
       // Save user message
       const previousMessages =
         chatMessages;
@@ -5922,6 +5936,7 @@ function App() {
 
       } finally {
         setChatLoading(false);
+        chatSubmitInFlightRef.current = false;
         refreshQuota();
       }
     };

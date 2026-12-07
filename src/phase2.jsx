@@ -40,11 +40,11 @@ export const PLANS = {
     name: "Free",
     price: "Rs. 0",
     aiCallsPerDay: 5,
-    chatQuestionsPerDay: 20,
+    chatQuestionsPerDay: 10,
     transcriptionMinutesPerDay: 20,
     features: [
       "5 AI calls per day (summary, quiz, flashcards, tests, mind maps, oral exam)",
-      "20 chat questions per day",
+      "10 chat questions per day",
       "20 transcription minutes per day",
       "Plagiarism Checker — 2 document checks per day (AI or human-written)",
       "Study Planner with exam countdown — 1 study plan a day",

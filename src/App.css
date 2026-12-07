@@ -13072,9 +13072,14 @@ html[data-theme="dark"] .quota-plans-link {
 }
 
 /* Space between the daily-limit note under "What would you like to do?"
-   and the mode buttons below it. */
+   and the mode buttons below it. The remaining-calls line ("X of 5 AI
+   calls left today") and the locked note ("Daily free limit reached")
+   both use this class — Round 134 makes them bigger (15px, up from
+   the shared .ai-detector-limit 13px) so they are easy to read. */
 .quota-heading-note {
   margin-bottom: 16px;
+  font-size: 15px;
+  line-height: 1.5;
 }
 
 /* Welcome feature cards are clickable (Task H). */
@@ -15015,4 +15020,13 @@ html body .app .chatbot-popup-header .chatbot-popup-title small {
   color: #ffffff !important;
   -webkit-text-fill-color: #ffffff !important;
   opacity: 1 !important;
+}
+
+/* ROUND 134 (2026-12-07): the chat "Study material is ready"
+   bar must have square corners — no radius. It inherited
+   border-radius: var(--sf-radius-sm) from the grouped
+   .transcription-selected-file, .chat-material-status rule.
+   (The transcription file chip keeps its radius.) */
+.chatbot-popup .chat-material-status {
+  border-radius: 0 !important;
 }
