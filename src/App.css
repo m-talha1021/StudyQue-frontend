@@ -15286,30 +15286,83 @@ html[data-theme="dark"] #root .chatbot-popup {
    --w-card was #151b31, --w-tint #1b2240, --w-line #2c3457 — that
    is why the paste textarea, upload zone and mode cards still
    showed navy in his screenshots. Setting --w-card/--w-tint to
-   black and --w-line to off-white (#e2e8f0) fixes the input card,
+   black and --w-line to off-white (#ffffff) fixes the input card,
    paste textarea, upload zone, mode cards and stat cards in one
    move. The transcription card used direct #1e293b/#334155 values,
    so it gets its own override; same for the language select
-   (#0f1b3d) and the choose-file button. The selected mode card
+   (#0f1b3d) and the choose-file button. ROUND 152: the borders are
+   now pure white (#ffffff), not off-white. The selected mode card
    keeps its purple 2px border (it marks the selection), and the
    stat cards keep their purple top accent. Light mode untouched.
    ================================================================ */
 html[data-theme="dark"] body .app:not(.shared-result-page) {
   --w-card: #000000;
   --w-tint: #000000;
-  --w-line: #e2e8f0;
+  --w-line: #ffffff;
 }
 html[data-theme="dark"] body .app .transcription-card {
   background: #000000 !important;
-  border-color: #e2e8f0 !important;
+  border-color: #ffffff !important;
 }
 html[data-theme="dark"] body .app .input-card .upload-box {
-  border-color: #e2e8f0 !important;
+  border-color: #ffffff !important;
 }
 html[data-theme="dark"] body .app #transcription-language {
   background: #000000 !important;
-  border-color: #e2e8f0 !important;
+  border-color: #ffffff !important;
 }
 html[data-theme="dark"] body .app .transcription-choose-button {
-  border-color: #e2e8f0 !important;
+  border-color: #ffffff !important;
+}
+
+/* ================================================================
+   ROUND 152 (2026-12-07): white borders on ALL app boxes in dark
+   mode. Muhammad said the border color should be white, not
+   off-white — so every app surface that had a dark #334155 /
+   #2c3457 border now gets a white one: dashboard panels, history,
+   stat cards, file rows, planner, plans/settings, mindmap, modals,
+   chatbot popup, detector rows, secondary buttons. KEPT: the
+   selected mode card's purple border, the stat cards' purple top
+   accent, selected planner weekdays, the indigo navbar border,
+   green/amber/red semantic tints. Light mode untouched.
+   ================================================================ */
+html[data-theme="dark"] body .app .dashboard-panel,
+html[data-theme="dark"] body .app .dashboard-history-panel,
+html[data-theme="dark"] body .app .dashboard-history-empty,
+html[data-theme="dark"] body .app .dashboard-empty-state,
+html[data-theme="dark"] body .app .dashboard-stat-card,
+html[data-theme="dark"] body .app .history-item,
+html[data-theme="dark"] body .app .dashboard-flashcard-history-item,
+html[data-theme="dark"] body .app .download-apk,
+html[data-theme="dark"] body .app .selected-file-item,
+html[data-theme="dark"] body .app .result-actions .secondary-button,
+html[data-theme="dark"] body .app .sf-progress-empty,
+html[data-theme="dark"] body .app .sf-progress-section,
+html[data-theme="dark"] body .app .mindmap-node,
+html[data-theme="dark"] body .app .mindmap-node-depth-2,
+html[data-theme="dark"] body .app .mindmap-node-depth-3,
+html[data-theme="dark"] body .app .mindmap-control-button,
+html[data-theme="dark"] body .app .sf-planner-form,
+html[data-theme="dark"] body .app .sf-planner-empty,
+html[data-theme="dark"] body .app .sf-planner-card,
+html[data-theme="dark"] body .app .sf-planner-day-row,
+html[data-theme="dark"] body .app .sf-planner-field input,
+html[data-theme="dark"] body .app .sf-planner-field textarea,
+html[data-theme="dark"] body .app .sf-planner-weekday,
+html[data-theme="dark"] body .app .sf-planner-delete-button,
+html[data-theme="dark"] body .app .sf2-plan-card,
+html[data-theme="dark"] body .app .sf2-settings-section {
+  border-color: #ffffff !important;
+}
+html[data-theme="dark"] #root .quiz-options-modal,
+html[data-theme="dark"] #root .quiz-options-field,
+html[data-theme="dark"] #root .quiz-options-field input,
+html[data-theme="dark"] #root .quiz-options-cancel,
+html[data-theme="dark"] #root .feature-modal,
+html[data-theme="dark"] #root .feature-modal-close,
+html[data-theme="dark"] #root .feature-modal-icon,
+html[data-theme="dark"] #root .feedback-modal,
+html[data-theme="dark"] #root .chatbot-popup,
+html[data-theme="dark"] #root .ai-detector-source-row {
+  border-color: #ffffff !important;
 }
