@@ -8231,7 +8231,13 @@ function App() {
               </div>
             )}
 
-            <button type="button" className="transcription-submit-button" onClick={transcribeLecture} disabled={!transcriptionFile || transcriptionLoading || transcriptionLocked}>
+            {/* Round 135: the Transcribe button is never disabled for
+                having no file yet — it stays enabled from the start and
+                only locks when the day's 20 transcription minutes are
+                used up (transcriptionLocked) or a run is in progress.
+                Clicking it with no file shows "Please choose an audio
+                or video file first" (handled in transcribeLecture). */}
+            <button type="button" className="transcription-submit-button" onClick={transcribeLecture} disabled={transcriptionLoading || transcriptionLocked}>
               {transcriptionLoading ? "Transcribing..." : "Transcribe"}
             </button>
             {quota?.transcription_minutes && (
