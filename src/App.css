@@ -15030,3 +15030,24 @@ html body .app .chatbot-popup-header .chatbot-popup-title small {
 .chatbot-popup .chat-material-status {
   border-radius: 0 !important;
 }
+
+/* ROUND 136 (2026-12-07): in dark mode the "How it works" section
+   background is black. The section has no background of its own (it
+   sits on the dark page background), and its ::before is already the
+   gradient divider, so the black layer is a full-bleed ::after behind
+   the content — same full-bleed trick as the hero. `isolation` keeps
+   the layer above the page background. Light mode untouched. */
+html[data-theme="dark"] body .auth-shell .lp-how {
+  position: relative;
+  isolation: isolate;
+}
+html[data-theme="dark"] body .auth-shell .lp-how::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: calc(50% - 50vw);
+  right: calc(50% - 50vw);
+  background: #000000;
+  z-index: -1;
+}

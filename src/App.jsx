@@ -1309,7 +1309,7 @@ function WelcomePage({ onLogin, onSignup, onPrivacy, onTerms, onFeedback, onPlan
           </div>
         </section>
 
-        <section className="lp-section">
+        <section className="lp-section lp-how">
           <h2>How it works</h2>
           <ol className="lp-steps">
             <li><b>Add your material</b><span>Paste text, upload a document or image, or transcribe a lecture.</span></li>
