@@ -15278,3 +15278,38 @@ html[data-theme="dark"] #root .chatbot-popup {
   background: radial-gradient(240px 160px at 85% 0%, rgba(99, 102, 241, 0.16), transparent 65%), #000000 !important;
   background-image: radial-gradient(240px 160px at 85% 0%, rgba(99, 102, 241, 0.16), transparent 65%) !important;
 }
+
+/* ================================================================
+   ROUND 151 (2026-12-07): off-white borders on the dashboard boxes
+   in dark mode, and blacken the two surfaces Round 148 missed.
+   The app's boxes run on the --w-* variables (defined line ~13749):
+   --w-card was #151b31, --w-tint #1b2240, --w-line #2c3457 — that
+   is why the paste textarea, upload zone and mode cards still
+   showed navy in his screenshots. Setting --w-card/--w-tint to
+   black and --w-line to off-white (#e2e8f0) fixes the input card,
+   paste textarea, upload zone, mode cards and stat cards in one
+   move. The transcription card used direct #1e293b/#334155 values,
+   so it gets its own override; same for the language select
+   (#0f1b3d) and the choose-file button. The selected mode card
+   keeps its purple 2px border (it marks the selection), and the
+   stat cards keep their purple top accent. Light mode untouched.
+   ================================================================ */
+html[data-theme="dark"] body .app:not(.shared-result-page) {
+  --w-card: #000000;
+  --w-tint: #000000;
+  --w-line: #e2e8f0;
+}
+html[data-theme="dark"] body .app .transcription-card {
+  background: #000000 !important;
+  border-color: #e2e8f0 !important;
+}
+html[data-theme="dark"] body .app .input-card .upload-box {
+  border-color: #e2e8f0 !important;
+}
+html[data-theme="dark"] body .app #transcription-language {
+  background: #000000 !important;
+  border-color: #e2e8f0 !important;
+}
+html[data-theme="dark"] body .app .transcription-choose-button {
+  border-color: #e2e8f0 !important;
+}
