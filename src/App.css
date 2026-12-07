@@ -13421,8 +13421,8 @@ footer.rich-footer .rich-footer-bottom p strong {
   }
 }
 html[data-theme="dark"] footer.rich-footer {
-  background: #0f172a !important;
-  background-color: #0f172a !important;
+  background: #000000 !important;
+  background-color: #000000 !important;
   border-top-color: #1e293b !important;
   color: #e2e8f0 !important;
 }
@@ -13497,7 +13497,7 @@ html[data-theme="dark"] footer.rich-footer .rich-footer-bottom p strong {
    LANDING PAGE REBUILD (2026-11-30)
 ============================================================ */
 html body .auth-shell { min-height: 100vh; background: #faf9f6 !important; --lp-ink:#0f172a; --lp-soft:#475569; --lp-card:#fff; --lp-line:#e4e4f4; --lp-accent:#4f46e5; }
-html[data-theme="dark"] body .auth-shell { background: #0b1020 !important; --lp-ink:#f8fafc; --lp-soft:#cbd5e1; --lp-card:#151b31; --lp-line:#2c3457; --lp-accent:#a5b4fc; }
+html[data-theme="dark"] body .auth-shell { background: #000000 !important; --lp-ink:#f8fafc; --lp-soft:#cbd5e1; --lp-card:#151b31; --lp-line:#2c3457; --lp-accent:#a5b4fc; }
 html body .auth-shell .lp { width: min(1140px, 92%); margin: 0 auto; padding: 0 0 72px; }
 html body .auth-shell .lp :is(h1,h2,h4,strong,b) { color: var(--lp-ink) !important; -webkit-text-fill-color: var(--lp-ink); }
 html body .auth-shell .lp :is(p,li,small,span) { color: var(--lp-soft) !important; -webkit-text-fill-color: var(--lp-soft); }
