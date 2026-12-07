@@ -9064,14 +9064,11 @@ function App() {
                       }
                     >
 
-                      <div className="message-avatar">
-
-                        {message.role ===
-                          "user"
-                          ? "👤"
-                          : <img src={AGENT_ICON_DATA_URI} alt="StudyQue" />}
-
-                      </div>
+                      {message.role !== "user" && (
+                        <div className="message-avatar">
+                          <img src={AGENT_ICON_DATA_URI} alt="StudyQue" />
+                        </div>
+                      )}
 
                       <div className="message-content">
 
