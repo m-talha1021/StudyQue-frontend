@@ -13488,7 +13488,7 @@ html[data-theme="dark"] footer.rich-footer .rich-footer-bottom p strong {
 /* ============================================================
    LANDING PAGE REBUILD (2026-11-30)
 ============================================================ */
-html body .auth-shell { min-height: 100vh; background: #f7f7fd !important; --lp-ink:#0f172a; --lp-soft:#475569; --lp-card:#fff; --lp-line:#e4e4f4; --lp-accent:#4f46e5; }
+html body .auth-shell { min-height: 100vh; background: #faf9f6 !important; --lp-ink:#0f172a; --lp-soft:#475569; --lp-card:#fff; --lp-line:#e4e4f4; --lp-accent:#4f46e5; }
 html[data-theme="dark"] body .auth-shell { background: #0b1020 !important; --lp-ink:#f8fafc; --lp-soft:#cbd5e1; --lp-card:#151b31; --lp-line:#2c3457; --lp-accent:#a5b4fc; }
 html body .auth-shell .lp { width: min(1140px, 92%); margin: 0 auto; padding: 0 0 72px; }
 html body .auth-shell .lp :is(h1,h2,h4,strong,b) { color: var(--lp-ink) !important; -webkit-text-fill-color: var(--lp-ink); }
@@ -14444,9 +14444,9 @@ html body .auth-shell .lp-badge { display: block; width: max-content; margin: 0 
 @media (prefers-reduced-motion: no-preference) {
   html body .auth-shell .lp-hero::after {
     content: ""; position: absolute; inset: 0; z-index: 0; pointer-events: none;
-    background:
-      radial-gradient(420px 260px at 16% 16%, rgba(168, 85, 247, 0.15), transparent 62%),
-      radial-gradient(380px 260px at 86% 80%, rgba(59, 130, 246, 0.13), transparent 62%);
+    /* Round 128 (2026-12-07): no light-mode orbs — they tinted the
+       off-white hero purple. Dark-mode orbs (next rule) are untouched. */
+    background: none;
     animation: r96-orb 16s ease-in-out infinite alternate;
   }
   html[data-theme="dark"] body .auth-shell .lp-hero::after {
@@ -14688,16 +14688,12 @@ html body .auth-shell .lp-section::before {
   margin-right: 0;
 }
 
-/* --- 2. Hero background: visibly lavender, full screen --- */
-/* Base layer #f7f7fd -> #eae7fb (same lavender family, clearly
-   readable against white); the mesh gradients sit on top of it. */
+/* --- 2. Hero background: off-white, full screen (Round 128,
+   2026-12-07: the Round 98 lavender mesh below used to win over
+   the Round 126 off-white fix because it comes later in the file;
+   the mesh + #eae7fb base are now replaced with flat #faf9f6). --- */
 html body .auth-shell .lp-hero::before {
-  background:
-    radial-gradient(640px 340px at 10% 0%, rgba(99, 102, 241, 0.17), transparent 62%),
-    radial-gradient(520px 300px at 92% 6%, rgba(139, 92, 246, 0.15), transparent 62%),
-    radial-gradient(560px 300px at 78% 100%, rgba(59, 130, 246, 0.09), transparent 62%),
-    radial-gradient(420px 240px at 28% 100%, rgba(99, 102, 241, 0.08), transparent 62%),
-    #eae7fb;
+  background: #faf9f6;
 }
 /* Round 96 orbs (::after) bleed to the viewport too, so the whole
    hero field — not just its base — spans the screen. (Under
@@ -14985,3 +14981,17 @@ html[data-theme="dark"] body .app .assistant-message .message-content {
   color: #e4e4e7 !important;
   border: 1px solid rgba(255, 255, 255, 0.06) !important;
 }
+
+/* ============================================================
+   ROUND 128 (2026-12-07): welcome hero off-white in light mode.
+   The hero has several layered ::before/::after rules (Rounds
+   95-98 lavender mesh + drifting orbs); the last same-selector
+   rule wins, which is how the Round 98 lavender kept beating the
+   Round 126 off-white fix. This final override pins the outcome:
+   flat off-white hero, no light-mode orbs, off-white page base.
+   The dark-mode rules carry html[data-theme="dark"], which
+   outranks these plain selectors, so dark mode is untouched.
+   ============================================================ */
+html body .auth-shell { background: #faf9f6 !important; }
+html body .auth-shell .lp-hero::before { background: #faf9f6 !important; }
+html body .auth-shell .lp-hero::after { background: none !important; }
