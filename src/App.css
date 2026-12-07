@@ -15065,6 +15065,41 @@ html[data-theme="dark"] body .auth-shell .lp-how::after {
   bottom: 0;
   left: calc(50% - 50vw);
   right: calc(50% - 50vw);
-  background: #000000;
+  /* ROUND 142: small indigo wash on the black layer (upper left). */
+  background: radial-gradient(340px 220px at 15% 15%, rgba(99, 102, 241, 0.18), transparent 70%), #000000;
   z-index: -1;
 }
+
+/* ROUND 142 (2026-12-07): in dark mode every welcome-page section is
+   black, with a small purple gradient wash at a different spot in each
+   section. The page base is already black (Round 140); the section
+   rule below makes it explicit, and each section gets a full-bleed
+   ::after glow behind its content (its ::before is the divider, so the
+   glow uses ::after). Cards keep their dark surfaces; the hero keeps
+   its own glows/orbs; the CTA keeps its purple gradient. Light mode
+   untouched. */
+html[data-theme="dark"] body .auth-shell .lp-section { background: #000000; }
+html[data-theme="dark"] body .auth-shell .lp-features,
+html[data-theme="dark"] body .auth-shell .lp-testimonials,
+html[data-theme="dark"] body .auth-shell .lp-faq,
+html[data-theme="dark"] body .auth-shell .lp-newsletter {
+  position: relative;
+  isolation: isolate;
+}
+html[data-theme="dark"] body .auth-shell .lp-features::after,
+html[data-theme="dark"] body .auth-shell .lp-testimonials::after,
+html[data-theme="dark"] body .auth-shell .lp-faq::after,
+html[data-theme="dark"] body .auth-shell .lp-newsletter::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: calc(50% - 50vw);
+  right: calc(50% - 50vw);
+  z-index: -1;
+  pointer-events: none;
+}
+html[data-theme="dark"] body .auth-shell .lp-features::after { background: radial-gradient(340px 220px at 85% 12%, rgba(139, 92, 246, 0.20), transparent 70%); }
+html[data-theme="dark"] body .auth-shell .lp-testimonials::after { background: radial-gradient(360px 230px at 12% 88%, rgba(99, 102, 241, 0.18), transparent 70%); }
+html[data-theme="dark"] body .auth-shell .lp-faq::after { background: radial-gradient(320px 210px at 10% 8%, rgba(139, 92, 246, 0.18), transparent 70%); }
+html[data-theme="dark"] body .auth-shell .lp-newsletter::after { background: radial-gradient(340px 220px at 88% 85%, rgba(99, 102, 241, 0.20), transparent 70%); }

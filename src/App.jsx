@@ -1341,7 +1341,7 @@ function WelcomePage({ onLogin, onSignup, onPrivacy, onTerms, onFeedback, onPlan
           </ol>
         </section>
 
-        <section className="lp-section">
+        <section className="lp-section lp-features">
           <h2>Everything you need to study</h2>
           <p className="lp-sub">Select a card to see what it does.</p>
           <div className="feature-grid" id="features">
