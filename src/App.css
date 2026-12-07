@@ -15428,3 +15428,32 @@ html[data-theme="dark"] body .app:not(.shared-result-page) .input-card#inputcard
 
 html body .app .action-section { margin-top: 24px !important; }
 html body .app main.container { padding-bottom: 40px !important; }
+
+/* ================================================================
+   ROUND 161 (2026-12-07): MORE small purple washes in the
+   logged-in app, dark mode only — Muhammad asked again for small
+   purple gradients at random places (Round 149 put them on the app
+   canvas, dashboard panel and chat popup). These four go on the
+   surfaces he actually looks at: the Study Material card
+   (top-left), the "What would you like to do?" section
+   (top-right), the transcription card (bottom-left) and the
+   history panel (bottom-right). Same small sizes and soft fade as
+   Round 149, a touch stronger (0.16) so they are actually visible.
+   Same selectors as the earlier rounds, appended last so they win.
+   Light mode untouched.
+   ================================================================ */
+html[data-theme="dark"] body .app .input-card {
+  background: radial-gradient(300px 190px at 6% 0%, rgba(139, 92, 246, 0.16), transparent 65%), #000000 !important;
+  background-image: radial-gradient(300px 190px at 6% 0%, rgba(139, 92, 246, 0.16), transparent 65%) !important;
+}
+html[data-theme="dark"] body .app .action-section {
+  background-image: radial-gradient(280px 180px at 96% 8%, rgba(99, 102, 241, 0.16), transparent 65%) !important;
+}
+html[data-theme="dark"] body .app .transcription-card {
+  background: radial-gradient(300px 190px at 4% 92%, rgba(139, 92, 246, 0.16), transparent 65%), #000000 !important;
+  background-image: radial-gradient(300px 190px at 4% 92%, rgba(139, 92, 246, 0.16), transparent 65%) !important;
+}
+html[data-theme="dark"] body .app .dashboard-history-panel {
+  background: radial-gradient(280px 180px at 98% 88%, rgba(99, 102, 241, 0.16), transparent 65%), #000000 !important;
+  background-image: radial-gradient(280px 180px at 98% 88%, rgba(99, 102, 241, 0.16), transparent 65%) !important;
+}
