@@ -15164,12 +15164,16 @@ html[data-theme="dark"] body .auth-shell #lp-cta.lp-cta {
    tints all stay. Light mode untouched.
    ================================================================ */
 
-/* App canvas: kill the navy #312e81 -> #0f172a gradient (Round 146
-   deliberately left #root>div.app alone; now it goes black too). */
+/* App canvas: black base with three SMALL soft purple washes at random
+   spots (top-left violet, right indigo, lower-left violet) — Round
+   149, like the welcome page's small washes but for the app. */
 html[data-theme="dark"] #root > div.app {
-  background: #000000 !important;
+  background:
+    radial-gradient(420px 260px at 10% 6%, rgba(139, 92, 246, 0.20), transparent 65%),
+    radial-gradient(380px 240px at 92% 32%, rgba(99, 102, 241, 0.18), transparent 65%),
+    radial-gradient(400px 250px at 22% 78%, rgba(139, 92, 246, 0.16), transparent 65%),
+    #000000 !important;
   background-color: #000000 !important;
-  background-image: none !important;
 }
 /* Surfaces that use the theme variables go black in one move (scoped
    to .app so the welcome page is untouched). */
@@ -15177,8 +15181,12 @@ html[data-theme="dark"] .app {
   --sf-surface: #000000;
   --sf-surface-soft: #000000;
   --sf-surface-tint: #000000;
-  background: #000000 !important;
-  background-image: none !important;
+  /* ROUND 149: same small washes as the #root>div.app rule above. */
+  background:
+    radial-gradient(420px 260px at 10% 6%, rgba(139, 92, 246, 0.20), transparent 65%),
+    radial-gradient(380px 240px at 92% 32%, rgba(99, 102, 241, 0.18), transparent 65%),
+    radial-gradient(400px 250px at 22% 78%, rgba(139, 92, 246, 0.16), transparent 65%),
+    #000000 !important;
 }
 
 /* Navbar (was indigo #1e1b4b) + mobile menu panel. */
@@ -15250,4 +15258,20 @@ html[data-theme="dark"] #root .chatbot-popup,
 html[data-theme="dark"] #root .ai-detector-source-row {
   background: #000000 !important;
   background-image: none !important;
+}
+
+/* ================================================================
+   ROUND 149 (2026-12-07): small purple washes in the logged-in
+   app, dark mode only. The app canvas (above) gets three small
+   washes at random spots; the main dashboard panel and the chat
+   popup each get one small wash in a corner. Same selectors as
+   Round 148, later in the file, so these win. Light mode untouched.
+   ================================================================ */
+html[data-theme="dark"] body .app .dashboard-panel {
+  background: radial-gradient(320px 200px at 92% 0%, rgba(139, 92, 246, 0.14), transparent 65%), #000000 !important;
+  background-image: radial-gradient(320px 200px at 92% 0%, rgba(139, 92, 246, 0.14), transparent 65%) !important;
+}
+html[data-theme="dark"] #root .chatbot-popup {
+  background: radial-gradient(240px 160px at 85% 0%, rgba(99, 102, 241, 0.16), transparent 65%), #000000 !important;
+  background-image: radial-gradient(240px 160px at 85% 0%, rgba(99, 102, 241, 0.16), transparent 65%) !important;
 }
