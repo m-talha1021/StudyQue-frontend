@@ -7546,6 +7546,14 @@ function App() {
             </p>
           )}
 
+          {/* Remaining AI calls: also shown here, where the user
+              chooses what to do — not only under Generate below. */}
+          {mode !== "ai-detector" && quota?.generation && !generationLocked && (
+            <p className="ai-detector-limit quota-heading-note">
+              {`${quota.generation.remaining} of ${quota.generation.limit} AI calls left today`}
+            </p>
+          )}
+
           {/* MODE BUTTONS */}
 
           <div className="mode-buttons">
