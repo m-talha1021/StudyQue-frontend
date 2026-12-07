@@ -15457,20 +15457,3 @@ html[data-theme="dark"] body .app .dashboard-history-panel {
   background: radial-gradient(280px 180px at 98% 88%, rgba(99, 102, 241, 0.16), transparent 65%), #000000 !important;
   background-image: radial-gradient(280px 180px at 98% 88%, rgba(99, 102, 241, 0.16), transparent 65%) !important;
 }
-
-/* ================================================================
-   ROUND 165 (2026-12-07): big purple gradient in the logged-in
-   hero, dark mode only. Muhammad's screenshot showed the hero as a
-   big empty black area, so the hero gets a proper visible wash —
-   not the small 0.14–0.20 ones from Rounds 149/161: a large violet
-   glow on the left/centre (0.30, like the welcome page washes) and
-   a smaller indigo glow bottom-right (0.20). Same selector as the
-   dark hero rule (line ~12210, which sets the hero transparent),
-   appended last so it wins. The heading/paragraph keep z-index 1
-   and the doodle ::before sits above the gradient, so both stay
-   visible. Light mode untouched.
-   ================================================================ */
-html[data-theme="dark"] #root section.hero {
-  background: radial-gradient(760px 460px at 18% 45%, rgba(139, 92, 246, 0.30), transparent 68%), radial-gradient(520px 320px at 88% 70%, rgba(99, 102, 241, 0.20), transparent 68%), transparent !important;
-  background-image: radial-gradient(760px 460px at 18% 45%, rgba(139, 92, 246, 0.30), transparent 68%), radial-gradient(520px 320px at 88% 70%, rgba(99, 102, 241, 0.20), transparent 68%) !important;
-}
