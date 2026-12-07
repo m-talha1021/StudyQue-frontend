@@ -15078,10 +15078,9 @@ html[data-theme="dark"] body .auth-shell .lp-how::after {
   bottom: 0;
   left: calc(50% - 50vw);
   right: calc(50% - 50vw);
-  /* ROUND 142: small indigo wash on the black layer (upper left).
-     ROUND 144: hero-sized washes (top-left indigo + faint bottom-right
-     violet) so the section matches the hero's look. */
-  background: radial-gradient(640px 340px at 10% 0%, rgba(99, 102, 241, 0.24), transparent 62%), radial-gradient(520px 300px at 88% 100%, rgba(139, 92, 246, 0.10), transparent 62%), #000000;
+  /* ROUND 147: sample-matched washes — bigger (900px) and stronger
+     (0.32 violet) so they read like the purple gradient he sent. */
+  background: radial-gradient(900px 480px at 30% 20%, rgba(139, 92, 246, 0.32), transparent 68%), radial-gradient(560px 320px at 90% 100%, rgba(99, 102, 241, 0.14), transparent 65%), #000000;
   z-index: -1;
 }
 
@@ -15093,9 +15092,6 @@ html[data-theme="dark"] body .auth-shell .lp-how::after {
    glow uses ::after). Cards keep their dark surfaces; the hero keeps
    its own glows/orbs; the CTA keeps its purple gradient. Light mode
    untouched. */
-/* ROUND 142: every section black in dark mode. ROUND 145: !important
-   added — the section backgrounds were still showing the navy body
-   color in his browser, so the section black now wins outright. */
 /* ROUND 142: every section black in dark mode. ROUND 145: !important
    added — the section backgrounds were still showing the navy body
    color in his browser, so the section black now wins outright. */
@@ -15137,14 +15133,14 @@ html[data-theme="dark"] body .auth-shell .lp-newsletter::after {
   z-index: -1;
   pointer-events: none;
 }
-/* ROUND 144 (2026-12-07): the Round 142 washes were too small — each
-   section now gets the hero's treatment: big soft washes (520-640px)
-   at the corners, like the hero's ::before, at a different corner
-   pair per section. */
-html[data-theme="dark"] body .auth-shell .lp-features::after { background: radial-gradient(520px 300px at 92% 6%, rgba(139, 92, 246, 0.20), transparent 62%), radial-gradient(420px 240px at 10% 100%, rgba(99, 102, 241, 0.10), transparent 62%); }
-html[data-theme="dark"] body .auth-shell .lp-testimonials::after { background: radial-gradient(520px 300px at 8% 0%, rgba(139, 92, 246, 0.20), transparent 62%), radial-gradient(420px 240px at 90% 100%, rgba(99, 102, 241, 0.10), transparent 62%); }
-html[data-theme="dark"] body .auth-shell .lp-faq::after { background: radial-gradient(640px 340px at 90% 0%, rgba(99, 102, 241, 0.24), transparent 62%), radial-gradient(420px 240px at 8% 100%, rgba(139, 92, 246, 0.10), transparent 62%); }
-html[data-theme="dark"] body .auth-shell .lp-newsletter::after { background: radial-gradient(520px 300px at 12% 0%, rgba(99, 102, 241, 0.20), transparent 62%), radial-gradient(420px 240px at 88% 100%, rgba(139, 92, 246, 0.10), transparent 62%); }
+/* ROUND 147 (2026-12-07): the Round 144 washes were still too small
+   and dim — each section now gets a big soft violet wash like the
+   purple gradient sample he sent (center ~#342159, ~0.32 violet over
+   black, 860-900px, fading at 68%), at a different spot per section. */
+html[data-theme="dark"] body .auth-shell .lp-features::after { background: radial-gradient(880px 460px at 65% 35%, rgba(139, 92, 246, 0.32), transparent 68%), radial-gradient(560px 320px at 8% 95%, rgba(99, 102, 241, 0.14), transparent 65%); }
+html[data-theme="dark"] body .auth-shell .lp-testimonials::after { background: radial-gradient(900px 480px at 50% 45%, rgba(124, 58, 237, 0.30), transparent 68%), radial-gradient(560px 320px at 92% 8%, rgba(99, 102, 241, 0.14), transparent 65%); }
+html[data-theme="dark"] body .auth-shell .lp-faq::after { background: radial-gradient(860px 460px at 35% 25%, rgba(99, 102, 241, 0.32), transparent 68%), radial-gradient(560px 320px at 90% 95%, rgba(139, 92, 246, 0.14), transparent 65%); }
+html[data-theme="dark"] body .auth-shell .lp-newsletter::after { background: radial-gradient(880px 460px at 60% 40%, rgba(139, 92, 246, 0.32), transparent 68%), radial-gradient(560px 320px at 10% 10%, rgba(99, 102, 241, 0.14), transparent 65%); }
 
 /* ROUND 143 (2026-12-07): in dark mode the call-to-action block is
    black like every other welcome section (was a full purple gradient),
@@ -15154,5 +15150,5 @@ html[data-theme="dark"] body .auth-shell .lp-newsletter::after { background: rad
    gradient rules; light mode untouched. */
 html[data-theme="dark"] body .auth-shell #lp-cta.lp-cta {
   background-color: #000000 !important;
-  background-image: radial-gradient(520px 300px at 92% 6%, rgba(139, 92, 246, 0.28), transparent 62%), radial-gradient(420px 240px at 10% 100%, rgba(99, 102, 241, 0.12), transparent 62%) !important;
+  background-image: radial-gradient(860px 460px at 50% 30%, rgba(139, 92, 246, 0.36), transparent 68%), radial-gradient(560px 320px at 8% 95%, rgba(99, 102, 241, 0.14), transparent 65%) !important;
 }
