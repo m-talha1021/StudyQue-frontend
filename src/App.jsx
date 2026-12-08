@@ -3375,8 +3375,27 @@ function App() {
     setAuthSuccess("");
     setGoogleLoading(true);
     try {
+      // New users (this browser never signed in) get Google's account
+      // chooser and permission screen. Returning users sign in silently:
+      // no chooser, no permission screen.
       const provider = new fb.GoogleAuthProvider();
-      const credential = await fb.signInWithPopup(fb.auth, provider);
+      provider.setCustomParameters({
+        prompt: hadSignedInSession ? "none" : "select_account consent",
+      });
+      let credential;
+      try {
+        credential = await fb.signInWithPopup(fb.auth, provider);
+      } catch (silentError) {
+        // Silent sign-in can fail if the user is not signed into Google
+        // in this browser anymore; fall back to the interactive chooser.
+        if (hadSignedInSession) {
+          const retryProvider = new fb.GoogleAuthProvider();
+          retryProvider.setCustomParameters({ prompt: "select_account" });
+          credential = await fb.signInWithPopup(fb.auth, retryProvider);
+        } else {
+          throw silentError;
+        }
+      }
       const firebaseUser = credential.user;
 
       if (!firebaseUser.emailVerified) {
