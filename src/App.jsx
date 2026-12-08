@@ -1510,7 +1510,7 @@ function WelcomePage({ onLogin, onSignup, onPrivacy, onTerms, onFeedback, onPlan
   );
 }
 
-function AuthPage({ mode, onModeChange, onSubmit, onForgotPassword, loading, error, successMessage, form, setForm, onGoogleSignIn, googleLoading, onPrivacy, onTerms, theme, onToggleTheme }) {
+function AuthPage({ mode, onModeChange, onSubmit, onForgotPassword, loading, error, successMessage, form, setForm, onGoogleSignIn, googleLoading, onPrivacy, onTerms, theme, onToggleTheme, rememberMe, setRememberMe, termsAccepted, setTermsAccepted }) {
   const isSignup = mode === "signup";
   const [showPassword, setShowPassword] = useState(false);
   const [showConfirmPassword, setShowConfirmPassword] = useState(false);
@@ -1714,6 +1714,17 @@ function AuthPage({ mode, onModeChange, onSubmit, onForgotPassword, loading, err
             </div>
           </label>
 
+          {!isSignup && (
+            <label className="auth-checkbox-row">
+              <input
+                type="checkbox"
+                checked={rememberMe}
+                onChange={(event) => setRememberMe(event.target.checked)}
+              />
+              <span>Remember me</span>
+            </label>
+          )}
+
           {isSignup && (
             <label>
               Confirm password
@@ -1733,6 +1744,41 @@ function AuthPage({ mode, onModeChange, onSubmit, onForgotPassword, loading, err
             </label>
           )}
 
+          {isSignup && (
+            <label className="auth-checkbox-row">
+              <input
+                type="checkbox"
+                checked={termsAccepted}
+                onChange={(event) => setTermsAccepted(event.target.checked)}
+              />
+              <span>
+                I agree to the{" "}
+                <button
+                  type="button"
+                  className="auth-consent-link"
+                  onClick={(event) => {
+                    event.preventDefault();
+                    onTerms();
+                  }}
+                >
+                  Terms of Service
+                </button>{" "}
+                and{" "}
+                <button
+                  type="button"
+                  className="auth-consent-link"
+                  onClick={(event) => {
+                    event.preventDefault();
+                    onPrivacy();
+                  }}
+                >
+                  Privacy Policy
+                </button>
+                .
+              </span>
+            </label>
+          )}
+
           {!isSignup && (
             <button
               type="button"
@@ -1747,7 +1793,7 @@ function AuthPage({ mode, onModeChange, onSubmit, onForgotPassword, loading, err
           <button
             type="submit"
             className="primary-auth-button auth-submit"
-            disabled={loading}
+            disabled={loading || (isSignup && !termsAccepted)}
           >
             {loading
               ? "Please wait..."
@@ -2642,6 +2688,14 @@ function App() {
     confirmPassword: "",
   });
 
+  // "Remember me" (login page only): checked = stay signed in across
+  // browser restarts; unchecked = the session ends when the
+  // browser/tab closes. Defaults to checked (today's behaviour).
+  const [rememberMe, setRememberMe] = useState(true);
+  // Terms agreement (signup page only): must be checked to create
+  // an account.
+  const [termsAccepted, setTermsAccepted] = useState(false);
+
   // ========================================================
   // LOGGED-IN MOBILE NAVIGATION
   // ========================================================
@@ -3448,11 +3502,25 @@ function App() {
         setAuthError("Passwords do not match.");
         return;
       }
+
+      if (!termsAccepted) {
+        setAuthError("Please agree to the Terms of Service and Privacy Policy to create an account.");
+        return;
+      }
     }
 
     setAuthLoading(true);
 
     try {
+      // Remember me (login only): local persistence keeps the user
+      // signed in across browser restarts; session persistence ends
+      // the session when the browser/tab closes. Signup always uses
+      // local persistence (no checkbox there).
+      await fb.setPersistence(
+        fb.auth,
+        !isSignup && !rememberMe ? fb.browserSessionPersistence : fb.browserLocalPersistence
+      );
+
       if (isSignup) {
         const credential = await fb.createUserWithEmailAndPassword(
           fb.auth,
@@ -3499,6 +3567,7 @@ function App() {
           password: "",
           confirmPassword: "",
         }));
+        setTermsAccepted(false);
       } else {
         const credential = await fb.signInWithEmailAndPassword(
           fb.auth,
@@ -3638,6 +3707,13 @@ function App() {
     setAuthSuccess("");
     setGoogleLoading(true);
     try {
+      // Remember me (login page only): see handleAuthSubmit. Signup
+      // always uses local persistence (no checkbox there).
+      await fb.setPersistence(
+        fb.auth,
+        authView === "login" && !rememberMe ? fb.browserSessionPersistence : fb.browserLocalPersistence
+      );
+
       // A user who signed up with Google (or signed in before) signs in
       // silently: no chooser, no permission screen. A brand-new user
       // gets Google's account chooser and permission screen. Read the
@@ -3804,6 +3880,7 @@ function App() {
       password: "",
       confirmPassword: "",
     });
+    setTermsAccepted(false);
     setAuthError("");
 
     setText("");
@@ -6536,6 +6613,10 @@ function App() {
           successMessage={authSuccess}
           form={authForm}
           setForm={setAuthForm}
+          rememberMe={rememberMe}
+          setRememberMe={setRememberMe}
+          termsAccepted={termsAccepted}
+          setTermsAccepted={setTermsAccepted}
           onGoogleSignIn={handleGoogleSignIn}
           googleLoading={googleLoading}
           onPrivacy={() => openPublicPage("privacy")}
