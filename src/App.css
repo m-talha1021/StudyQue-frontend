@@ -15171,7 +15171,7 @@ html[data-theme="dark"] #root > div.app {
   background:
     radial-gradient(420px 260px at 10% 6%, rgba(139, 92, 246, 0.20), transparent 65%),
     radial-gradient(380px 240px at 92% 32%, rgba(99, 102, 241, 0.18), transparent 65%),
-    radial-gradient(400px 250px at 22% 78%, rgba(139, 92, 246, 0.16), transparent 65%),
+    radial-gradient(400px 250px at 78% 78%, rgba(139, 92, 246, 0.16), transparent 65%),
     #000000 !important;
   background-color: #000000 !important;
 }
@@ -15185,7 +15185,7 @@ html[data-theme="dark"] .app {
   background:
     radial-gradient(420px 260px at 10% 6%, rgba(139, 92, 246, 0.20), transparent 65%),
     radial-gradient(380px 240px at 92% 32%, rgba(99, 102, 241, 0.18), transparent 65%),
-    radial-gradient(400px 250px at 22% 78%, rgba(139, 92, 246, 0.16), transparent 65%),
+    radial-gradient(400px 250px at 78% 78%, rgba(139, 92, 246, 0.16), transparent 65%),
     #000000 !important;
 }
 
@@ -15502,14 +15502,14 @@ html[data-theme="dark"] #root > div.app {
   background:
     radial-gradient(540px 340px at 10% 6%, rgba(139, 92, 246, 0.35), transparent 65%),
     radial-gradient(480px 300px at 92% 32%, rgba(99, 102, 241, 0.32), transparent 65%),
-    radial-gradient(500px 320px at 22% 78%, rgba(139, 92, 246, 0.30), transparent 65%),
+    radial-gradient(500px 320px at 78% 78%, rgba(139, 92, 246, 0.30), transparent 65%),
     #000000 !important;
 }
 html[data-theme="dark"] .app {
   background:
     radial-gradient(540px 340px at 10% 6%, rgba(139, 92, 246, 0.35), transparent 65%),
     radial-gradient(480px 300px at 92% 32%, rgba(99, 102, 241, 0.32), transparent 65%),
-    radial-gradient(500px 320px at 22% 78%, rgba(139, 92, 246, 0.30), transparent 65%),
+    radial-gradient(500px 320px at 78% 78%, rgba(139, 92, 246, 0.30), transparent 65%),
     #000000 !important;
 }
 html[data-theme="dark"] body .app .input-card textarea,
