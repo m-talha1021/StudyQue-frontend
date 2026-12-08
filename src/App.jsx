@@ -3483,6 +3483,24 @@ function App() {
   // FIREBASE AUTHENTICATION HANDLERS
   // ========================================================
 
+  // Retry a Firestore profile read/write once if it fails with
+  // permission-denied. Right after sign-in the auth token can lag
+  // behind, so the first call can go out before Firestore knows the
+  // user is signed in — even though the rules allow it. A short wait
+  // lets the token settle; if the rules genuinely deny it, the retry
+  // fails the same way and the error is shown.
+  const retryProfileOnDenied = async (fn) => {
+    try {
+      return await fn();
+    } catch (error) {
+      if (error?.code === "permission-denied") {
+        await new Promise((resolve) => setTimeout(resolve, 800));
+        return await fn();
+      }
+      throw error;
+    }
+  };
+
   const handleAuthSubmit = async (event) => {
     const fb = await getFirebase();
     event.preventDefault();
@@ -3536,22 +3554,24 @@ function App() {
           displayName,
         });
 
-        await fb.setDoc(
-          fb.doc(fb.db, "users", firebaseUser.uid),
-          {
-            uid: firebaseUser.uid,
-            email: firebaseUser.email,
-            displayName,
-            plan: "free",
-            totalMaterials: 0,
-            studySessions: 0,
-            completedQuizzes: 0,
-            totalQuizScore: 0,
-            flashcardsCreated: 0,
-            createdAt: fb.serverTimestamp(),
-            updatedAt: fb.serverTimestamp(),
-          },
-          { merge: true }
+        await retryProfileOnDenied(() =>
+          fb.setDoc(
+            fb.doc(fb.db, "users", firebaseUser.uid),
+            {
+              uid: firebaseUser.uid,
+              email: firebaseUser.email,
+              displayName,
+              plan: "free",
+              totalMaterials: 0,
+              studySessions: 0,
+              completedQuizzes: 0,
+              totalQuizScore: 0,
+              flashcardsCreated: 0,
+              createdAt: fb.serverTimestamp(),
+              updatedAt: fb.serverTimestamp(),
+            },
+            { merge: true }
+          )
         );
 
         // Send the verification email before signing the new user out.
@@ -3760,25 +3780,27 @@ function App() {
 
       // Create the user doc on first Google sign-in (with the default
       // free plan). Never overwrite an existing doc's plan.
-      const userDocRef = fb.doc(fb.db, "users", firebaseUser.uid);
-      const userSnapshot = await fb.getDoc(userDocRef);
-      if (!userSnapshot.exists()) {
-        await fb.setDoc(userDocRef, {
-          uid: firebaseUser.uid,
-          email: firebaseUser.email,
-          displayName: firebaseUser.displayName || "",
-          plan: "free",
-          totalMaterials: 0,
-          studySessions: 0,
-          completedQuizzes: 0,
-          totalQuizScore: 0,
-          flashcardsCreated: 0,
-          createdAt: fb.serverTimestamp(),
-          updatedAt: fb.serverTimestamp(),
-        });
-      } else {
-        await fb.setDoc(userDocRef, { updatedAt: fb.serverTimestamp() }, { merge: true });
-      }
+      await retryProfileOnDenied(async () => {
+        const userDocRef = fb.doc(fb.db, "users", firebaseUser.uid);
+        const userSnapshot = await fb.getDoc(userDocRef);
+        if (!userSnapshot.exists()) {
+          await fb.setDoc(userDocRef, {
+            uid: firebaseUser.uid,
+            email: firebaseUser.email,
+            displayName: firebaseUser.displayName || "",
+            plan: "free",
+            totalMaterials: 0,
+            studySessions: 0,
+            completedQuizzes: 0,
+            totalQuizScore: 0,
+            flashcardsCreated: 0,
+            createdAt: fb.serverTimestamp(),
+            updatedAt: fb.serverTimestamp(),
+          });
+        } else {
+          await fb.setDoc(userDocRef, { updatedAt: fb.serverTimestamp() }, { merge: true });
+        }
+      });
 
       setUser(firebaseUser);
       enterApp();
