@@ -10572,7 +10572,7 @@ section.result-section,
 
 /* ========================================================
    PHASE 2 — Plans, Settings, legal pages, onboarding,
-   Google sign-in, quota banner, oral-exam notice (sf2-*)
+   quota banner, oral-exam notice (sf2-*)
    ======================================================== */
 
 .sf2-footer-links { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; align-items: center; margin: 10px 0 0; font-size: 14px; }
@@ -10582,14 +10582,6 @@ section.result-section,
 .sf2-auth-footer-links { justify-content: center; margin-top: 18px; }
 
 .sf2-cookie-policy-link { background: none; border: none; cursor: pointer; color: inherit; font: inherit; text-decoration: underline; padding: 0; }
-
-.sf2-google-button { display: flex; align-items: center; justify-content: center; gap: 10px; width: 100%; padding: 12px 16px; margin-top: 12px; border-radius: 12px; background: #ffffff; color: #1f2937; font-size: 15px; font-weight: 600; cursor: pointer; }
-.sf2-google-button:disabled { opacity: 0.6; cursor: not-allowed; }
-/* Official multicolor Google "G" (inline SVG, 22px) — no fake blue circle. */
-.sf2-google-g { display: block; width: 22px; height: 22px; flex: 0 0 auto; }
-
-.sf2-auth-divider { display: flex; align-items: center; gap: 12px; margin: 18px 0 0; opacity: 0.7; font-size: 13px; }
-.sf2-auth-divider::before, .sf2-auth-divider::after { content: ""; flex: 1; height: 1px; }
 
 .sf2-page { max-width: 860px; margin: 0 auto; padding: 32px 20px 64px; }
 .sf2-page h1 { font-size: 38px; font-weight: 800; letter-spacing: -0.02em; margin: 16px 0 8px; }
@@ -10712,15 +10704,6 @@ section.result-section,
 }
 .public-footer .sf2-footer-links button:hover, .sf2-cookie-policy-link:hover{
   color: #e0e7ff;
-}
-
-.sf2-google-button {
-  border: 1px solid #cbd5e1;
-  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.06);
-}
-.sf2-auth-divider::before,
-.sf2-auth-divider::after {
-  background: #cbd5e1;
 }
 .sf2-auth-footer-links button {
   color: #4338ca;
@@ -13955,8 +13938,6 @@ html body .app .sf2-settings-section { box-shadow: var(--sf-shadow-card); }
 html body .auth-shell .auth-card :is(h1, h2) { font-family: var(--sf-display); font-weight: 800; letter-spacing: -0.03em; }
 html body .auth-shell .auth-card .primary-auth-button { box-shadow: var(--sf-shadow-btn); letter-spacing: 0.01em; transition: transform var(--sf-ease), box-shadow var(--sf-ease); }
 html body .auth-shell .auth-card .primary-auth-button:hover:not(:disabled) { transform: translateY(-2px); box-shadow: var(--sf-shadow-btn-hover); }
-html body .auth-shell .auth-card .sf2-google-button { transition: transform var(--sf-ease), box-shadow var(--sf-ease), border-color var(--sf-ease); }
-html body .auth-shell .auth-card .sf2-google-button:hover { transform: translateY(-1px); border-color: #a5b4fc; box-shadow: 0 10px 22px -12px rgba(79, 70, 229, 0.35); }
 
 /* --- 12. Dark mode: elevated surfaces, deeper shadows --- */
 html[data-theme="dark"] body .auth-shell .lp .feature-grid > div { box-shadow: 0 1px 2px rgba(0, 0, 0, 0.45), 0 12px 26px -16px rgba(0, 0, 0, 0.6); }
@@ -13977,7 +13958,7 @@ html[data-theme="dark"] body .app .dashboard-empty-state { box-shadow: 0 18px 36
 @media (prefers-reduced-motion: reduce) {
   html body .auth-shell .lp :is(.lp-primary, .lp-secondary, .feature-grid > div, .lp-steps li, .lp-faq details, .lp-cta button),
   html body .app :is(.generate-button, .mode-buttons .mode, .dashboard-stat-card, .sf-planner-card, .sf2-plan-card, .sf2-plan-button, .sf2-primary-button, .sf2-secondary-button, .converter-submit-btn, .dashboard-empty-state-primary, .dashboard-empty-state-secondary),
-  html body .auth-shell .auth-card :is(.primary-auth-button, .sf2-google-button) { transition: none; }
+  html body .auth-shell .auth-card :is(.primary-auth-button) { transition: none; }
 }
 
 /* ============================================================

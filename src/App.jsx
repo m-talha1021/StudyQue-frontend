@@ -1510,7 +1510,7 @@ function WelcomePage({ onLogin, onSignup, onPrivacy, onTerms, onFeedback, onPlan
   );
 }
 
-function AuthPage({ mode, onModeChange, onSubmit, onForgotPassword, loading, error, successMessage, form, setForm, onGoogleSignIn, googleLoading, onPrivacy, onTerms, theme, onToggleTheme, rememberMe, setRememberMe, termsAccepted, setTermsAccepted }) {
+function AuthPage({ mode, onModeChange, onSubmit, onForgotPassword, loading, error, successMessage, form, setForm, onPrivacy, onTerms, theme, onToggleTheme, rememberMe, setRememberMe, termsAccepted, setTermsAccepted }) {
   const isSignup = mode === "signup";
   const [showPassword, setShowPassword] = useState(false);
   const [showConfirmPassword, setShowConfirmPassword] = useState(false);
@@ -1618,23 +1618,6 @@ function AuthPage({ mode, onModeChange, onSubmit, onForgotPassword, loading, err
               <span>{successMessage}</span>
             </div>
           )}
-
-          <button
-            type="button"
-            className="sf2-google-button"
-            onClick={onGoogleSignIn}
-            disabled={loading || googleLoading}
-          >
-            <svg className="sf2-google-g" width="22" height="22" viewBox="0 0 24 24" aria-hidden="true">
-              <path fill="#4285F4" d="M23.49 12.27c0-.79-.07-1.54-.19-2.27H12v4.51h6.47c-.29 1.48-1.14 2.73-2.4 3.58v3h3.86c2.26-2.09 3.56-5.17 3.56-8.82z" />
-              <path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.86-3c-1.08.72-2.45 1.16-4.07 1.16-3.13 0-5.78-2.11-6.73-4.96H1.29v3.09C3.26 21.3 7.31 24 12 24z" />
-              <path fill="#FBBC05" d="M5.27 14.29c-.25-.72-.38-1.49-.38-2.29s.14-1.57.38-2.29V6.62H1.29C.47 8.24 0 10.06 0 12s.47 3.76 1.29 5.38l3.98-3.09z" />
-              <path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.31 0 3.26 2.7 1.29 6.62l3.98 3.09C6.22 6.86 8.87 4.75 12 4.75z" />
-            </svg>
-            {googleLoading ? "Connecting to Google…" : "Continue with Google"}
-          </button>
-
-          <div className="sf2-auth-divider"><span>or continue with email</span></div>
 
           {isSignup && (
             <label>
@@ -2518,13 +2501,6 @@ function App() {
   // ========================================================
 
   const [authChecked, setAuthChecked] = useState(false);
-  const [hadSignedInSession] = useState(() => {
-    try {
-      return localStorage.getItem("studyque_signed_in_hint") === "1";
-    } catch {
-      return false;
-    }
-  });
   const [user, setUser] = useState(null);
   const [motivationalQuote, setMotivationalQuote] = useState("");
   const previousQuoteRef = useRef("");
@@ -2678,7 +2654,6 @@ function App() {
   const transcriptionLocked = quota?.transcription?.remaining === 0;
   const [showOnboarding, setShowOnboarding] = useState(false);
   const [oralUnsupported, setOralUnsupported] = useState(false);
-  const [googleLoading, setGoogleLoading] = useState(false);
   const [authLoading, setAuthLoading] = useState(false);
   const [authError, setAuthError] = useState("");
   const [authSuccess, setAuthSuccess] = useState("");
@@ -3008,14 +2983,6 @@ function App() {
         unsubscribe = fb.onAuthStateChanged(fb.auth, (firebaseUser) => {
           setUser(firebaseUser);
           setAuthChecked(true);
-          try {
-            // Once this browser has signed in, remember it even after
-            // sign-out, so a user who signed up with Google signs in
-            // silently next time (no chooser, no permission screen).
-            if (firebaseUser?.emailVerified) {
-              localStorage.setItem("studyque_signed_in_hint", "1");
-            }
-          } catch {}
 
           if (firebaseUser?.emailVerified) {
             const nextQuote = pickMotivationalQuote(previousQuoteRef.current);
@@ -3727,123 +3694,6 @@ function App() {
     } catch { /* ignore */ }
   };
 
-  // Google sign-in. The existing email/password flow and the
-  // email-verification enforcement are unchanged. Google accounts
-  // come back with a verified email; an unverified result is still
-  // signed out, exactly like the email/password path.
-  const handleGoogleSignIn = async () => {
-    const fb = await getFirebase();
-    setAuthError("");
-    setAuthSuccess("");
-    setGoogleLoading(true);
-    try {
-      // Remember me (login page only): see handleAuthSubmit. Signup
-      // always uses local persistence (no checkbox there).
-      await fb.setPersistence(
-        fb.auth,
-        authView === "login" && !rememberMe ? fb.browserSessionPersistence : fb.browserLocalPersistence
-      );
-
-      // A user who signed up with Google (or signed in before) signs in
-      // silently: no chooser, no permission screen. A brand-new user
-      // gets Google's account chooser and permission screen. Read the
-      // hint fresh here (not the mount-time state) so it reflects a
-      // sign-up that happened in this same page session.
-      let hasSignedInBefore = false;
-      try {
-        hasSignedInBefore = localStorage.getItem("studyque_signed_in_hint") === "1";
-      } catch {
-        hasSignedInBefore = false;
-      }
-      const provider = new fb.GoogleAuthProvider();
-      provider.setCustomParameters({
-        prompt: hasSignedInBefore ? "none" : "select_account consent",
-      });
-      let credential;
-      try {
-        // Silent sign-in (prompt "none") can hang instead of failing
-        // when the browser's Google session cannot sign in silently,
-        // which leaves the button stuck on "Connecting to Google...".
-        // Race it against a timeout so it falls back to the chooser.
-        const popupPromise = fb.signInWithPopup(fb.auth, provider);
-        credential = hasSignedInBefore
-          ? await Promise.race([
-              popupPromise,
-              new Promise((_, reject) =>
-                setTimeout(() => reject(new Error("auth/popup-timeout")), 15000)
-              ),
-            ])
-          : await popupPromise;
-      } catch (silentError) {
-        // Silent sign-in can fail if the user is not signed into Google
-        // in this browser anymore; fall back to the interactive chooser.
-        if (hasSignedInBefore) {
-          const retryProvider = new fb.GoogleAuthProvider();
-          retryProvider.setCustomParameters({ prompt: "select_account" });
-          credential = await fb.signInWithPopup(fb.auth, retryProvider);
-        } else {
-          throw silentError;
-        }
-      }
-      const firebaseUser = credential.user;
-
-      if (!firebaseUser.emailVerified) {
-        await fb.signOut(fb.auth);
-        setUser(null);
-        setAuthError("Please verify your Google account email before signing in.");
-        return;
-      }
-
-      // Create the user doc on first Google sign-in (with the default
-      // free plan). Never overwrite an existing doc's plan.
-      // Force a fresh ID token first: after sign-in Firestore can
-      // still see the user as signed out, which makes this read/write
-      // look unauthenticated even though the rules allow it.
-      await firebaseUser.getIdToken(true);
-      await retryProfileOnDenied(async () => {
-        const userDocRef = fb.doc(fb.db, "users", firebaseUser.uid);
-        const userSnapshot = await fb.getDoc(userDocRef);
-        if (!userSnapshot.exists()) {
-          await fb.setDoc(userDocRef, {
-            uid: firebaseUser.uid,
-            email: firebaseUser.email,
-            displayName: firebaseUser.displayName || "",
-            plan: "free",
-            totalMaterials: 0,
-            studySessions: 0,
-            completedQuizzes: 0,
-            totalQuizScore: 0,
-            flashcardsCreated: 0,
-            createdAt: fb.serverTimestamp(),
-            updatedAt: fb.serverTimestamp(),
-          });
-        } else {
-          await fb.setDoc(userDocRef, { updatedAt: fb.serverTimestamp() }, { merge: true });
-        }
-      });
-
-      setUser(firebaseUser);
-      enterApp();
-    } catch (error) {
-      console.error("Google sign-in error:", error);
-      if (error.code === "auth/popup-blocked") {
-        setAuthError("The Google sign-in popup was blocked. Please allow popups for this site and try again.");
-      } else if (error.code === "auth/popup-closed-by-user") {
-        setAuthError("The Google sign-in window was closed before finishing. Please try again.");
-      } else if (error.code === "auth/operation-not-allowed") {
-        setAuthError("Google sign-in is not enabled yet. Ask the StudyQue team to enable Google in Firebase Authentication → Sign-in method.");
-      } else if (error.code === "auth/cancelled-popup-request") {
-        setAuthError("Another sign-in window is already open. Please finish it and try again.");
-      } else if (error.code === "permission-denied") {
-        setAuthError("Couldn't save your profile — the database blocked the write. Please try again.");
-      } else {
-        setAuthError(error.message || "Google sign-in failed. Please try again.");
-      }
-    } finally {
-      setGoogleLoading(false);
-    }
-  };
-
   const dismissOnboarding = () => {
     try {
       localStorage.setItem("studyflow_onboarding_seen", "true");
@@ -3879,10 +3729,6 @@ function App() {
   const handleAccountDeleted = async () => {
     try {
       localStorage.removeItem("studyflow_onboarding_seen");
-      // The account is gone, so this browser is a first-time visitor
-      // again: the next Continue with Google must show the account
-      // chooser and permission screen instead of signing in silently.
-      localStorage.removeItem("studyque_signed_in_hint");
     } catch { /* ignore */ }
     setUser(null);
     setUserPlan("free");
@@ -3924,7 +3770,6 @@ function App() {
     setUser(null);
     setAuthView("welcome");
     pinUrlToHome();
-    setGoogleLoading(false);
     setAuthForm({
       name: "",
       email: "",
@@ -6543,18 +6388,9 @@ function App() {
     );
   }
 
-  // A returning signed-in user gets the loading screen (no welcome flash).
-  // A public visitor sees the welcome/public page immediately while Firebase
-  // resolves in the background; if a session appears, the app takes over.
-  if (!authChecked && hadSignedInSession) {
-    return (
-      <div className="auth-loading-screen">
-        <img src="/favicon.svg" alt="StudyQue" />
-        <span>Loading StudyQue...</span>
-      </div>
-    );
-  }
-
+  // While Firebase resolves in the background, a public visitor sees
+  // the welcome/public page immediately; if a session appears, the
+  // app takes over.
   if (!user) {
     if (authView === "privacy") {
       return (
@@ -6668,8 +6504,6 @@ function App() {
           setRememberMe={setRememberMe}
           termsAccepted={termsAccepted}
           setTermsAccepted={setTermsAccepted}
-          onGoogleSignIn={handleGoogleSignIn}
-          googleLoading={googleLoading}
           onPrivacy={() => openPublicPage("privacy")}
           onTerms={() => openPublicPage("terms")}
           theme={theme}
