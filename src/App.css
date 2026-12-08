@@ -15808,7 +15808,7 @@ html[data-theme="dark"] .sf2-legal p strong {
    the Terms/Privacy agreement (signup page). Used on both the
    desktop split and the mobile centred card.
    ============================================================ */
-.auth-card label.auth-checkbox-row {
+.auth-card .auth-checkbox-row {
   display: flex;
   align-items: flex-start;
   gap: 10px;
@@ -15820,7 +15820,7 @@ html[data-theme="dark"] .sf2-legal p strong {
   cursor: pointer;
 }
 
-.auth-card label.auth-checkbox-row input[type="checkbox"] {
+.auth-card .auth-checkbox-row input[type="checkbox"] {
   flex-shrink: 0;
   width: 18px;
   height: 18px;
@@ -15853,12 +15853,12 @@ html[data-theme="dark"] .auth-card .auth-consent-link {
    native border) for the checkbox only; text inputs keep
    their focus ring.
    ============================================================ */
-.auth-card label.auth-checkbox-row input[type="checkbox"] {
+.auth-card .auth-checkbox-row input[type="checkbox"] {
   border: none;
   outline: none;
 }
 
-.auth-card label.auth-checkbox-row input[type="checkbox"]:focus {
+.auth-card .auth-checkbox-row input[type="checkbox"]:focus {
   border-color: transparent;
   box-shadow: none;
   outline: none;

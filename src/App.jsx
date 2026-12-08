@@ -1712,14 +1712,15 @@ function AuthPage({ mode, onModeChange, onSubmit, onForgotPassword, loading, err
           </label>
 
           {!isSignup && (
-            <label className="auth-checkbox-row">
+            <div className="auth-checkbox-row">
               <input
                 type="checkbox"
+                aria-label="Remember me"
                 checked={rememberMe}
                 onChange={(event) => setRememberMe(event.target.checked)}
               />
               <span>Remember me</span>
-            </label>
+            </div>
           )}
 
           {isSignup && (
@@ -1742,9 +1743,10 @@ function AuthPage({ mode, onModeChange, onSubmit, onForgotPassword, loading, err
           )}
 
           {isSignup && (
-            <label className="auth-checkbox-row">
+            <div className="auth-checkbox-row">
               <input
                 type="checkbox"
+                aria-label="I agree to the Terms of Service and Privacy Policy"
                 checked={termsAccepted}
                 onChange={(event) => setTermsAccepted(event.target.checked)}
               />
@@ -1773,7 +1775,7 @@ function AuthPage({ mode, onModeChange, onSubmit, onForgotPassword, loading, err
                 </button>
                 .
               </span>
-            </label>
+            </div>
           )}
 
           {!isSignup && (
