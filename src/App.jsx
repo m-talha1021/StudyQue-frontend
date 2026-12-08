@@ -2307,6 +2307,68 @@ function AnimatedNumber({ value }) {
   return <>{typeof value === "number" ? n : value}</>;
 }
 
+// ============================================================
+// CLEAN PAGE URLS
+// ============================================================
+// Every public/auth screen lives at its own path so it can be
+// linked, bookmarked, and shared like a real page — the site is
+// not just a single URL anymore. The Vercel SPA rewrite serves
+// index.html for every path and the app renders the matching view.
+//   /            welcome (home)
+//   /login       log-in form
+//   /signup      sign-up form
+//   /about       about page
+//   /pricing     pricing / plans page ("/plans" redirects here)
+//   /privacy     privacy policy
+//   /terms       terms of service
+const PAGE_PATHS = {
+  welcome: "/",
+  login: "/login",
+  signup: "/signup",
+  about: "/about",
+  plans: "/pricing",
+  privacy: "/privacy",
+  terms: "/terms",
+};
+const PATH_TO_VIEW = {
+  "/": "welcome",
+  "/index.html": "welcome",
+  "/login": "login",
+  "/signup": "signup",
+  "/about": "about",
+  "/pricing": "plans",
+  "/plans": "plans",
+  "/privacy": "privacy",
+  "/terms": "terms",
+};
+
+// Which view the current URL address shows. Old ?page= links
+// (/?page=privacy …) still open the right page.
+function viewFromUrl() {
+  try {
+    const path = window.location.pathname;
+    if (path === "/" || path === "/index.html") {
+      const page = new URLSearchParams(window.location.search).get("page");
+      if (page === "privacy" || page === "terms" || page === "plans" || page === "about") return page;
+      return "welcome";
+    }
+    return PATH_TO_VIEW[path] || "notfound";
+  } catch {
+    return "welcome";
+  }
+}
+
+// Pin the URL to "/" when entering the signed-in app. Shared-result
+// links keep their URL (?shared=) untouched.
+function pinUrlToHome() {
+  try {
+    const hasShared = new URLSearchParams(window.location.search).get("shared");
+    if (!hasShared && window.location.pathname !== "/") {
+      window.history.replaceState(null, "", "/");
+    }
+  } catch { /* ignore */ }
+}
+
 function App() {
   // ========================================================
   // FIREBASE AUTHENTICATION
@@ -2323,23 +2385,86 @@ function App() {
   const [user, setUser] = useState(null);
   const [motivationalQuote, setMotivationalQuote] = useState("");
   const previousQuoteRef = useRef("");
-  // Public pages (?page=privacy / ?page=terms) are real entry points so
-  // they can be linked from the footer, the cookie bar, and the sitemap.
-  // Round 100: an unknown path is a branded 404, not Vercel's bare page —
-  // the vercel.json rewrite serves the app for any path, and the app
+  // Which page the URL address shows (welcome, login, signup, about,
+  // pricing, privacy, terms, or the branded 404). Round 100: an
+  // unknown path is a branded 404, not Vercel's bare page — the
+  // vercel.json rewrite serves the app for any path, and the app
   // shows this view when the path is not a real entry point.
-  const [authView, setAuthView] = useState(() => {
-    try {
-      const path = window.location.pathname;
-      if (path !== "/" && path !== "/index.html") return "notfound";
-      const page = new URLSearchParams(window.location.search).get("page");
-      return page === "privacy" || page === "terms" || page === "plans" || page === "about" ? page : "welcome";
-    } catch {
-      return "welcome";
-    }
-  });
+  const [authView, setAuthView] = useState(() => viewFromUrl());
   // In-app view for a signed-in user: "app" (workspace) or a Phase 2 page.
   const [appView, setAppView] = useState("app");
+
+  // Clean up legacy URLs on first load: old ?page= links and /plans
+  // become their clean addresses, and /index.html becomes "/".
+  // Shared-result links (?shared=) are never touched.
+  useEffect(() => {
+    try {
+      const params = new URLSearchParams(window.location.search);
+      if (params.get("shared")) return;
+      const path = window.location.pathname;
+      if (path === "/plans") {
+        window.history.replaceState(null, "", "/pricing");
+        return;
+      }
+      if (path === "/index.html") {
+        window.history.replaceState(null, "", "/");
+        return;
+      }
+      if (path === "/") {
+        const page = params.get("page");
+        if (page && PAGE_PATHS[page]) {
+          window.history.replaceState(null, "", PAGE_PATHS[page]);
+        }
+      }
+    } catch { /* ignore */ }
+  }, []);
+
+  // Browser Back/Forward across the clean page URLs re-renders the
+  // matching view. While signed in, the app lives at "/" and a Back
+  // into a public/auth path pins the URL back to "/" instead of
+  // showing the sign-in form to a signed-in user.
+  useEffect(() => {
+    const onPopState = () => {
+      try {
+        if (new URLSearchParams(window.location.search).get("shared")) return;
+        if (user) {
+          if (window.location.pathname !== "/") {
+            window.history.replaceState(null, "", "/");
+          }
+          return;
+        }
+        setAuthError("");
+        setAuthSuccess("");
+        setAuthView(viewFromUrl());
+      } catch { /* ignore */ }
+    };
+    window.addEventListener("popstate", onPopState);
+    return () => window.removeEventListener("popstate", onPopState);
+  }, [user]);
+
+  // Each page gets its own browser-tab title and canonical URL so the
+  // pages are real, distinct entries (not just one single-page view).
+  useEffect(() => {
+    const titles = {
+      welcome: "StudyQue — Turn Lectures into Summaries, Quizzes & Flashcards",
+      login: "Log in — StudyQue",
+      signup: "Sign up — StudyQue",
+      about: "About — StudyQue",
+      plans: "Pricing — StudyQue",
+      privacy: "Privacy Policy — StudyQue",
+      terms: "Terms of Service — StudyQue",
+      notfound: "Page not found — StudyQue",
+      app: "StudyQue",
+    };
+    document.title = titles[authView] || titles.welcome;
+    try {
+      const canonical = document.querySelector('link[rel="canonical"]');
+      if (canonical) {
+        const path = authView === "app" || authView === "notfound" ? "/" : PAGE_PATHS[authView] || "/";
+        canonical.setAttribute("href", `https://studyque-ai.vercel.app${path}`);
+      }
+    } catch { /* ignore */ }
+  }, [authView]);
   // Light / dark mode: saved choice in localStorage ("sf-theme"),
   // otherwise the OS setting. Applied to <html data-theme> so the
   // CSS can scope dark overrides; index.html sets the same value
@@ -2729,6 +2854,7 @@ function App() {
             previousQuoteRef.current = nextQuote;
             setMotivationalQuote(nextQuote);
             setAuthView("app");
+            pinUrlToHome();
           } else if (firebaseUser) {
             // Do not grant app access until the email address is verified.
             setUser(null);
@@ -3278,6 +3404,7 @@ function App() {
 
         setUser(credential.user);
         setAuthView("app");
+        pinUrlToHome();
       }
 
       if (!isSignup) {
@@ -3360,10 +3487,15 @@ function App() {
     }
   };
 
+  // Open the login / signup form at its own URL (/login or /signup)
+  // so the address bar shows where the user is.
   const openAuth = (view) => {
     setAuthError("");
     setAuthSuccess("");
     setAuthView(view);
+    try {
+      window.history.pushState(null, "", view === "signup" ? "/signup" : "/login");
+    } catch { /* ignore */ }
   };
 
   // Google sign-in. The existing email/password flow and the
@@ -3438,6 +3570,7 @@ function App() {
 
       setUser(firebaseUser);
       setAuthView("app");
+      pinUrlToHome();
     } catch (error) {
       console.error("Google sign-in error:", error);
       if (error.code === "auth/popup-blocked") {
@@ -3507,16 +3640,16 @@ function App() {
     setChatMessages([]);
   };
 
-  // Open a public page (?page=privacy / ?page=terms) and keep the URL
-  // in sync so the page is a real, shareable entry point. Going home
-  // always resets the URL to "/" (a 404 path must not survive the trip).
+  // Open a public page at its own clean URL (e.g. /privacy) and keep
+  // the URL in sync so the page is a real, shareable entry point.
+  // Going home always resets the URL to "/" (a 404 path must not
+  // survive the trip).
   const openPublicPage = (page) => {
     setAuthError("");
     setAuthSuccess("");
     setAuthView(page);
     try {
-      const url = page === "welcome" ? "/" : `${window.location.pathname}?page=${page}`;
-      window.history.pushState(null, "", url);
+      window.history.pushState(null, "", PAGE_PATHS[page] || "/");
     } catch { /* ignore */ }
   };
 
