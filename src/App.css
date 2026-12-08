@@ -15537,6 +15537,7 @@ html[data-theme="dark"] body .app .input-card::after {
 }
 
 /* ROUND 185: the 150px bottom padding on the mode-cards section is dark-mode only. It was added in Round 178 to give the dark-mode gradient circles room below the cards, but it was unscoped, so in light mode (where no gradients exist) it showed as a huge empty white gap above the Lecture Transcribing section. Light mode now uses the normal 24px padding (set on the base rule); dark mode keeps 150px so the gradients still have room. */
+/* ROUND 186: dark-mode gap reduced too — Muhammad said the gap above Lecture Transcribing is too big in dark mode as well. Dark padding 150px → 80px: the gap roughly halves, and the gradients (full-width band at 100%, circles at 88%) still have room to show. */
 html[data-theme="dark"] body .app .action-section {
-  padding: 24px 24px 150px !important;
+  padding: 24px 24px 80px !important;
 }
