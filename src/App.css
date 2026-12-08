@@ -15541,3 +15541,19 @@ html[data-theme="dark"] body .app .input-card::after {
 html[data-theme="dark"] body .app .action-section {
   padding: 24px 24px 80px !important;
 }
+
+/* ROUND 187: small dark purple circle above the footer (dark mode only). The user sent a screenshot of the empty black area just above the footer (Privacy Policy links below, a card corner above) and asked for a dark purple gradient in a small circle shape there. A ::before ellipse hangs above the footer into that gap, so the circle follows the footer on every page. */
+html[data-theme="dark"] body footer.rich-footer {
+  position: relative;
+}
+html[data-theme="dark"] body footer.rich-footer::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: 100%;
+  transform: translateX(-50%);
+  width: 340px;
+  height: 200px;
+  background: radial-gradient(ellipse at center, rgba(109, 40, 217, 0.55) 0%, rgba(109, 40, 217, 0.25) 55%, transparent 75%);
+  pointer-events: none;
+}
