@@ -3376,10 +3376,6 @@ function App() {
     setGoogleLoading(true);
     try {
       const provider = new fb.GoogleAuthProvider();
-      // Always show Google's account chooser, so the user picks which
-      // Google account to sign in with instead of being signed in
-      // silently with whichever account Chrome has active.
-      provider.setCustomParameters({ prompt: "select_account" });
       const credential = await fb.signInWithPopup(fb.auth, provider);
       const firebaseUser = credential.user;
 
