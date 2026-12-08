@@ -15802,3 +15802,44 @@ html[data-theme="dark"] .sf2-legal p strong {
   html[data-theme="dark"] .auth-brand-feature-icon--blue { background: rgba(37, 99, 235, 0.25); color: #60a5fa; }
   html[data-theme="dark"] .auth-brand-feature-icon--violet { background: rgba(124, 58, 237, 0.25); color: #a78bfa; }
 }
+
+/* ============================================================
+   ROUND 209: Auth checkboxes — "Remember me" (login page) and
+   the Terms/Privacy agreement (signup page). Used on both the
+   desktop split and the mobile centred card.
+   ============================================================ */
+.auth-card label.auth-checkbox-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  margin: 16px 0;
+  font-size: 14px;
+  line-height: 1.5;
+  font-weight: 400;
+  color: inherit;
+  cursor: pointer;
+}
+
+.auth-card label.auth-checkbox-row input[type="checkbox"] {
+  flex-shrink: 0;
+  width: 18px;
+  height: 18px;
+  margin: 1px 0 0;
+  padding: 0;
+  accent-color: #4f46e5;
+  cursor: pointer;
+}
+
+.auth-card .auth-consent-link {
+  background: none;
+  border: none;
+  padding: 0;
+  font: inherit;
+  color: #4f46e5;
+  cursor: pointer;
+  text-decoration: underline;
+}
+
+html[data-theme="dark"] .auth-card .auth-consent-link {
+  color: #a5b4fc;
+}
