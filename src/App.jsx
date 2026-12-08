@@ -3554,6 +3554,10 @@ function App() {
           displayName,
         });
 
+        // Force a fresh ID token first: after sign-up Firestore can
+        // still see the user as signed out, which makes this write
+        // look unauthenticated even though the rules allow it.
+        await firebaseUser.getIdToken(true);
         await retryProfileOnDenied(() =>
           fb.setDoc(
             fb.doc(fb.db, "users", firebaseUser.uid),
@@ -3780,6 +3784,10 @@ function App() {
 
       // Create the user doc on first Google sign-in (with the default
       // free plan). Never overwrite an existing doc's plan.
+      // Force a fresh ID token first: after sign-in Firestore can
+      // still see the user as signed out, which makes this read/write
+      // look unauthenticated even though the rules allow it.
+      await firebaseUser.getIdToken(true);
       await retryProfileOnDenied(async () => {
         const userDocRef = fb.doc(fb.db, "users", firebaseUser.uid);
         const userSnapshot = await fb.getDoc(userDocRef);
