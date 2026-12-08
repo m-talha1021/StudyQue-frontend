@@ -15661,3 +15661,144 @@ html[data-theme="dark"] .sf2-legal p strong {
     font-size: 30px;
   }
 }
+
+/* ============================================================
+   ROUND 208: Auth pages — two-column split on DESKTOP ONLY
+   (like the reference). Left: brand headline + feature card.
+   Right: the form, no card chrome. Mobile and tablet keep
+   the current centred-card view unchanged. Both light and
+   dark modes.
+   ============================================================ */
+
+/* Hidden below desktop. */
+.auth-brand-panel {
+  display: none;
+}
+
+@media (min-width: 1101px) {
+  .auth-page {
+    display: grid;
+    grid-template-columns: 1.05fr 1fr;
+    place-items: stretch;
+    padding: 0;
+  }
+
+  .auth-brand-panel {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 26px;
+    padding: 64px 72px;
+    background: #eef2f7;
+    box-sizing: border-box;
+  }
+
+  .auth-brand-panel h2 {
+    margin: 0;
+    font-size: 56px;
+    line-height: 1.05;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    color: #0f172a;
+  }
+
+  .auth-brand-panel > p {
+    margin: 0;
+    max-width: 520px;
+    font-size: 18px;
+    line-height: 1.6;
+    color: #475569;
+  }
+
+  .auth-brand-features {
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+    max-width: 520px;
+    padding: 28px;
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 20px;
+    box-shadow: 0 4px 6px -1px rgba(15, 23, 42, 0.06);
+    box-sizing: border-box;
+  }
+
+  .auth-brand-feature {
+    display: flex;
+    gap: 14px;
+    align-items: flex-start;
+  }
+
+  .auth-brand-feature-icon {
+    flex-shrink: 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    border-radius: 12px;
+  }
+
+  .auth-brand-feature-icon svg {
+    width: 20px;
+    height: 20px;
+  }
+
+  .auth-brand-feature-icon--green { background: #dcfce7; color: #16a34a; }
+  .auth-brand-feature-icon--blue { background: #dbeafe; color: #2563eb; }
+  .auth-brand-feature-icon--violet { background: #ede9fe; color: #7c3aed; }
+
+  .auth-brand-feature h3 {
+    margin: 0 0 4px;
+    font-size: 16px;
+    font-weight: 700;
+    color: #0f172a;
+  }
+
+  .auth-brand-feature p {
+    margin: 0;
+    font-size: 14px;
+    line-height: 1.55;
+    color: #64748b;
+  }
+
+  /* Right side: plain form, no card chrome. */
+  .auth-page .auth-card {
+    width: min(480px, 100%);
+    margin: auto;
+    padding: 48px 40px;
+    background: transparent;
+    border: none;
+    border-radius: 0;
+    box-shadow: none;
+  }
+
+  .auth-page .auth-card h1 {
+    font-size: 34px;
+  }
+
+  /* Dark mode: panel goes dark, feature card black with a white border. */
+  html[data-theme="dark"] .auth-brand-panel {
+    background: #0b0b12;
+  }
+  html[data-theme="dark"] .auth-brand-panel h2 {
+    color: #ffffff;
+  }
+  html[data-theme="dark"] .auth-brand-panel > p {
+    color: #cbd5e1;
+  }
+  html[data-theme="dark"] .auth-brand-features {
+    background: #000000;
+    border-color: #ffffff;
+    box-shadow: none;
+  }
+  html[data-theme="dark"] .auth-brand-feature h3 {
+    color: #ffffff;
+  }
+  html[data-theme="dark"] .auth-brand-feature p {
+    color: #cbd5e1;
+  }
+  html[data-theme="dark"] .auth-brand-feature-icon--green { background: rgba(22, 163, 74, 0.25); color: #4ade80; }
+  html[data-theme="dark"] .auth-brand-feature-icon--blue { background: rgba(37, 99, 235, 0.25); color: #60a5fa; }
+  html[data-theme="dark"] .auth-brand-feature-icon--violet { background: rgba(124, 58, 237, 0.25); color: #a78bfa; }
+}

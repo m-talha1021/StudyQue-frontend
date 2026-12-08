@@ -1532,6 +1532,57 @@ function AuthPage({ mode, onModeChange, onSubmit, onForgotPassword, loading, err
       </nav>
 
       <main className="auth-page">
+        {/* Desktop-only brand panel (two-column split, like the
+            reference): headline + feature card. Hidden on mobile,
+            where the centred card view stays as it is. */}
+        <aside className="auth-brand-panel">
+          <h2>
+            {isSignup
+              ? "Study smarter, understand faster."
+              : "Your study material, ready when you are."}
+          </h2>
+          <p>
+            {isSignup
+              ? "Turn your lectures and notes into summaries, quizzes, flashcards and mind maps — revise faster instead of rewriting the same notes."
+              : "Sign in to pick up your summaries, quizzes, flashcards and study plans right where you left off."}
+          </p>
+          <div className="auth-brand-features">
+            <div className="auth-brand-feature">
+              <span className="auth-brand-feature-icon auth-brand-feature-icon--green" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
+                  <path d="M20 6L9 17l-5-5" />
+                </svg>
+              </span>
+              <div>
+                <h3>Summaries, quizzes &amp; flashcards</h3>
+                <p>Turn any lecture or document into study material in about a minute.</p>
+              </div>
+            </div>
+            <div className="auth-brand-feature">
+              <span className="auth-brand-feature-icon auth-brand-feature-icon--blue" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M12 2l1.8 5.7L19.5 9l-5.7 1.8L12 16.5l-1.8-5.7L4.5 9l5.7-1.3L12 2z" />
+                </svg>
+              </span>
+              <div>
+                <h3>Chat with your material</h3>
+                <p>Ask questions and get answers grounded in your own notes.</p>
+              </div>
+            </div>
+            <div className="auth-brand-feature">
+              <span className="auth-brand-feature-icon auth-brand-feature-icon--violet" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                  <path d="M12 2l8 3v6c0 5-3.5 9.3-8 11-4.5-1.7-8-6-8-11V5l8-3z" />
+                  <path d="M9 12l2 2 4-4" />
+                </svg>
+              </span>
+              <div>
+                <h3>Your data stays yours</h3>
+                <p>Your notes and results are private to your account — never sold, never used to train models.</p>
+              </div>
+            </div>
+          </div>
+        </aside>
         <form className="auth-card" onSubmit={onSubmit}>
           <button type="button" className="auth-back-button" onClick={() => onModeChange("welcome")}>
             ← Back
