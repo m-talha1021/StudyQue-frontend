@@ -15500,16 +15500,16 @@ html[data-theme="dark"] #root section.hero {
    ================================================================ */
 html[data-theme="dark"] #root > div.app {
   background:
-    radial-gradient(540px 340px at 10% 6%, rgba(139, 92, 246, 0.35), transparent 65%),
-    radial-gradient(480px 300px at 92% 32%, rgba(99, 102, 241, 0.32), transparent 65%),
-    radial-gradient(500px 320px at 78% 78%, rgba(139, 92, 246, 0.30), transparent 65%),
+    radial-gradient(900px 560px at 10% 6%, rgba(139, 92, 246, 0.35), transparent 68%),
+    radial-gradient(860px 540px at 92% 32%, rgba(99, 102, 241, 0.32), transparent 68%),
+    radial-gradient(900px 560px at 78% 78%, rgba(139, 92, 246, 0.30), transparent 68%),
     #000000 !important;
 }
 html[data-theme="dark"] .app {
   background:
-    radial-gradient(540px 340px at 10% 6%, rgba(139, 92, 246, 0.35), transparent 65%),
-    radial-gradient(480px 300px at 92% 32%, rgba(99, 102, 241, 0.32), transparent 65%),
-    radial-gradient(500px 320px at 78% 78%, rgba(139, 92, 246, 0.30), transparent 65%),
+    radial-gradient(900px 560px at 10% 6%, rgba(139, 92, 246, 0.35), transparent 68%),
+    radial-gradient(860px 540px at 92% 32%, rgba(99, 102, 241, 0.32), transparent 68%),
+    radial-gradient(900px 560px at 78% 78%, rgba(139, 92, 246, 0.30), transparent 68%),
     #000000 !important;
 }
 html[data-theme="dark"] body .app .input-card textarea,
