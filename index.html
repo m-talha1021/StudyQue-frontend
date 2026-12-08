@@ -131,9 +131,51 @@
         }
       })();
     </script>
+
+    <!-- Boot loading screen (Round 190): shows the StudyQue loading screen
+         from the very first paint, inside #root, so a refresh never shows
+         an extra blank gray screen before React mounts. React replaces
+         this with the app (which shows the same loading screen while
+         Firebase auth resolves). Background matches the theme so there is
+         no gray flash in either mode. -->
+    <style>
+      .boot-loading {
+        position: fixed;
+        inset: 0;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 16px;
+        z-index: 99999;
+        font-family: Inter, ui-sans-serif, system-ui, sans-serif;
+        font-weight: 700;
+      }
+      html[data-theme="dark"] .boot-loading {
+        background: #000000;
+        color: #e2e8f0;
+      }
+      html:not([data-theme="dark"]) .boot-loading {
+        background: #faf9f6;
+        color: #0f172a;
+      }
+      .boot-loading img {
+        display: block;
+        width: 120px;
+        height: 120px;
+        max-width: 30vw;
+        max-height: 30vw;
+        object-fit: contain;
+      }
+    </style>
   </head>
   <body>
-    <div id="root"></div>
+    <div id="root">
+      <div class="boot-loading">
+        <img src="/favicon.svg" alt="StudyQue" />
+        <span>Loading StudyQue...</span>
+      </div>
+    </div>
     <script type="module" src="/src/main.jsx"></script>
   </body>
 </html>
