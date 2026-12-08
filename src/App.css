@@ -15843,3 +15843,23 @@ html[data-theme="dark"] .sf2-legal p strong {
 html[data-theme="dark"] .auth-card .auth-consent-link {
   color: #a5b4fc;
 }
+
+/* ============================================================
+   ROUND 211: Checkbox focus ring — the auth form's
+   `.auth-card input:focus` rule paints a light-blue ring
+   (border-color + box-shadow: var(--sf-ring)) around every
+   input, including the checkboxes. That ring is the light
+   blue border seen around the ticked box. Remove it (and any
+   native border) for the checkbox only; text inputs keep
+   their focus ring.
+   ============================================================ */
+.auth-card label.auth-checkbox-row input[type="checkbox"] {
+  border: none;
+  outline: none;
+}
+
+.auth-card label.auth-checkbox-row input[type="checkbox"]:focus {
+  border-color: transparent;
+  box-shadow: none;
+  outline: none;
+}
