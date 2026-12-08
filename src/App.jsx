@@ -3761,7 +3761,19 @@ function App() {
       });
       let credential;
       try {
-        credential = await fb.signInWithPopup(fb.auth, provider);
+        // Silent sign-in (prompt "none") can hang instead of failing
+        // when the browser's Google session cannot sign in silently,
+        // which leaves the button stuck on "Connecting to Google...".
+        // Race it against a timeout so it falls back to the chooser.
+        const popupPromise = fb.signInWithPopup(fb.auth, provider);
+        credential = hasSignedInBefore
+          ? await Promise.race([
+              popupPromise,
+              new Promise((_, reject) =>
+                setTimeout(() => reject(new Error("auth/popup-timeout")), 15000)
+              ),
+            ])
+          : await popupPromise;
       } catch (silentError) {
         // Silent sign-in can fail if the user is not signed into Google
         // in this browser anymore; fall back to the interactive chooser.
@@ -3912,6 +3924,7 @@ function App() {
     setUser(null);
     setAuthView("welcome");
     pinUrlToHome();
+    setGoogleLoading(false);
     setAuthForm({
       name: "",
       email: "",
