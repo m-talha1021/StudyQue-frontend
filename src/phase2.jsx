@@ -769,7 +769,7 @@ export function SettingsPage({ user, currentPlan, onBack, onViewPlans, onSignOut
 
 // --------------------------------------------------------
 // ABOUT PAGE (Round 107)
-// Public ?page=about entry point: what StudyQue is, who built it,
+// Public /about page: what StudyQue is, who built it,
 // and how to reach us. No testimonials here — those live only on
 // the welcome page.
 // --------------------------------------------------------
