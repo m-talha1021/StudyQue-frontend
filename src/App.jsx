@@ -1539,7 +1539,7 @@ function AuthPage({ mode, onModeChange, onSubmit, onForgotPassword, loading, err
           <h2>
             {isSignup
               ? "Study smarter, understand faster."
-              : "Welcome back to StudyQue."}
+              : "Pick up right where you left off."}
           </h2>
           <p>
             {isSignup
@@ -1587,9 +1587,6 @@ function AuthPage({ mode, onModeChange, onSubmit, onForgotPassword, loading, err
           <button type="button" className="auth-back-button" onClick={() => onModeChange("welcome")}>
             ← Back
           </button>
-          <div className="auth-card-brand">
-            <span>StudyQue</span>
-          </div>
 
           <h1>{isSignup ? "Create your account" : "Welcome back"}</h1>
           <p>
