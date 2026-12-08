@@ -1815,11 +1815,13 @@ function AuthPage({ mode, onModeChange, onSubmit, onForgotPassword, loading, err
             </button>
           </p>
 
-          <p className="sf2-footer-links sf2-auth-footer-links">
-            <button type="button" onClick={onPrivacy}>Privacy Policy</button>
-            <span aria-hidden="true">·</span>
-            <button type="button" onClick={onTerms}>Terms of Service</button>
-          </p>
+          {!isSignup && (
+            <p className="sf2-footer-links sf2-auth-footer-links">
+              <button type="button" onClick={onPrivacy}>Privacy Policy</button>
+              <span aria-hidden="true">·</span>
+              <button type="button" onClick={onTerms}>Terms of Service</button>
+            </p>
+          )}
         </form>
       </main>
       <CookieConsent onPrivacy={onPrivacy} />
@@ -3627,6 +3629,11 @@ function App() {
             "Email/password sign-in is not enabled in Firebase Authentication."
           );
           break;
+        case "permission-denied":
+          setAuthError(
+            "Couldn't save your profile — the database blocked the write. Please try again."
+          );
+          break;
         default:
           setAuthError(error.message || "Authentication failed.");
       }
@@ -3785,6 +3792,8 @@ function App() {
         setAuthError("Google sign-in is not enabled yet. Ask the StudyQue team to enable Google in Firebase Authentication → Sign-in method.");
       } else if (error.code === "auth/cancelled-popup-request") {
         setAuthError("Another sign-in window is already open. Please finish it and try again.");
+      } else if (error.code === "permission-denied") {
+        setAuthError("Couldn't save your profile — the database blocked the write. Please try again.");
       } else {
         setAuthError(error.message || "Google sign-in failed. Please try again.");
       }
