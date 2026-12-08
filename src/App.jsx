@@ -3491,6 +3491,10 @@ function App() {
   const handleAccountDeleted = async () => {
     try {
       localStorage.removeItem("studyflow_onboarding_seen");
+      // The account is gone, so this browser is a first-time visitor
+      // again: the next Continue with Google must show the account
+      // chooser and permission screen instead of signing in silently.
+      localStorage.removeItem("studyque_signed_in_hint");
     } catch { /* ignore */ }
     setUser(null);
     setUserPlan("free");
