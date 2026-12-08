@@ -2716,10 +2716,11 @@ function App() {
           setUser(firebaseUser);
           setAuthChecked(true);
           try {
+            // Once this browser has signed in, remember it even after
+            // sign-out, so a user who signed up with Google signs in
+            // silently next time (no chooser, no permission screen).
             if (firebaseUser?.emailVerified) {
               localStorage.setItem("studyque_signed_in_hint", "1");
-            } else {
-              localStorage.removeItem("studyque_signed_in_hint");
             }
           } catch {}
 
@@ -3375,12 +3376,20 @@ function App() {
     setAuthSuccess("");
     setGoogleLoading(true);
     try {
-      // New users (this browser never signed in) get Google's account
-      // chooser and permission screen. Returning users sign in silently:
-      // no chooser, no permission screen.
+      // A user who signed up with Google (or signed in before) signs in
+      // silently: no chooser, no permission screen. A brand-new user
+      // gets Google's account chooser and permission screen. Read the
+      // hint fresh here (not the mount-time state) so it reflects a
+      // sign-up that happened in this same page session.
+      let hasSignedInBefore = false;
+      try {
+        hasSignedInBefore = localStorage.getItem("studyque_signed_in_hint") === "1";
+      } catch {
+        hasSignedInBefore = false;
+      }
       const provider = new fb.GoogleAuthProvider();
       provider.setCustomParameters({
-        prompt: hadSignedInSession ? "none" : "select_account consent",
+        prompt: hasSignedInBefore ? "none" : "select_account consent",
       });
       let credential;
       try {
@@ -3388,7 +3397,7 @@ function App() {
       } catch (silentError) {
         // Silent sign-in can fail if the user is not signed into Google
         // in this browser anymore; fall back to the interactive chooser.
-        if (hadSignedInSession) {
+        if (hasSignedInBefore) {
           const retryProvider = new fb.GoogleAuthProvider();
           retryProvider.setCustomParameters({ prompt: "select_account" });
           credential = await fb.signInWithPopup(fb.auth, retryProvider);
