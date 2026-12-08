@@ -1765,8 +1765,10 @@ footer h3 {
 
 
 .auth-submit {
-  width: 100%;
-  margin-top: 8px;
+  display: block;
+  width: 220px;
+  max-width: 100%;
+  margin: 8px auto 0;
 }
 
 .auth-submit:disabled {
