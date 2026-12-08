@@ -15519,3 +15519,19 @@ html[data-theme="dark"] body .app .input-card .upload-box {
 html[data-theme="dark"] body .app .mode-buttons .mode.mode:not(.active) {
   background: transparent !important;
 }
+
+/* ROUND 184: dark purple glow below the Study Material input card (dark mode only). The user sent a reference image of a soft dark-purple radial glow sitting just below a card with a dashed-border upload box, and asked for the same under the Study Material card. A ::after ellipse hangs below the card so the glow follows the card at any viewport width (no percentage-of-page guessing). */
+html[data-theme="dark"] body .app .input-card {
+  position: relative;
+}
+html[data-theme="dark"] body .app .input-card::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 100%;
+  transform: translateX(-50%);
+  width: 80%;
+  height: 150px;
+  background: radial-gradient(ellipse at center, rgba(109, 40, 217, 0.55) 0%, rgba(109, 40, 217, 0.25) 55%, transparent 75%);
+  pointer-events: none;
+}
