@@ -117,13 +117,19 @@
 
     <!-- Theme: set data-theme before first paint so a saved dark mode
          never flashes white on reload. Mirrors the "sf-theme" key
-         used by the App (localStorage, falls back to light). -->
+         used by the App (localStorage). No saved choice (first visit):
+         follow the device setting (prefers-color-scheme), so a
+         dark-mode device opens in dark mode and a light-mode device
+         opens in light mode. A saved choice always wins. -->
     <script>
       (function () {
         try {
           var t = localStorage.getItem("sf-theme");
           if (t !== "light" && t !== "dark") {
-            t = "light";
+            t = window.matchMedia &&
+              window.matchMedia("(prefers-color-scheme: dark)").matches
+              ? "dark"
+              : "light";
           }
           document.documentElement.setAttribute("data-theme", t);
         } catch (e) {
