@@ -5,6 +5,7 @@ Allow: /
 Disallow: /dashboard
 Disallow: /profile
 Disallow: /settings
+Disallow: /planner
 Disallow: /results
 Disallow: /upload
 Disallow: /flashcards

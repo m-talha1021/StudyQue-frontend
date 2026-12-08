@@ -2340,6 +2340,10 @@ const PATH_TO_VIEW = {
   "/plans": "plans",
   "/privacy": "privacy",
   "/terms": "terms",
+  // Signed-in-only pages: a signed-out visitor gets the login form
+  // (the URL is kept, so signing in deep-links to the page).
+  "/planner": "login",
+  "/settings": "login",
 };
 
 // Which view the current URL address shows. Old ?page= links
@@ -2358,8 +2362,49 @@ function viewFromUrl() {
   }
 }
 
-// Pin the URL to "/" when entering the signed-in app. Shared-result
-// links keep their URL (?shared=) untouched.
+// Signed-in subpages live at their own URLs too, sharing the public
+// addresses where the page exists for visitors (/pricing, /privacy,
+// /terms, /about) and adding the app-only ones (/planner, /settings).
+//   /            workspace
+//   /pricing     plans (with the user's current plan)
+//   /planner     study planner
+//   /settings    settings
+//   /privacy     privacy policy (in-app version)
+//   /terms       terms of service (in-app version)
+//   /about       about (in-app version)
+const APP_PATHS = {
+  app: "/",
+  plans: "/pricing",
+  planner: "/planner",
+  settings: "/settings",
+  privacy: "/privacy",
+  terms: "/terms",
+  about: "/about",
+};
+const PATH_TO_APP_VIEW = {
+  "/": "app",
+  "/index.html": "app",
+  "/pricing": "plans",
+  "/plans": "plans",
+  "/planner": "planner",
+  "/settings": "settings",
+  "/privacy": "privacy",
+  "/terms": "terms",
+  "/about": "about",
+};
+
+// Which signed-in subpage the current URL address shows. Unknown
+// and auth paths (/login, /signup) fall back to the workspace.
+function appViewFromUrl() {
+  try {
+    return PATH_TO_APP_VIEW[window.location.pathname] || "app";
+  } catch {
+    return "app";
+  }
+}
+
+// Pin the URL to "/" when leaving the signed-in app (logout, account
+// delete). Shared-result links keep their URL (?shared=) untouched.
 function pinUrlToHome() {
   try {
     const hasShared = new URLSearchParams(window.location.search).get("shared");
@@ -2391,8 +2436,9 @@ function App() {
   // vercel.json rewrite serves the app for any path, and the app
   // shows this view when the path is not a real entry point.
   const [authView, setAuthView] = useState(() => viewFromUrl());
-  // In-app view for a signed-in user: "app" (workspace) or a Phase 2 page.
-  const [appView, setAppView] = useState("app");
+  // In-app view for a signed-in user: "app" (workspace) or a subpage,
+  // taken from the URL so a link like /planner opens that page.
+  const [appView, setAppView] = useState(() => appViewFromUrl());
 
   // Clean up legacy URLs on first load: old ?page= links and /plans
   // become their clean addresses, and /index.html becomes "/".
@@ -2428,9 +2474,9 @@ function App() {
       try {
         if (new URLSearchParams(window.location.search).get("shared")) return;
         if (user) {
-          if (window.location.pathname !== "/") {
-            window.history.replaceState(null, "", "/");
-          }
+          // Signed in: the URL drives the subpage (Back/Forward
+          // between /planner, /settings, /pricing …).
+          setAppView(appViewFromUrl());
           return;
         }
         setAuthError("");
@@ -2465,6 +2511,22 @@ function App() {
       }
     } catch { /* ignore */ }
   }, [authView]);
+
+  // Keep the address bar in sync with the signed-in subpage, so
+  // /planner, /settings, /pricing … are real pages with Back and
+  // Forward support. Only pushes when the URL does not already
+  // match (the sign-in flow syncs it with replaceState instead).
+  // Logout and account delete set user to null first, so this
+  // never pushes a URL while signed out.
+  useEffect(() => {
+    if (!user) return;
+    try {
+      const want = APP_PATHS[appView] || "/";
+      if (window.location.pathname !== want) {
+        window.history.pushState(null, "", want);
+      }
+    } catch { /* ignore */ }
+  }, [appView, user]);
   // Light / dark mode: saved choice in localStorage ("sf-theme"),
   // otherwise the OS setting. Applied to <html data-theme> so the
   // CSS can scope dark overrides; index.html sets the same value
@@ -2853,8 +2915,7 @@ function App() {
             const nextQuote = pickMotivationalQuote(previousQuoteRef.current);
             previousQuoteRef.current = nextQuote;
             setMotivationalQuote(nextQuote);
-            setAuthView("app");
-            pinUrlToHome();
+            enterApp();
           } else if (firebaseUser) {
             // Do not grant app access until the email address is verified.
             setUser(null);
@@ -3403,8 +3464,7 @@ function App() {
         }
 
         setUser(credential.user);
-        setAuthView("app");
-        pinUrlToHome();
+        enterApp();
       }
 
       if (!isSignup) {
@@ -3498,6 +3558,25 @@ function App() {
     } catch { /* ignore */ }
   };
 
+  // Enter the signed-in app at the page the URL asks for (a deep link
+  // to /planner, /settings, /pricing …), or at the workspace "/".
+  // Replaces the current entry so Back does not return to the
+  // sign-in form. Shared-result links keep their URL.
+  const enterApp = () => {
+    const next = appViewFromUrl();
+    setAppView(next);
+    setAuthView("app");
+    try {
+      const hasShared = new URLSearchParams(window.location.search).get("shared");
+      if (!hasShared) {
+        const want = APP_PATHS[next] || "/";
+        if (window.location.pathname !== want) {
+          window.history.replaceState(null, "", want);
+        }
+      }
+    } catch { /* ignore */ }
+  };
+
   // Google sign-in. The existing email/password flow and the
   // email-verification enforcement are unchanged. Google accounts
   // come back with a verified email; an unverified result is still
@@ -3569,8 +3648,7 @@ function App() {
       }
 
       setUser(firebaseUser);
-      setAuthView("app");
-      pinUrlToHome();
+      enterApp();
     } catch (error) {
       console.error("Google sign-in error:", error);
       if (error.code === "auth/popup-blocked") {
@@ -3634,6 +3712,7 @@ function App() {
     setAppView("app");
     setShowOnboarding(false);
     setAuthView("welcome");
+    pinUrlToHome();
     setText("");
     setResult("");
     setFlashcards([]);
@@ -3667,6 +3746,7 @@ function App() {
 
     setUser(null);
     setAuthView("welcome");
+    pinUrlToHome();
     setAuthForm({
       name: "",
       email: "",
