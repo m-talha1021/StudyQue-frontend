@@ -1539,7 +1539,7 @@ function AuthPage({ mode, onModeChange, onSubmit, onForgotPassword, loading, err
           <h2>
             {isSignup
               ? "Study smarter, understand faster."
-              : "Your study material, ready when you are."}
+              : "Welcome back to StudyQue."}
           </h2>
           <p>
             {isSignup
