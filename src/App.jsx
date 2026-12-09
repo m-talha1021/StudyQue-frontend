@@ -2587,8 +2587,10 @@ function App() {
     return () => window.removeEventListener("popstate", onPopState);
   }, [user]);
 
-  // Each page gets its own browser-tab title and canonical URL so the
-  // pages are real, distinct entries (not just one single-page view).
+  // Each page gets its own browser-tab title, meta description and
+  // canonical URL so the pages are real, distinct entries (not just
+  // one single-page view). The description is the snippet text Google
+  // shows under the page title in search results.
   useEffect(() => {
     const titles = {
       welcome: "StudyQue — Turn Lectures into Summaries, Quizzes & Flashcards",
@@ -2601,7 +2603,38 @@ function App() {
       notfound: "Page not found — StudyQue",
       app: "StudyQue",
     };
+    const descriptions = {
+      welcome:
+        "StudyQue turns your lectures, notes, and documents into summaries, explanations, quizzes, flashcards, tests, and an AI study assistant. Transcribe lectures, chat with your material, and study smarter.",
+      login:
+        "Log in to StudyQue to pick up your summaries, quizzes, flashcards and study plans right where you left off.",
+      signup:
+        "Create your free StudyQue account and turn your lectures into summaries, quizzes, flashcards and mind maps.",
+      about:
+        "StudyQue is a free AI study assistant built by a student, for students. Turn lectures into summaries, quizzes, flashcards and mind maps.",
+      plans:
+        "StudyQue is free for now. The Free plan includes 5 AI generations, 10 chat questions, 1 transcription and 1 study plan a day. Pro is coming soon.",
+      privacy:
+        "Read StudyQue's Privacy Policy — what data we collect, how it is used, and how your study material stays yours.",
+      terms:
+        "Read StudyQue's Terms of Service — the rules for using the free AI study assistant.",
+      notfound:
+        "This StudyQue page doesn't exist. Head back to the home page.",
+      app: "StudyQue — your summaries, quizzes, flashcards and study plans.",
+    };
     document.title = titles[authView] || titles.welcome;
+    try {
+      let meta = document.querySelector('meta[name="description"]');
+      if (!meta) {
+        meta = document.createElement("meta");
+        meta.setAttribute("name", "description");
+        document.head.appendChild(meta);
+      }
+      meta.setAttribute(
+        "content",
+        descriptions[authView] || descriptions.welcome
+      );
+    } catch { /* ignore */ }
     try {
       const canonical = document.querySelector('link[rel="canonical"]');
       if (canonical) {
