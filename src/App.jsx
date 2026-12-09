@@ -51,6 +51,9 @@ const TermsOfServicePage = lazy(() =>
 const AboutPage = lazy(() =>
   import("./phase2.jsx").then((m) => ({ default: m.AboutPage }))
 );
+const GuidePage = lazy(() =>
+  import("./phase2.jsx").then((m) => ({ default: m.GuidePage }))
+);
 const OnboardingModal = lazy(() =>
   import("./phase2.jsx").then((m) => ({ default: m.OnboardingModal }))
 );
@@ -611,7 +614,7 @@ const FOOTER_TOOLS = [
   { label: "Plagiarism Checker", detailTitle: "Plagiarism Checker", mode: "ai-detector" },
 ];
 
-function RichFooter({ loggedIn, onTool, onPricing, onFeatures, onFeedback, onPrivacy, onTerms, onHistory, onAbout }) {
+function RichFooter({ loggedIn, onTool, onPricing, onFeatures, onFeedback, onPrivacy, onTerms, onHistory, onAbout, onGuide }) {
   return (
     <footer className="rich-footer">
       <div className="rich-footer-grid">
@@ -645,6 +648,7 @@ function RichFooter({ loggedIn, onTool, onPricing, onFeatures, onFeedback, onPri
         <nav className="rich-footer-col" aria-label="Explore">
           <h3>Explore</h3>
           <button type="button" onClick={onAbout}>About</button>
+          <button type="button" onClick={onGuide}>User Guide</button>
           <button type="button" onClick={onPricing}>Pricing</button>
           <button type="button" onClick={onFeatures}>Features</button>
           {loggedIn && (
@@ -1189,7 +1193,7 @@ function appendPdfBodyLines(body, textContent) {
   }
 }
 
-function WelcomePage({ onLogin, onSignup, onPrivacy, onTerms, onFeedback, onPlans, onAbout, theme, onToggleTheme }) {
+function WelcomePage({ onLogin, onSignup, onPrivacy, onTerms, onFeedback, onPlans, onAbout, onGuide, theme, onToggleTheme }) {
   const [featureDetail, setFeatureDetail] = useState(null);
   // Round 167: mobile-only install. The "Install .apk" button is
   // rendered on phones only (never on desktop), and hidden once the
@@ -1500,6 +1504,7 @@ function WelcomePage({ onLogin, onSignup, onPrivacy, onTerms, onFeedback, onPlan
         onPrivacy={onPrivacy}
         onTerms={onTerms}
         onAbout={onAbout}
+        onGuide={onGuide}
         onHistory={null}
       />
       <CookieConsent onPrivacy={onPrivacy} />
@@ -2432,6 +2437,7 @@ const PAGE_PATHS = {
   login: "/login",
   signup: "/signup",
   about: "/about",
+  guide: "/guide",
   plans: "/pricing",
   privacy: "/privacy",
   terms: "/terms",
@@ -2442,6 +2448,7 @@ const PATH_TO_VIEW = {
   "/login": "login",
   "/signup": "signup",
   "/about": "about",
+  "/guide": "guide",
   "/pricing": "plans",
   "/plans": "plans",
   "/privacy": "privacy",
@@ -2459,7 +2466,7 @@ function viewFromUrl() {
     const path = window.location.pathname;
     if (path === "/" || path === "/index.html") {
       const page = new URLSearchParams(window.location.search).get("page");
-      if (page === "privacy" || page === "terms" || page === "plans" || page === "about") return page;
+      if (page === "privacy" || page === "terms" || page === "plans" || page === "about" || page === "guide") return page;
       return "welcome";
     }
     return PATH_TO_VIEW[path] || "notfound";
@@ -2470,7 +2477,7 @@ function viewFromUrl() {
 
 // Signed-in subpages live at their own URLs too, sharing the public
 // addresses where the page exists for visitors (/pricing, /privacy,
-// /terms, /about) and adding the app-only ones (/planner, /settings).
+// /terms, /about, /guide) and adding the app-only ones (/planner, /settings).
 //   /            workspace
 //   /pricing     plans (with the user's current plan)
 //   /planner     study planner
@@ -2478,6 +2485,7 @@ function viewFromUrl() {
 //   /privacy     privacy policy (in-app version)
 //   /terms       terms of service (in-app version)
 //   /about       about (in-app version)
+//   /guide       user guide (in-app version)
 const APP_PATHS = {
   app: "/",
   plans: "/pricing",
@@ -2486,6 +2494,7 @@ const APP_PATHS = {
   privacy: "/privacy",
   terms: "/terms",
   about: "/about",
+  guide: "/guide",
 };
 const PATH_TO_APP_VIEW = {
   "/": "app",
@@ -2497,6 +2506,7 @@ const PATH_TO_APP_VIEW = {
   "/privacy": "privacy",
   "/terms": "terms",
   "/about": "about",
+  "/guide": "guide",
 };
 
 // Which signed-in subpage the current URL address shows. Unknown
@@ -2597,6 +2607,7 @@ function App() {
       login: "Log in — StudyQue",
       signup: "Sign up — StudyQue",
       about: "About — StudyQue",
+      guide: "User Guide — StudyQue",
       plans: "Pricing — StudyQue",
       privacy: "Privacy Policy — StudyQue",
       terms: "Terms of Service — StudyQue",
@@ -2612,6 +2623,8 @@ function App() {
         "Create your free StudyQue account and turn your lectures into summaries, quizzes, flashcards and mind maps.",
       about:
         "StudyQue is a free AI study assistant built by a student, for students. Turn lectures into summaries, quizzes, flashcards and mind maps.",
+      guide:
+        "Learn how to use StudyQue — add your material, pick a tool, plan your study and get the most out of the free plan.",
       plans:
         "StudyQue is free for now. The Free plan includes 5 AI generations, 10 chat questions, 1 transcription and 1 study plan a day. Pro is coming soon.",
       privacy:
@@ -6540,6 +6553,17 @@ function App() {
       );
     }
 
+    if (authView === "guide") {
+      return (
+        <div className="auth-shell">
+          <Suspense fallback={<LazyPageFallback />}>
+            <GuidePage onBack={() => openPublicPage("welcome")} />
+          </Suspense>
+          <CookieConsent onPrivacy={() => openPublicPage("privacy")} />
+        </div>
+      );
+    }
+
     // Round 100: branded 404 for unknown paths (reached via the
     // vercel.json SPA rewrite). Inline styles keep it independent of
     // the stylesheet so it renders even if CSS fails to load.
@@ -6623,6 +6647,7 @@ function App() {
           onFeedback={() => setFeedbackOpen(true)}
           onPlans={() => openPublicPage("plans")}
           onAbout={() => openPublicPage("about")}
+          onGuide={() => openPublicPage("guide")}
           theme={theme}
           onToggleTheme={toggleTheme}
         />
@@ -7008,6 +7033,11 @@ function App() {
             <AboutPage onBack={goBackToApp} />
           </Suspense>
         )}
+        {appView === "guide" && (
+          <Suspense fallback={<LazyPageFallback />}>
+            <GuidePage onBack={goBackToApp} />
+          </Suspense>
+        )}
 
         <CookieConsent onPrivacy={() => setAppView("privacy")} />
         {feedbackOpen && (
@@ -7022,6 +7052,7 @@ function App() {
           onPrivacy={() => setAppView("privacy")}
           onTerms={() => setAppView("terms")}
           onAbout={() => setAppView("about")}
+          onGuide={() => setAppView("guide")}
           onHistory={goToFooterHistory}
         />
       </div>
@@ -9688,6 +9719,7 @@ function App() {
         onPrivacy={() => setAppView("privacy")}
         onTerms={() => setAppView("terms")}
         onAbout={() => setAppView("about")}
+        onGuide={() => setAppView("guide")}
         onHistory={goToFooterHistory}
       />
 
