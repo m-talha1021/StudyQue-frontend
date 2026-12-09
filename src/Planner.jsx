@@ -247,8 +247,10 @@ export function StudyPlannerPage({ user, onBack }) {
     // Free plan: 1 study plan a day, counted server-side
     // (POST /api/plan-check, server clock — changing the device clock
     // cannot reset it). A 429 means today's plan is already used.
-    // Any other failure (network, backend hiccup) lets the create go
-    // ahead; the check is a limiter, not a gate on a broken connection.
+    // Fail closed: any other failure (non-2xx status, network error,
+    // backend hiccup) blocks the create too — the plan is only saved
+    // after the check positively allows it, so a broken check can
+    // never be used to slip past the daily limit.
     try {
       const headers = await planCheckHeaders();
       const check = await fetch(`${API_BASE_URL}/api/plan-check`, {
@@ -264,8 +266,17 @@ export function StudyPlannerPage({ user, onBack }) {
         );
         return;
       }
+      if (!check.ok) {
+        setFormError(
+          "Couldn't verify your plan limit right now. Please try again."
+        );
+        return;
+      }
     } catch {
-      // Fall through to creating the plan.
+      setFormError(
+        "Couldn't verify your plan limit right now. Please try again."
+      );
+      return;
     }
     setSaving(true);
     try {
