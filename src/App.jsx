@@ -2402,6 +2402,31 @@ function AnimatedNumber({ value }) {
 //   /pricing     pricing / plans page ("/plans" redirects here)
 //   /privacy     privacy policy
 //   /terms       terms of service
+// "Remember me" saved login (login page only): when the user logs in
+// with Remember me checked, the email and password are saved in this
+// browser (localStorage) so the login form is already filled in on the
+// next visit. Unchecking Remember me at login removes the saved copy.
+// NOTE: the password is stored in plain text in this browser — anyone
+// with access to this browser can read it from localStorage.
+const REMEMBERED_LOGIN_KEY = "studyque_remembered_login";
+function readRememberedLogin() {
+  try {
+    const raw = localStorage.getItem(REMEMBERED_LOGIN_KEY);
+    if (!raw) return null;
+    const parsed = JSON.parse(raw);
+    if (
+      parsed &&
+      typeof parsed.email === "string" &&
+      typeof parsed.password === "string"
+    ) {
+      return { email: parsed.email, password: parsed.password };
+    }
+  } catch (error) {
+    // Corrupt or unreadable entry: treat as no saved login.
+  }
+  return null;
+}
+
 const PAGE_PATHS = {
   welcome: "/",
   login: "/login",
@@ -2657,11 +2682,16 @@ function App() {
   const [authLoading, setAuthLoading] = useState(false);
   const [authError, setAuthError] = useState("");
   const [authSuccess, setAuthSuccess] = useState("");
-  const [authForm, setAuthForm] = useState({
-    name: "",
-    email: "",
-    password: "",
-    confirmPassword: "",
+  // Prefilled from the saved "Remember me" login when one exists, so
+  // the email and password are already there on the next visit.
+  const [authForm, setAuthForm] = useState(() => {
+    const saved = readRememberedLogin();
+    return {
+      name: "",
+      email: saved ? saved.email : "",
+      password: saved ? saved.password : "",
+      confirmPassword: "",
+    };
   });
 
   // "Remember me" (login page only): checked = stay signed in across
@@ -3567,6 +3597,23 @@ function App() {
           password
         );
 
+        // Remember me: save these credentials in this browser so the
+        // login form is already filled in on the next visit; unchecking
+        // Remember me removes the saved copy. Saving is a convenience
+        // only — a storage failure must not block the sign-in.
+        try {
+          if (rememberMe) {
+            localStorage.setItem(
+              REMEMBERED_LOGIN_KEY,
+              JSON.stringify({ email, password })
+            );
+          } else {
+            localStorage.removeItem(REMEMBERED_LOGIN_KEY);
+          }
+        } catch (error) {
+          // Ignore storage failures and continue with the sign-in.
+        }
+
         if (!credential.user.emailVerified) {
           await fb.signOut(fb.auth);
           setUser(null);
@@ -3729,6 +3776,7 @@ function App() {
   const handleAccountDeleted = async () => {
     try {
       localStorage.removeItem("studyflow_onboarding_seen");
+      localStorage.removeItem(REMEMBERED_LOGIN_KEY);
     } catch { /* ignore */ }
     setUser(null);
     setUserPlan("free");
