@@ -801,3 +801,148 @@ export function AboutPage({ onBack }) {
     </SubPageShell>
   );
 }
+
+export function GuidePage({ onBack }) {
+  return (
+    <SubPageShell title="User Guide" subtitle="How to use StudyQue, step by step." onBack={onBack}>
+      <article className="sf2-legal sf2-about">
+        <p>
+          StudyQue turns your lectures and notes into study material —
+          summaries, quizzes, flashcards, mind maps and practice tests —
+          so you can revise faster instead of rewriting the same notes.
+          This guide shows you how to use every feature, and what you get
+          for free.
+        </p>
+        <h2>1. Create your free account</h2>
+        <p>
+          Sign up with your email and a password, then verify your email
+          from the link we send you. No payment is needed — the Free plan
+          is free to use. Once you log in, you land in your workspace.
+        </p>
+        <h2>2. Add your study material</h2>
+        <p>There are four ways to get your material in:</p>
+        <ul>
+          <li>
+            <strong>Paste text</strong> — paste your notes or a lecture
+            transcript straight into the box.
+          </li>
+          <li>
+            <strong>Upload a file</strong> — a PDF, DOCX, PPTX or an image
+            of your notes. Uploading files is free and costs no daily
+            limit.
+          </li>
+          <li>
+            <strong>Transcribe a lecture</strong> — upload an audio or
+            video recording (up to 100 MB). StudyQue writes out the text
+            for you, then you can turn it into study material.
+          </li>
+          <li>
+            <strong>Take a photo</strong> — snap a picture of a page or
+            the board with your camera and the text is read from it.
+          </li>
+        </ul>
+        <h2>3. Pick a tool</h2>
+        <p>Choose what you want from your material:</p>
+        <ul>
+          <li>
+            <strong>Summary</strong> — a short, clear summary of the
+            lecture or notes.
+          </li>
+          <li>
+            <strong>Quiz</strong> — multiple-choice questions to test
+            yourself.
+          </li>
+          <li>
+            <strong>Flashcards</strong> — question-and-answer cards for
+            quick revision.
+          </li>
+          <li>
+            <strong>Mind Map</strong> — the topic laid out as a visual map
+            of ideas.
+          </li>
+          <li>
+            <strong>Test</strong> — a practice test built from your
+            material.
+          </li>
+          <li>
+            <strong>Chat with your material</strong> — ask questions about
+            what you uploaded and get answers from it.
+          </li>
+          <li>
+            <strong>Oral Test</strong> — test yourself with an oral exam,
+            like a real viva.
+          </li>
+        </ul>
+        <p>
+          Each result takes about a minute to build. You can download it
+          as a PDF, copy it, or share it with a link.
+        </p>
+        <h2>4. Check your own work</h2>
+        <p>
+          The <strong>Plagiarism Checker</strong> compares your text and
+          tells you how much of it matches other sources, so you can fix
+          it before you submit.
+        </p>
+        <h2>5. Plan your study</h2>
+        <p>
+          The <strong>Study Planner</strong> builds a day-by-day plan from
+          your exam date, topics and how many minutes you can study a day.
+          Pick your study weekdays, and it spreads the topics across the
+          days up to your exam, with the last days kept for revision.
+          Tick days off as you finish them.
+        </p>
+        <h2>6. Review from your history</h2>
+        <p>
+          Everything you generate is saved in your history, so you can
+          open any summary, quiz or flashcard set again any time. You can
+          delete anything you no longer need.
+        </p>
+        <h2>Your free daily limits</h2>
+        <p>
+          The Free plan resets every day on the server clock, so changing
+          your device clock cannot reset it:
+        </p>
+        <ul>
+          <li>
+            <strong>5 AI generations</strong> a day (summaries, quizzes,
+            flashcards, mind maps, tests)
+          </li>
+          <li>
+            <strong>10 chat questions</strong> a day
+          </li>
+          <li>
+            <strong>1 transcription</strong> a day, up to the first 2
+            minutes of audio
+          </li>
+          <li>
+            <strong>1 study plan</strong> a day
+          </li>
+          <li>
+            <strong>2 plagiarism checks</strong> a day
+          </li>
+        </ul>
+        <p>
+          Uploading files costs no limit. A Pro plan with higher limits
+          is coming soon.
+        </p>
+        <h2>Why it helps</h2>
+        <ul>
+          <li>
+            <strong>Revise faster</strong> — turn a long lecture into a
+            summary and a quiz in about a minute, instead of rewriting
+            the same notes.
+          </li>
+          <li>
+            <strong>Study in your language</strong> — summaries and
+            explanations work in English, Urdu and Arabic.
+          </li>
+          <li>
+            <strong>Your data stays yours</strong> — your material and
+            results are saved to your own account only, and you can
+            delete them any time.
+          </li>
+        </ul>
+      </article>
+    </SubPageShell>
+  );
+}
