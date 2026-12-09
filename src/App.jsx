@@ -3037,6 +3037,22 @@ function App() {
     };
   }, []);
 
+  // "Remember me": whenever the login form is shown while signed out,
+  // fill in any empty email/password fields from the saved login, so
+  // the details are already there after logout, a Back-button return,
+  // or a deep link to /login. Only empty fields are filled — anything
+  // the user typed is left alone.
+  useEffect(() => {
+    if (authView !== "login" || user) return;
+    const saved = readRememberedLogin();
+    if (!saved) return;
+    setAuthForm((previous) => ({
+      ...previous,
+      email: previous.email || saved.email,
+      password: previous.password || saved.password,
+    }));
+  }, [authView, user]);
+
   // Wake the backend in the background once a user is signed in, so the
   // first material/generation request does not pay the serverless cold
   // start. /api/test is public and does not consume quota.
@@ -3818,10 +3834,14 @@ function App() {
     setUser(null);
     setAuthView("welcome");
     pinUrlToHome();
+    // "Remember me": after logout the login form keeps the saved
+    // details, so they are already there on the next visit. When
+    // nothing was saved (Remember me was unchecked), the form is empty.
+    const savedLogin = readRememberedLogin();
     setAuthForm({
       name: "",
-      email: "",
-      password: "",
+      email: savedLogin ? savedLogin.email : "",
+      password: savedLogin ? savedLogin.password : "",
       confirmPassword: "",
     });
     setTermsAccepted(false);
