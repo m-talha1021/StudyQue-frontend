@@ -40,6 +40,24 @@
       ]
     },
     {
+      "source": "/assets/app.js",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=0, must-revalidate"
+        }
+      ]
+    },
+    {
+      "source": "/assets/app.css",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=0, must-revalidate"
+        }
+      ]
+    },
+    {
       "source": "/fonts/(.*)",
       "headers": [
         {
@@ -146,9 +164,94 @@
           "value": "public, max-age=0, must-revalidate"
         }
       ]
+    },
+    {
+      "source": "/about",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=0, must-revalidate"
+        }
+      ]
+    },
+    {
+      "source": "/guide",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=0, must-revalidate"
+        }
+      ]
+    },
+    {
+      "source": "/pricing",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=0, must-revalidate"
+        }
+      ]
+    },
+    {
+      "source": "/privacy",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=0, must-revalidate"
+        }
+      ]
+    },
+    {
+      "source": "/terms",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=0, must-revalidate"
+        }
+      ]
     }
   ],
   "rewrites": [
+    {
+      "destination": "/about/index.html",
+      "source": "/about"
+    },
+    {
+      "destination": "/about/index.html",
+      "source": "/about/"
+    },
+    {
+      "destination": "/guide/index.html",
+      "source": "/guide"
+    },
+    {
+      "destination": "/guide/index.html",
+      "source": "/guide/"
+    },
+    {
+      "destination": "/pricing/index.html",
+      "source": "/pricing"
+    },
+    {
+      "destination": "/pricing/index.html",
+      "source": "/pricing/"
+    },
+    {
+      "destination": "/privacy/index.html",
+      "source": "/privacy"
+    },
+    {
+      "destination": "/privacy/index.html",
+      "source": "/privacy/"
+    },
+    {
+      "destination": "/terms/index.html",
+      "source": "/terms"
+    },
+    {
+      "destination": "/terms/index.html",
+      "source": "/terms/"
+    },
     {
       "destination": "/index.html",
       "source": "/(.*)"

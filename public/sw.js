@@ -4,7 +4,9 @@
 //   fallback, so a new deploy is never hidden behind a stale shell.
 // - Hashed build assets (/assets/*) and the self-hosted font:
 //   cache-first — the asset filename changes every deploy, so a cached
-//   copy can never be the wrong version.
+//   copy can never be the wrong version. EXCEPTION (Round 228):
+//   /assets/app.js and /assets/app.css have stable filenames and are
+//   never cached, so a new deploy always reaches the user.
 // - Everything else (API calls, uploads, auth): untouched.
 const CACHE = "studyque-v1";
 
@@ -45,7 +47,14 @@ self.addEventListener("fetch", (event) => {
   }
 
   // Hashed assets + font: safe to serve from cache.
-  if (url.pathname.startsWith("/assets/") || url.pathname.startsWith("/fonts/")) {
+  // Round 228: /assets/app.js and /assets/app.css have STABLE filenames
+  // (they change content every deploy), so they must NEVER be cached —
+  // they fall through to the network below.
+  if (
+    (url.pathname.startsWith("/assets/") || url.pathname.startsWith("/fonts/")) &&
+    url.pathname !== "/assets/app.js" &&
+    url.pathname !== "/assets/app.css"
+  ) {
     event.respondWith(
       caches.match(request).then(
         (cached) =>
