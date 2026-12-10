@@ -15852,3 +15852,27 @@ html[data-theme="dark"] .auth-card .auth-consent-link {
   box-shadow: none;
   outline: none;
 }
+
+/* ROUND 229 — OTP verification: 6 single-digit boxes on the auth card. */
+.otp-boxes {
+  display: flex;
+  gap: 8px;
+  justify-content: center;
+  margin: 20px 0 8px;
+}
+
+.auth-card input.otp-box {
+  flex: 1 1 0;
+  min-width: 0;
+  max-width: 48px;
+  height: 56px;
+  padding: 0;
+  text-align: center;
+  font-size: 24px;
+  font-weight: 700;
+}
+
+.auth-card input.otp-box:focus {
+  border-color: var(--sf-ring, #818cf8);
+  box-shadow: 0 0 0 3px rgba(129, 140, 248, 0.35);
+}
