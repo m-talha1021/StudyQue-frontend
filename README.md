@@ -28,49 +28,6 @@ Live site: **https://studyque-ai.vercel.app**
 - React 19, Vite 8, Firebase 12 (Auth + Firestore)
 - `pdfjs-dist`, `mammoth`, `tesseract.js`, `jspdf`, `html2pdf.js`
 
-## Build
-
-```bash
-npm run build   # outputs to dist/
-npm run preview # serve the production build locally
-```
-
-## Environment variables
-
-Copy these into a local `.env` file (never commit it) or set them in
-Vercel (Project Settings → Environment Variables). All are `VITE_*`
-because they are read by the browser bundle.
-
-| Variable | Required | Purpose |
-| --- | --- | --- |
-| `VITE_FIREBASE_API_KEY` | Yes | Firebase web API key |
-| `VITE_FIREBASE_AUTH_DOMAIN` | Yes | Firebase auth domain |
-| `VITE_FIREBASE_PROJECT_ID` | Yes | Firebase project ID |
-| `VITE_FIREBASE_STORAGE_BUCKET` | No | Firebase storage bucket |
-| `VITE_FIREBASE_MESSAGING_SENDER_ID` | No | Firebase messaging sender ID |
-| `VITE_FIREBASE_APP_ID` | Yes | Firebase app ID |
-| `VITE_API_BASE_URL` | No | Backend API base URL (defaults to https://studyque-backend.vercel.app) |
-| `VITE_GA_MEASUREMENT_ID` | No | Google Analytics 4 measurement ID (e.g. `G-XXXXXXX`). Analytics is a no-op when unset. |
-
-If any required Firebase variable is missing, the app shows a
-“Setup needed” screen instead of a blank page.
-
-## Deploy
-
-The production site auto-deploys from the `main` branch on Vercel
-(project `study-flow-ai-lac`). Push to `main` and Vercel builds and
-deploys automatically.
-
-## Firebase setup the owner must do
-
-1. **Firestore rules**: publish `firestore.rules` from this repo in the
-   Firebase Console (Firestore Database → Rules). Vercel deploys do not
-   publish rules.
-2. **Google sign-in**: Firebase Console → Authentication → Sign-in method
-   → enable **Google**.
-3. **Email/password sign-in** must stay enabled (Authentication →
-   Sign-in method → Email/Password).
-
 ## Plans
 
 StudyQue is free for now. The Free plan allows 5 AI calls and 1
