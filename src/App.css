@@ -15876,3 +15876,34 @@ html[data-theme="dark"] .auth-card .auth-consent-link {
   border-color: var(--sf-ring, #818cf8);
   box-shadow: 0 0 0 3px rgba(129, 140, 248, 0.35);
 }
+
+/* ROUND 229e — centre the auth card on mobile. The old grid
+   place-items:center with asymmetric padding (40px top / 70px
+   bottom) left the tall signup form top-anchored and running off
+   the bottom of the screen. Flex + margin:auto centres the card
+   and, when it is taller than the screen, lets it start at the top
+   and scroll instead of clipping. */
+@media (max-width: 700px) {
+  .auth-page {
+    min-height: calc(100vh - 70px);
+    min-height: calc(100dvh - 70px);
+    flex: 1 0 auto;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 24px 20px;
+  }
+
+  .auth-card {
+    margin: auto;
+    width: min(430px, 100%);
+  }
+
+  .auth-card h1 {
+    font-size: 26px;
+  }
+
+  .auth-card label {
+    margin: 12px 0;
+  }
+}
