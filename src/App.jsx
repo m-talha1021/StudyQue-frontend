@@ -1636,20 +1636,33 @@ function OtpVerifyCard({ email, error, info, verifying, verified, resending, res
         </div>
       )}
 
-      <p className="auth-switch">
-        Didn&apos;t get the code?{" "}
+      {verified && (
         <button
           type="button"
-          onClick={onResend}
-          disabled={resending || resendIn > 0}
+          className="primary-auth-button auth-submit"
+          style={{ marginTop: "16px" }}
+          onClick={onBack}
         >
-          {resending
-            ? "Sending..."
-            : resendIn > 0
-              ? `Resend code in ${resendIn}s`
-              : "Resend code"}
+          Login now
         </button>
-      </p>
+      )}
+
+      {!verified && (
+        <p className="auth-switch">
+          Didn&apos;t get the code?{" "}
+          <button
+            type="button"
+            onClick={onResend}
+            disabled={resending || resendIn > 0}
+          >
+            {resending
+              ? "Sending..."
+              : resendIn > 0
+                ? `Resend code in ${resendIn}s`
+                : "Resend code"}
+          </button>
+        </p>
+      )}
     </div>
   );
 }
@@ -3759,12 +3772,9 @@ function App() {
       }
       if (data.already_verified) {
         // Already verified elsewhere: same finish as a correct code —
-        // show the message, then send the user to the login page.
+        // show the message with a "Login now" button.
         setOtpVerified(true);
         setOtpInfo("Email verified successfully!");
-        setTimeout(() => {
-          handleOtpBack();
-        }, 2000);
         return true;
       }
       setOtpInfo(`We sent a 6-digit code to ${email}. It expires in 10 minutes.`);
@@ -3794,14 +3804,11 @@ function App() {
       if (!data || data.success !== true) {
         throw new Error(data?.error || "Could not verify the code.");
       }
-      // Correct code: show the success message on the OTP screen,
-      // then send the user to the login page to sign in with the
-      // verified account.
+      // Correct code: show the success message on the OTP screen with
+      // a "Login now" button; the user taps it to go to the login
+      // page and sign in with the verified account.
       setOtpVerified(true);
       setOtpInfo("Email verified successfully!");
-      setTimeout(() => {
-        handleOtpBack();
-      }, 2000);
     } catch (error) {
       setOtpError(error.message || "Could not verify the code. Please try again.");
     } finally {
