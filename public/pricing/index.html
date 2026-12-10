@@ -1,0 +1,107 @@
+<html lang="en" data-theme="light"><head>
+    <meta charset="UTF-8">
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+    <link rel="preload" href="/fonts/plus-jakarta-sans.woff2" as="font" type="font/woff2" crossorigin="">
+    <!-- Warm the connections the app needs first: backend generation and
+         Firebase auth/Firestore. This removes DNS/TLS setup from the first
+         signed-in action without downloading anything extra. -->
+    <link rel="preconnect" href="https://studyque-backend.vercel.app" crossorigin="">
+    <link rel="preconnect" href="https://firestore.googleapis.com" crossorigin="">
+    <link rel="preconnect" href="https://identitytoolkit.googleapis.com" crossorigin="">
+    <link rel="preconnect" href="https://securetoken.googleapis.com" crossorigin="">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#1e1b4b">
+    <link rel="manifest" href="/manifest.webmanifest">
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+    <meta name="google-site-verification" content="27P8Vk2RwoVMUZrfgr29o76fXh-jIMUeCcHLCPLkjHs">
+    <title>Pricing — StudyQue</title>
+    <meta name="description" content="StudyQue is free for now. The Free plan includes 5 AI generations, 10 chat questions, 1 transcription and 1 study plan a day. Pro is coming soon.">
+    <meta name="keywords" content="study app, AI study assistant, lecture transcription, summaries, flashcards, quizzes, StudyQue">
+    <meta name="author" content="StudyQue">
+    <link rel="canonical" href="https://studyque-ai.vercel.app/pricing">
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="StudyQue">
+    <meta property="og:title" content="StudyQue — Turn Lectures into Summaries, Quizzes &amp; Flashcards">
+    <meta property="og:description" content="Upload a lecture or your notes and get summaries, quizzes, flashcards, tests, and an AI study assistant — in seconds.">
+    <meta property="og:url" content="https://studyque-ai.vercel.app/">
+    <meta property="og:image" content="https://studyque-ai.vercel.app/og-image.jpg">
+    <meta property="og:image:type" content="image/jpeg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="StudyQue — Turn lectures into summaries, quizzes &amp; flashcards">
+
+    <!-- Twitter card -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="StudyQue — Turn Lectures into Summaries, Quizzes &amp; Flashcards">
+    <meta name="twitter:description" content="Upload a lecture or your notes and get summaries, quizzes, flashcards, tests, and an AI study assistant — in seconds.">
+    <meta name="twitter:image" content="https://studyque-ai.vercel.app/og-image.jpg">
+    <meta name="twitter:image:alt" content="StudyQue — Turn lectures into summaries, quizzes &amp; flashcards">
+
+    <!-- Structured data: helps search engines show StudyQue as a web app -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "WebApplication",
+        "name": "StudyQue",
+        "url": "https://studyque-ai.vercel.app/",
+        "applicationCategory": "EducationalApplication",
+        "operatingSystem": "Web",
+        "description": "StudyQue turns your lectures, notes, and documents into summaries, explanations, quizzes, flashcards, tests, and an AI study assistant.",
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+      }
+    </script>
+
+    <!-- Structured data: WebSite — helps search engines understand
+         StudyQue as a site, so it can show the site name and its
+         pages in search results (Round 225). -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "WebSite",
+        "name": "StudyQue",
+        "url": "https://studyque-ai.vercel.app/",
+        "description": "StudyQue turns your lectures, notes, and documents into summaries, explanations, quizzes, flashcards, tests, and an AI study assistant."
+      }
+    </script>
+
+    <!-- Theme: set data-theme before first paint so a saved dark mode
+         never flashes white on reload. Mirrors the "sf-theme" key
+         used by the App (localStorage). No saved choice (first visit):
+         follow the device setting (prefers-color-scheme), so a
+         dark-mode device opens in dark mode and a light-mode device
+         opens in light mode. A saved choice always wins. -->
+    <script>
+      (function () {
+        try {
+          var t = localStorage.getItem("sf-theme");
+          if (t !== "light" && t !== "dark") {
+            t = window.matchMedia &&
+              window.matchMedia("(prefers-color-scheme: dark)").matches
+              ? "dark"
+              : "light";
+          }
+          document.documentElement.setAttribute("data-theme", t);
+        } catch (e) {
+          document.documentElement.setAttribute("data-theme", "light");
+        }
+      })();
+    </script>
+
+    <!-- Boot loading screen (Round 190): shows the StudyQue loading screen
+         from the very first paint, inside #root, so a refresh never shows
+         an extra blank gray screen before React mounts. React replaces
+         this with the app (which shows the same loading screen while
+         Firebase auth resolves). Background matches the theme so there is
+         no gray flash in either mode. -->
+    <style>.boot-loading{z-index:99999;flex-direction:column;justify-content:center;align-items:center;gap:16px;font-family:Inter,ui-sans-serif,system-ui,sans-serif;font-weight:700;display:flex;position:fixed;inset:0}html[data-theme=dark] .boot-loading{color:#e2e8f0;background:#000}html:not([data-theme=dark]) .boot-loading{color:#0f172a;background:#faf9f6}.boot-loading img{object-fit:contain;width:120px;max-width:30vw;height:120px;max-height:30vw;display:block}</style>
+    <script type="module" crossorigin="" src="/assets/app.js"></script>
+    <link rel="modulepreload" crossorigin="" href="/assets/rolldown-runtime-BCiCTKAo.js">
+    <link rel="stylesheet" crossorigin="" href="/assets/app.css">
+  <link rel="modulepreload" as="script" crossorigin="" href="/assets/index.esm-rgndYosk.js"><link rel="modulepreload" as="script" crossorigin="" href="/assets/index.esm-HepDqgZl.js"><link rel="modulepreload" as="script" crossorigin="" href="/assets/index.esm-CnqfNSL8.js"><link rel="modulepreload" as="script" crossorigin="" href="/assets/index.esm-imShkIkx.js"></head>
+  <body>
+    <div id="root"><div class="auth-shell"><main class="sf2-page"><button type="button" class="sf2-back-button">← Back</button><h1>Plans</h1><p class="sf2-page-subtitle">StudyQue is free for now. Pro — with 30x the AI calls and 150x the transcriptions — is coming soon.</p><div class="sf2-plans-grid"><article class="sf2-plan-card sf2-plan-card-public"><h2>Free</h2><p class="sf2-plan-price">Rs. 0</p><p class="sf2-plan-limits"><strong>5 AI calls / day</strong><br><strong>10 chat questions / day</strong><br><strong>1 transcription / day</strong></p><ul><li>✓ 5 AI calls per day (summary, quiz, flashcards, tests, mind maps, oral exam)</li><li>✓ 10 chat questions per day</li><li>✓ 1 transcription per day (up to 2 minutes each)</li><li>✓ Plagiarism Checker — 2 document checks per day (AI or human-written)</li><li>✓ Study Planner with exam countdown — 1 study plan a day</li><li>✓ Unlimited file conversion (client-side)</li><li>✓ Study history &amp; shared result links</li><li>✓ Fun Zone games</li></ul></article><article class="sf2-plan-card sf2-plan-card-pro"><span class="sf2-plan-badge">Coming soon</span><h2>Pro</h2><p class="sf2-plan-price">Coming soon</p><p class="sf2-plan-limits"><strong>150 AI calls / day</strong><br><strong>150 chat questions / day</strong><br><strong>150 transcriptions / day</strong></p><ul><li>✓ 150 AI calls per day — 30x the Free plan</li><li>✓ 150 chat questions per day</li><li>✓ 150 transcriptions per day</li><li>✓ Unlimited study plans</li><li>✓ Everything in Free — Mind Maps, Study Planner, Plagiarism Checker and more</li><li>✓ Priority generation when the service is busy</li><li>✓ Early access to new features</li></ul><button type="button" class="sf2-plan-button" disabled="">Pro — coming soon</button></article></div><p class="sf2-plans-note">Daily limits reset every day.</p></main><div class="cookie-consent-bar" role="dialog" aria-label="Cookie consent"><div class="cookie-consent-content"><span class="cookie-consent-icon">🍪</span><p class="cookie-consent-text">We use cookies to improve your StudyQue experience. <button type="button" class="sf2-cookie-policy-link">Read our Privacy Policy</button></p><div class="cookie-consent-actions"><button type="button" class="cookie-decline-button">Decline</button><button type="button" class="cookie-accept-button">Accept</button></div></div></div></div></div>
+  
+
+</body></html>
