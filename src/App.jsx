@@ -1548,7 +1548,7 @@ function WelcomePage({ onLogin, onSignup, onPrivacy, onTerms, onFeedback, onPlan
 // OTP verification card (Round 229): 6 single-digit boxes + Verify.
 // It mounts fresh each time the OTP step opens, so the boxes start
 // empty and the first box is focused.
-function OtpVerifyCard({ email, error, info, verifying, resending, resendIn, onVerify, onResend, onBack }) {
+function OtpVerifyCard({ email, error, info, verifying, verified, resending, resendIn, onVerify, onResend, onBack }) {
   const [digits, setDigits] = useState(["", "", "", "", "", ""]);
   const boxRefs = useRef([]);
 
@@ -1598,11 +1598,6 @@ function OtpVerifyCard({ email, error, info, verifying, resending, resendIn, onV
       </p>
 
       {error && <div className="auth-error" role="alert">{error}</div>}
-      {info && (
-        <div className="auth-success" role="status">
-          {info}
-        </div>
-      )}
 
       <div className="otp-boxes" role="group" aria-label="6-digit verification code">
         {digits.map((digit, index) => (
@@ -1617,6 +1612,7 @@ function OtpVerifyCard({ email, error, info, verifying, resending, resendIn, onV
             autoComplete="one-time-code"
             maxLength={1}
             value={digit}
+            disabled={verified}
             aria-label={`Digit ${index + 1}`}
             onChange={(event) => handleDigitChange(index, event.target.value)}
             onKeyDown={(event) => handleDigitKeyDown(index, event)}
@@ -1628,11 +1624,17 @@ function OtpVerifyCard({ email, error, info, verifying, resending, resendIn, onV
       <button
         type="button"
         className="primary-auth-button auth-submit"
-        disabled={verifying || code.length !== 6}
+        disabled={verifying || verified || code.length !== 6}
         onClick={() => onVerify(code)}
       >
-        {verifying ? "Verifying..." : "Verify"}
+        {verifying ? "Verifying..." : verified ? "Verified" : "Verify"}
       </button>
+
+      {info && (
+        <div className="auth-success" role="status" style={{ marginTop: "14px" }}>
+          {info}
+        </div>
+      )}
 
       <p className="auth-switch">
         Didn&apos;t get the code?{" "}
@@ -1652,7 +1654,7 @@ function OtpVerifyCard({ email, error, info, verifying, resending, resendIn, onV
   );
 }
 
-function AuthPage({ mode, onModeChange, onSubmit, onForgotPassword, loading, error, successMessage, form, setForm, onPrivacy, onTerms, theme, onToggleTheme, rememberMe, setRememberMe, termsAccepted, setTermsAccepted, otpStep, otpEmail, otpError, otpInfo, otpVerifying, otpResending, otpResendIn, onVerifyOtp, onResendOtp, onOtpBack }) {
+function AuthPage({ mode, onModeChange, onSubmit, onForgotPassword, loading, error, successMessage, form, setForm, onPrivacy, onTerms, theme, onToggleTheme, rememberMe, setRememberMe, termsAccepted, setTermsAccepted, otpStep, otpEmail, otpError, otpInfo, otpVerifying, otpVerified, otpResending, otpResendIn, onVerifyOtp, onResendOtp, onOtpBack }) {
   const isSignup = mode === "signup";
   const [showPassword, setShowPassword] = useState(false);
   const [showConfirmPassword, setShowConfirmPassword] = useState(false);
@@ -1731,6 +1733,7 @@ function AuthPage({ mode, onModeChange, onSubmit, onForgotPassword, loading, err
             error={otpError}
             info={otpInfo}
             verifying={otpVerifying}
+            verified={otpVerified}
             resending={otpResending}
             resendIn={otpResendIn}
             onVerify={onVerifyOtp}
@@ -2889,6 +2892,10 @@ function App() {
   const [otpVerifying, setOtpVerifying] = useState(false);
   const [otpResending, setOtpResending] = useState(false);
   const [otpResendIn, setOtpResendIn] = useState(0);
+  // True once the code was accepted: the Verify button and boxes lock
+  // so a second tap cannot overwrite the success message with an
+  // error while the redirect to login is pending.
+  const [otpVerified, setOtpVerified] = useState(false);
 
   // Tick the OTP resend cooldown down once a second while it runs.
   useEffect(() => {
@@ -3751,7 +3758,13 @@ function App() {
         return false;
       }
       if (data.already_verified) {
-        await refreshAndEnterApp();
+        // Already verified elsewhere: same finish as a correct code —
+        // show the message, then send the user to the login page.
+        setOtpVerified(true);
+        setOtpInfo("Email verified successfully!");
+        setTimeout(() => {
+          handleOtpBack();
+        }, 2000);
         return true;
       }
       setOtpInfo(`We sent a 6-digit code to ${email}. It expires in 10 minutes.`);
@@ -3773,6 +3786,7 @@ function App() {
   };
 
   const handleVerifyOtp = async (code) => {
+    if (otpVerified) return;
     setOtpError("");
     setOtpVerifying(true);
     try {
@@ -3780,30 +3794,19 @@ function App() {
       if (!data || data.success !== true) {
         throw new Error(data?.error || "Could not verify the code.");
       }
-      await refreshAndEnterApp();
+      // Correct code: show the success message on the OTP screen,
+      // then send the user to the login page to sign in with the
+      // verified account.
+      setOtpVerified(true);
+      setOtpInfo("Email verified successfully!");
+      setTimeout(() => {
+        handleOtpBack();
+      }, 2000);
     } catch (error) {
       setOtpError(error.message || "Could not verify the code. Please try again.");
     } finally {
       setOtpVerifying(false);
     }
-  };
-
-  // After the backend marks the email verified, refresh the client
-  // user + token (the old token still says unverified) and enter the
-  // app, clearing the OTP screen.
-  const refreshAndEnterApp = async () => {
-    const fb = await getFirebase();
-    const currentUser = fb.auth?.currentUser;
-    if (currentUser) {
-      await currentUser.reload();
-      await currentUser.getIdToken(true);
-      setUser(fb.auth.currentUser);
-    }
-    setOtpStep(false);
-    setOtpError("");
-    setOtpInfo("");
-    setOtpResendIn(0);
-    enterApp();
   };
 
   const handleOtpBack = async () => {
@@ -3818,6 +3821,7 @@ function App() {
     setOtpError("");
     setOtpInfo("");
     setOtpResendIn(0);
+    setOtpVerified(false);
     setAuthView("login");
   };
 
@@ -3907,6 +3911,7 @@ function App() {
         setOtpError("");
         setOtpInfo("");
         setOtpResendIn(0);
+        setOtpVerified(false);
         setTermsAccepted(false);
         setAuthForm((previous) => ({
           ...previous,
@@ -3948,6 +3953,7 @@ function App() {
           setOtpError("");
           setOtpInfo("");
           setOtpResendIn(0);
+          setOtpVerified(false);
           await requestOtpCode(credential.user.email || email);
           return;
         }
@@ -4050,6 +4056,7 @@ function App() {
     setOtpError("");
     setOtpInfo("");
     setOtpResendIn(0);
+    setOtpVerified(false);
     setAuthView(view);
     try {
       window.history.pushState(null, "", view === "signup" ? "/signup" : "/login");
@@ -6906,6 +6913,7 @@ function App() {
           otpError={otpError}
           otpInfo={otpInfo}
           otpVerifying={otpVerifying}
+          otpVerified={otpVerified}
           otpResending={otpResending}
           otpResendIn={otpResendIn}
           onVerifyOtp={handleVerifyOtp}
