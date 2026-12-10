@@ -816,7 +816,8 @@ export function GuidePage({ onBack }) {
         <h2>1. Create your free account</h2>
         <p>
           Sign up with your email and a password, then verify your email
-          from the link we send you. No payment is needed — the Free plan
+          with the 6-digit code we send you. Enter the code and tap
+          Verify, then log in. No payment is needed — the Free plan
           is free to use. Once you log in, you land in your workspace.
         </p>
         <h2>2. Add your study material</h2>
