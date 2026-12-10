@@ -3767,7 +3767,10 @@ function App() {
   const requestOtpCode = async (email) => {
     setOtpError("");
     try {
-      const { status, data } = await otpRequest("/api/auth/send-otp", {});
+      // Send the display name so the email can greet the user by name:
+      // the name just typed at signup, else the saved profile name.
+      const displayName = (authForm.name || "").trim() || user?.displayName || "";
+      const { status, data } = await otpRequest("/api/auth/send-otp", { name: displayName });
       if (status === 429) {
         setOtpResendIn(Number(data?.retry_after_seconds) || 60);
         setOtpError(data?.error || "Please wait before requesting another code.");
