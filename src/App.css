@@ -15833,6 +15833,17 @@ html[data-theme="dark"] .auth-card .auth-consent-link {
   color: #a5b4fc;
 }
 
+/* No checkbox any more: the signup agreement is a plain centred
+   statement, "By creating an account, you agree to the Terms of
+   Service and Privacy Policy." */
+.auth-card .auth-consent-note {
+  margin: 16px 0;
+  font-size: 14px;
+  line-height: 1.5;
+  text-align: center;
+  color: inherit;
+}
+
 /* ============================================================
    ROUND 211: Checkbox focus ring — the auth form's
    `.auth-card input:focus` rule paints a light-blue ring

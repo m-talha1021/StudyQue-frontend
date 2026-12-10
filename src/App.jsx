@@ -1674,7 +1674,7 @@ function OtpVerifyCard({ email, error, info, verifying, verified, resending, res
   );
 }
 
-function AuthPage({ mode, onModeChange, onSubmit, onForgotPassword, loading, error, successMessage, form, setForm, onPrivacy, onTerms, theme, onToggleTheme, rememberMe, setRememberMe, termsAccepted, setTermsAccepted, otpStep, otpEmail, otpError, otpInfo, otpVerifying, otpVerified, otpResending, otpResendIn, onVerifyOtp, onResendOtp, onOtpBack }) {
+function AuthPage({ mode, onModeChange, onSubmit, onForgotPassword, loading, error, successMessage, form, setForm, onPrivacy, onTerms, theme, onToggleTheme, rememberMe, setRememberMe, otpStep, otpEmail, otpError, otpInfo, otpVerifying, otpVerified, otpResending, otpResendIn, onVerifyOtp, onResendOtp, onOtpBack }) {
   const isSignup = mode === "signup";
   const [showPassword, setShowPassword] = useState(false);
   const [showConfirmPassword, setShowConfirmPassword] = useState(false);
@@ -1904,39 +1904,31 @@ function AuthPage({ mode, onModeChange, onSubmit, onForgotPassword, loading, err
           )}
 
           {isSignup && (
-            <div className="auth-checkbox-row">
-              <input
-                type="checkbox"
-                aria-label="I agree to the Terms of Service and Privacy Policy"
-                checked={termsAccepted}
-                onChange={(event) => setTermsAccepted(event.target.checked)}
-              />
-              <span>
-                I agree to the{" "}
-                <button
-                  type="button"
-                  className="auth-consent-link"
-                  onClick={(event) => {
-                    event.preventDefault();
-                    onTerms();
-                  }}
-                >
-                  Terms of Service
-                </button>{" "}
-                and{" "}
-                <button
-                  type="button"
-                  className="auth-consent-link"
-                  onClick={(event) => {
-                    event.preventDefault();
-                    onPrivacy();
-                  }}
-                >
-                  Privacy Policy
-                </button>
-                .
-              </span>
-            </div>
+            <p className="auth-consent-note">
+              By creating an account, you agree to the{" "}
+              <button
+                type="button"
+                className="auth-consent-link"
+                onClick={(event) => {
+                  event.preventDefault();
+                  onTerms();
+                }}
+              >
+                Terms of Service
+              </button>{" "}
+              and{" "}
+              <button
+                type="button"
+                className="auth-consent-link"
+                onClick={(event) => {
+                  event.preventDefault();
+                  onPrivacy();
+                }}
+              >
+                Privacy Policy
+              </button>
+              .
+            </p>
           )}
 
           {!isSignup && (
@@ -1953,7 +1945,7 @@ function AuthPage({ mode, onModeChange, onSubmit, onForgotPassword, loading, err
           <button
             type="submit"
             className="primary-auth-button auth-submit"
-            disabled={loading || (isSignup && !termsAccepted)}
+            disabled={loading}
           >
             {loading
               ? "Please wait..."
@@ -2942,9 +2934,6 @@ function App() {
   // browser restarts; unchecked = the session ends when the
   // browser/tab closes. Defaults to checked (today's behaviour).
   const [rememberMe, setRememberMe] = useState(true);
-  // Terms agreement (signup page only): must be checked to create
-  // an account.
-  const [termsAccepted, setTermsAccepted] = useState(false);
 
   // ========================================================
   // LOGGED-IN MOBILE NAVIGATION
@@ -3865,11 +3854,6 @@ function App() {
         setAuthError("Passwords do not match.");
         return;
       }
-
-      if (!termsAccepted) {
-        setAuthError("Please agree to the Terms of Service and Privacy Policy to create an account.");
-        return;
-      }
     }
 
     setAuthLoading(true);
@@ -3932,7 +3916,6 @@ function App() {
         setOtpInfo("");
         setOtpResendIn(0);
         setOtpVerified(false);
-        setTermsAccepted(false);
         setAuthForm((previous) => ({
           ...previous,
           password: "",
@@ -4189,7 +4172,6 @@ function App() {
       password: savedLogin ? savedLogin.password : "",
       confirmPassword: "",
     });
-    setTermsAccepted(false);
     setAuthError("");
 
     setText("");
@@ -6932,8 +6914,6 @@ function App() {
           setForm={setAuthForm}
           rememberMe={rememberMe}
           setRememberMe={setRememberMe}
-          termsAccepted={termsAccepted}
-          setTermsAccepted={setTermsAccepted}
           otpStep={otpStep}
           otpEmail={otpEmail}
           otpError={otpError}
