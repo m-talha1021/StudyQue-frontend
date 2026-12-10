@@ -3787,7 +3787,10 @@ function App() {
         setOtpInfo("Email verified successfully!");
         return true;
       }
-      setOtpInfo(`We sent a 6-digit code to ${email}. It expires in 10 minutes.`);
+      // No "we sent a code" banner: the "Check your email" heading
+      // already says the code went to this address, so the extra
+      // green box is redundant. The success message below still uses
+      // otpInfo when the code is verified.
       setOtpResendIn(60);
       return true;
     } catch (error) {
