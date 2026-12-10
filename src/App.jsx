@@ -666,8 +666,7 @@ function RichFooter({ loggedIn, onTool, onPricing, onFeatures, onFeedback, onPri
       </div>
       <div className="rich-footer-bottom">
         <p>
-          © StudyQue · Learn better. Grow faster. — Developed by:{" "}
-          <strong>M. Talha</strong>
+          © StudyQue · Learn better. Grow faster.
         </p>
       </div>
     </footer>
