@@ -496,7 +496,16 @@ const decodeAudioFile = async (file) => {
     throw new Error("This browser cannot decode audio for large uploads. Try a smaller file or a different browser.");
   }
 
-  const audioContext = new AudioContextClass();
+  // Decode straight to the 16 kHz rate Whisper uses: the browser's native
+  // decoder resamples for us, so toMono16k no longer has to walk the whole
+  // file in JS (for a long lecture that walk takes seconds). Browsers that
+  // ignore the requested rate fall back to the resample inside toMono16k.
+  let audioContext;
+  try {
+    audioContext = new AudioContextClass({ sampleRate: TRANSCRIPTION_SAMPLE_RATE });
+  } catch {
+    audioContext = new AudioContextClass();
+  }
 
   try {
     const arrayBuffer = await file.arrayBuffer();
@@ -5267,7 +5276,11 @@ function App() {
         setTranscriptionNotice("Transcription completed.");
       }
       if (data.transcript?.trim()) {
-        await saveGeneratedHistory({
+        // Save history in the background: the transcript is already on
+        // screen, so a slow history write must not keep the spinner
+        // running — and a history failure must not look like a failed
+        // transcription.
+        saveGeneratedHistory({
           title: `${transcriptionFile.name.replace(/\.[^.]+$/, "")} Transcript`,
           type: "Transcription",
           kind: "transcription",
@@ -5275,6 +5288,8 @@ function App() {
           sourceFiles: [transcriptionFile.name],
           language: data.language || transcriptionSourceLanguage || "unknown",
           contentMode: "transcription",
+        }).catch((error) => {
+          console.error("Could not save transcription to history:", error);
         });
       }
     } catch (error) {
