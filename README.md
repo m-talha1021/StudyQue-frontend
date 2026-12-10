@@ -28,15 +28,6 @@ Live site: **https://studyque-ai.vercel.app**
 - React 19, Vite 8, Firebase 12 (Auth + Firestore)
 - `pdfjs-dist`, `mammoth`, `tesseract.js`, `jspdf`, `html2pdf.js`
 
-## Run locally
-
-```bash
-npm install
-npm run dev
-```
-
-The dev server runs at http://localhost:5173.
-
 ## Build
 
 ```bash
