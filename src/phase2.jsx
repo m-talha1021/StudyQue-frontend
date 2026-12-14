@@ -27,7 +27,7 @@ async function newsletterAuthHeaders() {
 // PLANS
 // --------------------------------------------------------
 // Free quotas match the Phase 1 backend caps. Pro is fixed at 150 AI
-// calls and 150 transcriptions per day. Chat has its own
+// calls and 100 transcriptions per day. Chat has its own
 // counter: 20 questions/day on Free, 150/day on Pro. Study plans:
 // 1 created a day on Free, unlimited on Pro (POST /api/plan-check).
 // The backend reads a `plan` field on users/{uid}; a missing
@@ -58,11 +58,11 @@ export const PLANS = {
     price: "Coming soon",
     aiCallsPerDay: 150,
     chatQuestionsPerDay: 150,
-    transcriptionsPerDay: 150,
+    transcriptionsPerDay: 100,
     features: [
       "150 AI calls per day — 30x the Free plan",
       "150 chat questions per day",
-      "150 transcriptions per day",
+      "100 transcriptions per day",
       "Unlimited study plans",
       "Everything in Free — Mind Maps, Study Planner, Plagiarism Checker and more",
       "Priority generation when the service is busy",
@@ -293,7 +293,7 @@ export function PlansPage({ currentPlan, onBack, backLabel = "Go back" }) {
   return (
     <SubPageShell
       title="Plans"
-      subtitle="StudyQue is free for now. Pro — with 30x the AI calls and 150x the transcriptions — is coming soon."
+      subtitle="StudyQue is free for now. Pro — with 30x the AI calls and 100x the transcriptions — is coming soon."
       onBack={onBack}
       backLabel={backLabel}
     >
