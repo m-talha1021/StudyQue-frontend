@@ -44,10 +44,9 @@ export const PLANS = {
     transcriptionsPerDay: 1,
     features: [
       "5 AI calls per day (summary, quiz, flashcards, tests, mind maps, oral exam)",
-      "10 chat questions per day",
       "1 transcription per day (up to 2 minutes each)",
-      "Plagiarism Checker — 2 document checks per day (AI or human-written)",
-      "Study Planner with exam countdown — 1 study plan a day",
+      "Plagiarism Checker",
+      "Study Planner",
       "Unlimited file conversion (client-side)",
       "Study history & shared result links",
       "Fun Zone games",
