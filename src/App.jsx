@@ -2185,11 +2185,11 @@ const FEATURE_DETAILS = [
 {
     icon: "🛡️",
     title: "Plagiarism Checker",
-    tagline: "Check if text was written by AI or a human",
+    tagline: "See the AI-written percentage of your text",
     lines: [
       "Paste text or upload a PDF or Word document to check it.",
       "Statistical signals — sentence patterns, vocabulary and phrasing — score how likely it is AI-written.",
-      "You get a percentage, a verdict, and the reasons behind the score.",
+      "You get the AI-written percentage for your text.",
       "2 free checks per day.",
     ],
   },
@@ -8573,7 +8573,7 @@ function App() {
               </span>
               <div>
                 <strong>Plagiarism Checker</strong>
-                <small>Check if text is AI or human-written</small>
+                <small>See the AI-written percentage of your text</small>
               </div>
             </button>
 

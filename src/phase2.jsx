@@ -877,9 +877,9 @@ export function GuidePage({ onBack }) {
         </p>
         <h2>4. Check your own work</h2>
         <p>
-          The <strong>Plagiarism Checker</strong> compares your text and
-          tells you how much of it matches other sources, so you can fix
-          it before you submit.
+          The <strong>Plagiarism Checker</strong> checks your text and
+          shows the AI-written percentage, so you can fix it before
+          you submit.
         </p>
         <h2>5. Plan your study</h2>
         <p>
