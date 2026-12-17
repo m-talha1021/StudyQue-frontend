@@ -48,8 +48,6 @@ export const PLANS = {
       "Plagiarism Checker",
       "Study Planner",
       "Unlimited file conversion (client-side)",
-      "Study history & shared result links",
-      "Fun Zone games",
     ],
   },
   pro: {
