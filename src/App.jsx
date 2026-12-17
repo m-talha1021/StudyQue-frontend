@@ -8939,7 +8939,6 @@ function App() {
                           <span>Plagiarised content</span>
                         </div>
                         <div className="ai-detector-summary">
-                          <p className="ai-detector-verdict">{aiDetectionReport.verdict}</p>
                           <p>
                             {aiDetectionReport.totalWords} word{aiDetectionReport.totalWords === 1 ? "" : "s"}, {aiDetectionReport.totalSentences} sentence{aiDetectionReport.totalSentences === 1 ? "" : "s"} analysed.
                           </p>
