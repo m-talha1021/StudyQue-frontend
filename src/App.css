@@ -15985,3 +15985,8 @@ html[data-theme="dark"] .fixed-feedback-button { background: #111827; color: #f8
 html body .auth-shell .lp-preview,
 html.sf-reveal-on body .auth-shell .lp .lp-preview.in-view { animation: none !important; translate: none !important; transform: none !important; }
 .rich-footer-social a svg[fill="none"] { fill: none; }
+html body .auth-shell .lp-section:not(.lp-how) { padding-top: 60px; }
+html[data-theme="dark"] body .auth-shell .lp-features::after,
+html[data-theme="dark"] body .auth-shell .lp-testimonials::after,
+html[data-theme="dark"] body .auth-shell .lp-faq::after,
+html[data-theme="dark"] body .auth-shell .lp-newsletter::after { top: 61px; }
