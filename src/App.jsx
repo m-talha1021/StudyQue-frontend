@@ -1882,7 +1882,13 @@ function AuthPage({ mode, onModeChange, onSubmit, onForgotPassword, loading, err
                 type="checkbox"
                 aria-label="Remember me"
                 checked={rememberMe}
-                onChange={(event) => setRememberMe(event.target.checked)}
+                onChange={(event) => {
+                  setRememberMe(event.target.checked);
+                  if (!event.target.checked) {
+                    try { localStorage.removeItem(REMEMBERED_LOGIN_KEY); } catch (error) {}
+                    setForm((previous) => ({ ...previous, email: "", password: "" }));
+                  }
+                }}
               />
               <span>Remember me</span>
             </div>
