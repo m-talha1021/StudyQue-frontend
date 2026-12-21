@@ -15984,3 +15984,4 @@ html[data-theme="dark"] .fixed-feedback-button { background: #111827; color: #f8
 /* Example card stays still so its text never blurs. */
 html body .auth-shell .lp-preview,
 html.sf-reveal-on body .auth-shell .lp .lp-preview.in-view { animation: none !important; translate: none !important; transform: none !important; }
+.rich-footer-social a svg[fill="none"] { fill: none; }
