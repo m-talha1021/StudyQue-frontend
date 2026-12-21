@@ -15972,3 +15972,4 @@ html body .auth-shell .lp .feature-grid > div:is(:hover,:focus-visible) { transf
 .fixed-feedback-button { position: fixed; right: 14px; top: 50%; transform: translateY(-50%); z-index: 900; display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 10px 12px; border: 1px solid #e2e8f0; border-radius: 14px; background: #ffffff; color: #1e293b; font-size: 13px; font-weight: 600; box-shadow: 0 8px 24px rgba(15,23,42,.14); cursor: pointer; }
 .fixed-feedback-button svg { width: 20px; height: 20px; fill: currentColor; }
 html[data-theme="dark"] .fixed-feedback-button { background: #111827; color: #f8fafc; border-color: #334155; }
+.fixed-feedback-button { top: auto; bottom: 96px; transform: none; }
