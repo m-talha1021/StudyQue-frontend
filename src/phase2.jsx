@@ -558,7 +558,7 @@ export function SettingsPage({ user, currentPlan, onBack, onViewPlans, onSignOut
   };
 
   return (
-    <SubPageShell title="Settings" subtitle="Your profile, plan, and account." onBack={onBack} headerAction={<button type="button" className="sf2-secondary-button sf2-signout-button" onClick={onSignOut}>Sign out</button>}>
+    <SubPageShell title="Settings" subtitle="Your profile, plan, and account." onBack={onBack}>
       <section className="sf2-settings-section">
         <h2>Profile</h2>
         <p className="sf2-settings-email">
@@ -585,14 +585,16 @@ export function SettingsPage({ user, currentPlan, onBack, onViewPlans, onSignOut
 
       <section className="sf2-settings-section">
         <h2>Your plan</h2>
-        <p>
-          You are on the <strong>{getPlanId(currentPlan) === "pro" ? "Pro" : "Free"}</strong> plan
-          — {PLANS[getPlanId(currentPlan)].aiCallsPerDay} AI calls and{" "}
-          {PLANS[getPlanId(currentPlan)].transcriptionsPerDay} transcription{PLANS[getPlanId(currentPlan)].transcriptionsPerDay === 1 ? "" : "s"} per day.
-        </p>
-        <button type="button" className="sf2-secondary-button" onClick={onViewPlans}>
-          View plans
-        </button>
+        <div className="sf2-plan-row">
+          <p>
+            You are on the <strong>{getPlanId(currentPlan) === "pro" ? "Pro" : "Free"}</strong> plan
+            — {PLANS[getPlanId(currentPlan)].aiCallsPerDay} AI calls and{" "}
+            {PLANS[getPlanId(currentPlan)].transcriptionsPerDay} transcription{PLANS[getPlanId(currentPlan)].transcriptionsPerDay === 1 ? "" : "s"} per day.
+          </p>
+          <button type="button" className="sf2-secondary-button" onClick={onViewPlans}>
+            View plans
+          </button>
+        </div>
       </section>
 
       <section className="sf2-settings-section sf2-danger-zone">
