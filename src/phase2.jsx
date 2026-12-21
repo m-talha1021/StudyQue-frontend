@@ -590,13 +590,6 @@ export function SettingsPage({ user, currentPlan, onBack, onViewPlans, onSignOut
         </button>
       </section>
 
-      <section className="sf2-settings-section">
-        <h2>Sign out</h2>
-        <button type="button" className="sf2-secondary-button" onClick={onSignOut}>
-          Sign out
-        </button>
-      </section>
-
       <section className="sf2-settings-section sf2-danger-zone">
         <h2>Delete account</h2>
         <p>
@@ -686,6 +679,13 @@ export function SettingsPage({ user, currentPlan, onBack, onViewPlans, onSignOut
         {deleteStep === "deleting" && (
           <p role="status" className="sf2-settings-message">Deleting your account and data…</p>
         )}
+      </section>
+
+      <section className="sf2-settings-section">
+        <h2>Sign out</h2>
+        <button type="button" className="sf2-secondary-button" onClick={onSignOut}>
+          Sign out
+        </button>
       </section>
     </SubPageShell>
   );
