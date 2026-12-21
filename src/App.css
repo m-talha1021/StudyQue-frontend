@@ -15978,3 +15978,5 @@ html[data-theme="dark"] .fixed-feedback-button { background: #111827; color: #f8
 .sf2-plan-row { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
 .sf2-plan-row p { margin: 0; }
 .sf2-plan-row button { flex: 0 0 auto; }
+.sf2-plan-row { justify-content: flex-end; }
+.sf2-plan-row { justify-content: space-between; }
