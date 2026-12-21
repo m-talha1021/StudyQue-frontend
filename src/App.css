@@ -15973,3 +15973,5 @@ html body .auth-shell .lp .feature-grid > div:is(:hover,:focus-visible) { transf
 .fixed-feedback-button svg { width: 20px; height: 20px; fill: currentColor; }
 html[data-theme="dark"] .fixed-feedback-button { background: #111827; color: #f8fafc; border-color: #334155; }
 .fixed-feedback-button { top: auto; bottom: 96px; transform: none; }
+.sf2-page-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; }
+.sf2-signout-button { flex: 0 0 auto; margin-top: 6px; }

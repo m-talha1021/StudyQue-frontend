@@ -74,14 +74,19 @@ export const PLANS = {
 // SHARED SHELL FOR IN-APP PAGES
 // --------------------------------------------------------
 
-export function SubPageShell({ title, subtitle, onBack, backLabel = "Go back", children }) {
+export function SubPageShell({ title, subtitle, onBack, backLabel = "Go back", headerAction, children }) {
   return (
     <main className="sf2-page">
       <button type="button" className="sf2-back-button" onClick={onBack}>
         ← {backLabel}
       </button>
-      <h1>{title}</h1>
-      {subtitle && <p className="sf2-page-subtitle">{subtitle}</p>}
+      <div className="sf2-page-head">
+        <div>
+          <h1>{title}</h1>
+          {subtitle && <p className="sf2-page-subtitle">{subtitle}</p>}
+        </div>
+        {headerAction}
+      </div>
       {children}
     </main>
   );
@@ -553,7 +558,7 @@ export function SettingsPage({ user, currentPlan, onBack, onViewPlans, onSignOut
   };
 
   return (
-    <SubPageShell title="Settings" subtitle="Your profile, plan, and account." onBack={onBack}>
+    <SubPageShell title="Settings" subtitle="Your profile, plan, and account." onBack={onBack} headerAction={<button type="button" className="sf2-secondary-button sf2-signout-button" onClick={onSignOut}>Sign out</button>}>
       <section className="sf2-settings-section">
         <h2>Profile</h2>
         <p className="sf2-settings-email">
@@ -681,12 +686,6 @@ export function SettingsPage({ user, currentPlan, onBack, onViewPlans, onSignOut
         )}
       </section>
 
-      <section className="sf2-settings-section">
-        <h2>Sign out</h2>
-        <button type="button" className="sf2-secondary-button" onClick={onSignOut}>
-          Sign out
-        </button>
-      </section>
     </SubPageShell>
   );
 }
