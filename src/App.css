@@ -15964,3 +15964,7 @@ html[data-theme="dark"] body .auth-shell .lp-features::after,
 html[data-theme="dark"] body .auth-shell .lp-testimonials::after,
 html[data-theme="dark"] body .auth-shell .lp-faq::after,
 html[data-theme="dark"] body .auth-shell .lp-newsletter::after { top: 45px; }
+
+/* Feature cards: no movement, no transition. */
+html body .auth-shell .lp .feature-grid > div,
+html body .auth-shell .lp .feature-grid > div:is(:hover,:focus-visible) { transform: none !important; transition: none !important; animation: none !important; }
