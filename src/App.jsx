@@ -775,6 +775,7 @@ const TESTIMONIALS = [
   ["I used to spend a whole evening turning one lecture into notes. Now I get a summary and flashcards in a minute and actually revise.", "Ahmed", "MBBS student"],
   ["The quiz mode is what got me through finals. It asks the kind of questions our teachers ask.", "Bilal", "Computer Science student"],
   ["I record my lectures, upload them, and get clean notes in English and Urdu. It just works.", "Hamza", "A-levels student"],
+  ["The mind maps made revision so easy. One lecture becomes one clear diagram I can go through in five minutes before the paper.", "Usman", "Engineering student"],
 ];
 
 // Round 100: headings in generated text render bold. The backend tells
