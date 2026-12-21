@@ -15945,3 +15945,17 @@ html[data-theme="dark"] body .auth-shell .lp-features::after,
 html[data-theme="dark"] body .auth-shell .lp-testimonials::after,
 html[data-theme="dark"] body .auth-shell .lp-faq::after,
 html[data-theme="dark"] body .auth-shell .lp-newsletter::after { top: 1px; }
+
+/* Dark mode: purple wash begins right below the divider line. */
+html[data-theme="dark"] body .auth-shell .lp-how::after { background: radial-gradient(900px 480px at 30% 0%, rgba(139, 92, 246, 0.32), transparent 68%), radial-gradient(560px 320px at 90% 100%, rgba(99, 102, 241, 0.14), transparent 65%), #000000; }
+html[data-theme="dark"] body .auth-shell .lp-features::after { background: radial-gradient(880px 460px at 65% 0%, rgba(139, 92, 246, 0.32), transparent 68%), radial-gradient(560px 320px at 8% 95%, rgba(99, 102, 241, 0.14), transparent 65%); }
+html[data-theme="dark"] body .auth-shell .lp-testimonials::after { background: radial-gradient(900px 480px at 50% 0%, rgba(124, 58, 237, 0.30), transparent 68%), radial-gradient(560px 320px at 92% 8%, rgba(99, 102, 241, 0.14), transparent 65%); }
+html[data-theme="dark"] body .auth-shell .lp-faq::after { background: radial-gradient(860px 460px at 35% 0%, rgba(99, 102, 241, 0.32), transparent 68%), radial-gradient(560px 320px at 90% 95%, rgba(139, 92, 246, 0.14), transparent 65%); }
+html[data-theme="dark"] body .auth-shell .lp-newsletter::after { background: radial-gradient(880px 460px at 60% 0%, rgba(139, 92, 246, 0.32), transparent 68%), radial-gradient(560px 320px at 10% 10%, rgba(99, 102, 241, 0.14), transparent 65%); }
+
+/* First divider stays touching hero; other dividers sit a bit lower. */
+html body .auth-shell .lp-section:not(.lp-how) { padding-top: 28px; }
+html[data-theme="dark"] body .auth-shell .lp-features::after,
+html[data-theme="dark"] body .auth-shell .lp-testimonials::after,
+html[data-theme="dark"] body .auth-shell .lp-faq::after,
+html[data-theme="dark"] body .auth-shell .lp-newsletter::after { top: 29px; }
