@@ -1992,6 +1992,15 @@ function AuthPage({ mode, onModeChange, onSubmit, onForgotPassword, loading, err
   );
 }
 
+function FixedFeedbackButton({ onClick }) {
+  return (
+    <button type="button" className="fixed-feedback-button" onClick={onClick} aria-label="Feedback">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 3h16a1 1 0 0 1 1 1v11a1 1 0 0 1-1 1H8l-5 4V4a1 1 0 0 1 1-1Zm2 2v11.2L7.2 15H19V5H6Z"/></svg>
+      Feedback
+    </button>
+  );
+}
+
 function FeedbackModal({ user, onClose }) {
   const [feedbackType, setFeedbackType] = useState("Suggestion");
   const [message, setMessage] = useState("");
@@ -6958,6 +6967,7 @@ function App() {
           theme={theme}
           onToggleTheme={toggleTheme}
         />
+        <FixedFeedbackButton onClick={() => setFeedbackOpen(true)} />
         {feedbackOpen && (
           <FeedbackModal user={user} onClose={() => setFeedbackOpen(false)} />
         )}
@@ -7347,6 +7357,7 @@ function App() {
         )}
 
         <CookieConsent onPrivacy={() => setAppView("privacy")} />
+        <FixedFeedbackButton onClick={() => setFeedbackOpen(true)} />
         {feedbackOpen && (
           <FeedbackModal user={user} onClose={() => setFeedbackOpen(false)} />
         )}
@@ -7587,6 +7598,9 @@ function App() {
           <span />
         </button>
       </header>
+
+
+      <FixedFeedbackButton onClick={() => setFeedbackOpen(true)} />
 
 
       {feedbackOpen && (
