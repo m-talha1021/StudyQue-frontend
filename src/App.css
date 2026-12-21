@@ -15935,3 +15935,13 @@ html[data-theme="dark"] body .auth-shell .lp-features::after,
 html[data-theme="dark"] body .auth-shell .lp-testimonials::after,
 html[data-theme="dark"] body .auth-shell .lp-faq::after,
 html[data-theme="dark"] body .auth-shell .lp-newsletter::after { top: 117px; }
+
+/* Divider line touches the end of the section above it. */
+html body .auth-shell .lp-hero + .lp-section { padding-top: 0; }
+html body .auth-shell .lp-section { padding-top: 0; }
+html body .auth-shell .lp-section::before { margin-bottom: 40px; }
+html[data-theme="dark"] body .auth-shell .lp-how::after,
+html[data-theme="dark"] body .auth-shell .lp-features::after,
+html[data-theme="dark"] body .auth-shell .lp-testimonials::after,
+html[data-theme="dark"] body .auth-shell .lp-faq::after,
+html[data-theme="dark"] body .auth-shell .lp-newsletter::after { top: 1px; }
