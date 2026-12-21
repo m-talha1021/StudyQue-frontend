@@ -15919,6 +15919,7 @@ html[data-theme="dark"] .auth-card .auth-consent-link {
   }
 }
 
-/* Four testimonial cards: 2 per row on desktop, 1 on mobile. */
-.lp-testimonials-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); max-width: 860px; }
+/* Four testimonial cards: 4 in a row on desktop, 2 on tablet, 1 on mobile. */
+.lp-testimonials-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); max-width: 1200px; }
+@media (max-width: 1024px) { .lp-testimonials-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); max-width: 860px; } }
 @media (max-width: 768px) { .lp-testimonials-grid { grid-template-columns: 1fr; } }
