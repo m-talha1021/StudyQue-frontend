@@ -15980,3 +15980,7 @@ html[data-theme="dark"] .fixed-feedback-button { background: #111827; color: #f8
 .sf2-plan-row button { flex: 0 0 auto; }
 .sf2-plan-row { justify-content: flex-end; }
 .sf2-plan-row { justify-content: space-between; }
+
+/* Example card stays still so its text never blurs. */
+html body .auth-shell .lp-preview,
+html.sf-reveal-on body .auth-shell .lp .lp-preview.in-view { animation: none !important; translate: none !important; transform: none !important; }
