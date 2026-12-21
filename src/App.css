@@ -15928,3 +15928,10 @@ html[data-theme="dark"] .auth-card .auth-consent-link {
 html:not([data-theme="dark"]) body .auth-shell .lp,
 html:not([data-theme="dark"]) body .auth-shell .lp-section { background: #faf9f6 !important; }
 html:not([data-theme="dark"]) body .auth-shell { background-color: #faf9f6 !important; background-image: none !important; }
+
+/* Dark mode: black fills above each divider line; purple wash starts below it. */
+html[data-theme="dark"] body .auth-shell .lp-how::after { top: 69px; }
+html[data-theme="dark"] body .auth-shell .lp-features::after,
+html[data-theme="dark"] body .auth-shell .lp-testimonials::after,
+html[data-theme="dark"] body .auth-shell .lp-faq::after,
+html[data-theme="dark"] body .auth-shell .lp-newsletter::after { top: 117px; }
