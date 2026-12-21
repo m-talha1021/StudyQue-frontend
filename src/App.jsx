@@ -704,7 +704,7 @@ function RichFooter({ loggedIn, onTool, onPricing, onFeatures, onFeedback, onPri
       </div>
       <div className="rich-footer-bottom">
         <p>
-          © 2026 StudyQue · Learn better. Grow faster.
+          © {new Date().getFullYear()} StudyQue · Learn better. Grow faster.
         </p>
       </div>
     </footer>
