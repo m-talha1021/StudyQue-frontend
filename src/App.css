@@ -15927,3 +15927,4 @@ html[data-theme="dark"] .auth-card .auth-consent-link {
 /* Public page light mode: cream fills the whole page, up to every divider line. */
 html:not([data-theme="dark"]) body .auth-shell .lp,
 html:not([data-theme="dark"]) body .auth-shell .lp-section { background: #faf9f6 !important; }
+html:not([data-theme="dark"]) body .auth-shell { background-color: #faf9f6 !important; background-image: none !important; }
