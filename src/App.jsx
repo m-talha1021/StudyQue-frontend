@@ -2937,7 +2937,7 @@ function App() {
   // "Remember me" (login page only): checked = stay signed in across
   // browser restarts; unchecked = the session ends when the
   // browser/tab closes. Defaults to checked (today's behaviour).
-  const [rememberMe, setRememberMe] = useState(false);
+  const [rememberMe, setRememberMe] = useState(() => Boolean(readRememberedLogin()));
 
   // ========================================================
   // LOGGED-IN MOBILE NAVIGATION
@@ -4170,6 +4170,7 @@ function App() {
     // details, so they are already there on the next visit. When
     // nothing was saved (Remember me was unchecked), the form is empty.
     const savedLogin = readRememberedLogin();
+    setRememberMe(Boolean(savedLogin));
     setAuthForm({
       name: "",
       email: savedLogin ? savedLogin.email : "",
