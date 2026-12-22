@@ -1605,7 +1605,7 @@ function OtpVerifyCard({ email, error, info, verifying, verified, resending, res
 
       <h1>Check your email</h1>
       <p>
-        Enter the 6-digit code we sent to <strong>{email}</strong>. It expires in 10 minutes.
+        Enter the 6-digit code we sent to <strong>{email}</strong>. It expires in 10 minutes. If you don't find it, check your spam folder.
       </p>
 
       {error && <div className="auth-error" role="alert">{error}</div>}
