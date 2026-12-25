@@ -15990,3 +15990,6 @@ html[data-theme="dark"] body .auth-shell .lp-features::after,
 html[data-theme="dark"] body .auth-shell .lp-testimonials::after,
 html[data-theme="dark"] body .auth-shell .lp-faq::after,
 html[data-theme="dark"] body .auth-shell .lp-newsletter::after { top: 61px; }
+
+.nav-made{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);color:#fff;font-size:14px;font-weight:600;white-space:nowrap;pointer-events:none}
+@media (max-width:900px){.nav-made{display:none}}
