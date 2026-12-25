@@ -2066,7 +2066,7 @@ function FeedbackModal({ user, onClose }) {
           <form onSubmit={handleSubmit} className="feedback-form">
             <label htmlFor="feedback-type">What’s on your mind?</label>
             <div className="feedback-type-grid">
-              {["Suggestion", "Bug report", "General feedback"].map((type) => (
+              {["General feedback", "Suggestion", "Bug report"].map((type) => (
                 <button key={type} type="button" className={`feedback-type-chip ${feedbackType === type ? "selected" : ""}`} onClick={() => setFeedbackType(type)} aria-pressed={feedbackType === type}>
                   {type === "Suggestion" ? "✧" : type === "Bug report" ? "⚑" : "♡"} <span>{type}</span>
                 </button>
