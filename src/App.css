@@ -16002,3 +16002,7 @@ html[data-theme="dark"] body .auth-shell .lp-newsletter::after { top: 61px; }
 @media (min-width:901px){footer.rich-footer .rich-footer-bottom p{font-size:21px}}
 @media (max-width:900px){.rich-footer-bottom{padding-top:12px;padding-bottom:12px}}
 @media (min-width:901px){.rich-footer-bottom{padding-top:28px;padding-bottom:28px}}
+
+.back-to-top-button{position:fixed;right:20px;bottom:24px;z-index:900;width:52px;height:52px;border:none;border-radius:50%;background:linear-gradient(135deg,#6366f1,#7c3aed);color:#fff;display:flex;align-items:center;justify-content:center;cursor:pointer;box-shadow:0 10px 24px rgba(99,102,241,.45)}
+.back-to-top-button svg{width:24px;height:24px}
+.back-to-top-button:hover{filter:brightness(1.08)}
