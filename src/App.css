@@ -15998,3 +15998,4 @@ html[data-theme="dark"] body .auth-shell .lp-newsletter::after { top: 61px; }
 .rich-footer-bottom{position:relative;justify-content:center}
 .rich-footer-bottom p:last-child{position:absolute;right:6%;top:50%;transform:translateY(-50%)}
 @media (max-width:900px){.rich-footer-bottom{flex-direction:column;gap:4px}.rich-footer-bottom p:last-child{position:static;transform:none}}
+.rich-footer-bottom{padding-top:22px;padding-bottom:22px}
