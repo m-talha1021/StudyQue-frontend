@@ -15999,3 +15999,6 @@ html[data-theme="dark"] body .auth-shell .lp-newsletter::after { top: 61px; }
 .rich-footer-bottom p:last-child{position:absolute;right:6%;top:50%;transform:translateY(-50%)}
 @media (max-width:900px){.rich-footer-bottom{flex-direction:column;gap:4px}.rich-footer-bottom p:last-child{position:static;transform:none}}
 .rich-footer-bottom{padding-top:22px;padding-bottom:22px}
+@media (min-width:901px){footer.rich-footer .rich-footer-bottom p{font-size:21px}}
+@media (max-width:900px){.rich-footer-bottom{padding-top:12px;padding-bottom:12px}}
+@media (min-width:901px){.rich-footer-bottom{padding-top:28px;padding-bottom:28px}}
