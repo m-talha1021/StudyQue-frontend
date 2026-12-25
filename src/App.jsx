@@ -709,7 +709,7 @@ function RichFooter({ loggedIn, onTool, onPricing, onFeatures, onFeedback, onPri
         <p>
           © {new Date().getFullYear()} StudyQue · Learn better. Grow faster.
         </p>
-        <p>Made with ❤️ for students</p>
+        <p>Made with care for students</p>
       </div>
     </footer>
   );
