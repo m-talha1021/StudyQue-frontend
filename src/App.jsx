@@ -709,6 +709,7 @@ function RichFooter({ loggedIn, onTool, onPricing, onFeatures, onFeedback, onPri
         <p>
           © {new Date().getFullYear()} StudyQue · Learn better. Grow faster.
         </p>
+        <p>Made with ❤️ for students</p>
       </div>
     </footer>
   );
@@ -1345,7 +1346,6 @@ function WelcomePage({ onLogin, onSignup, onPrivacy, onTerms, onFeedback, onPlan
     <div className="auth-shell">
       <nav className="public-navbar">
         <BrandMark />
-        <span className="nav-made">Made with ❤️ for students</span>
         <div className="public-nav-actions">
           <button type="button" className="nav-link-button" onClick={onPlans}>
             Pricing
@@ -1688,7 +1688,6 @@ function AuthPage({ mode, onModeChange, onSubmit, onForgotPassword, loading, err
     <div className="auth-shell">
       <nav className="public-navbar">
         <BrandMark />
-        <span className="nav-made">Made with ❤️ for students</span>
         <div className="public-nav-actions">
           <ThemeToggle theme={theme} onToggle={onToggleTheme} />
           <button
