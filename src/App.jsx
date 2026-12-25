@@ -2003,7 +2003,7 @@ function FixedFeedbackButton({ onClick }) {
 }
 
 function FeedbackModal({ user, onClose }) {
-  const [feedbackType, setFeedbackType] = useState("Suggestion");
+  const [feedbackType, setFeedbackType] = useState("General feedback");
   const [message, setMessage] = useState("");
   const [sending, setSending] = useState(false);
   const [status, setStatus] = useState({ type: "", message: "" });
