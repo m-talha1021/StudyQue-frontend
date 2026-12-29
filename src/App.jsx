@@ -2663,7 +2663,7 @@ function App() {
   // pages are real, distinct entries (not just one single-page view).
   useEffect(() => {
     const titles = {
-      welcome: "StudyQue — Turn Lectures into Summaries, Quizzes & Flashcards",
+      welcome: "StudyQue — AI Study Assistant with Smart Tools for Every Student",
       login: "Log in — StudyQue",
       signup: "Sign up — StudyQue",
       about: "About — StudyQue",
