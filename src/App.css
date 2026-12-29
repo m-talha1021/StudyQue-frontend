@@ -15369,8 +15369,8 @@ html[data-theme="dark"] #root .ai-detector-source-row {
    ================================================================ */
 @media (min-width: 1101px) {
   #root .app section.hero::before {
-    width: clamp(340px, 26vw, 440px);
-    height: clamp(340px, 26vw, 440px);
+    width: clamp(260px, 20vw, 340px);
+    height: clamp(260px, 20vw, 340px);
     /* ROUND 156: nudge the doodle a little above center (was top 50%). */
     top: 42%;
   }
@@ -15406,7 +15406,7 @@ html[data-theme="dark"] body .app:not(.shared-result-page) .input-card#inputcard
 
 @media (min-width: 1101px) {
   html body .app main.container > section.hero {
-    min-height: calc(clamp(340px, 26vw, 440px) + 48px);
+    min-height: calc(clamp(260px, 20vw, 340px) + 48px);
     display: flex;
     flex-direction: column;
     justify-content: center;
