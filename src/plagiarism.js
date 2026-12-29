@@ -1,38 +1,5 @@
-// ============================================================
-// AI DETECTOR (Round 72) — pure, dependency-free helpers.
-// Rebuilt from the Round 70 Plagiarism Checker: the check no
-// longer compares against the user's saved library. It scores a
-// document on statistical signals of AI-written text and returns
-// an AI-likelihood percentage (0-100) + a verdict. No backend,
-// no quota, no AI call, no corpus, no internet.
-//
-// HONESTY: this is a statistical estimate, not a certainty.
-// Short texts (<50 words) are flagged low-confidence in the
-// report, and the UI must say the result is an estimate.
-//
-// SIGNAL WEIGHTS (sum to 1.00 — tuned on the Round 72 unit
-// tests, see ~/workspace/csscheck/round72-ai-detector.test.mjs):
-//   burstiness (sentence-length uniformity) .... 0.30
-//   perplexity proxy (common-word share) ........ 0.10
-//   vocabulary diversity (MATTR-50) ............ 0.15
-//   AI marker phrases .......................... 0.20
-//   formulaic sentence starts .................. 0.15
-//   repeated 5-gram rate ....................... 0.10
-// Perplexity carries little weight on purpose: on short
-// student texts the common-word share barely separates AI from
-// human (topic nouns dominate both), while burstiness, marker
-// phrases and transition-word starts separate them clearly.
-// Verdict bands: >= 70 "Likely AI-written",
-// 40-69 "Mixed / uncertain", < 40 "Likely human-written".
-//
-// The filename stays plagiarism.js (and the import in App.jsx)
-// so the Round 70 snapshot history keeps working; the engine
-// inside is the AI detector now. Old saved plagiarism reports
-// (kind "plagiarism" in generatedHistory) still open via the
-// legacy branch in App.jsx — see aiDetectionReportAsText.
-// ============================================================
-
-// Lowercase, strip punctuation, collapse whitespace.
+// AI DETECTOR — pure, dependency-free helpers. Rebuilt from the Plagiarism Checker: the
+// check no longer compares against the user's saved library.
 export function normalizeText(text) {
   return String(text || "")
     .toLowerCase()
@@ -61,12 +28,8 @@ export function documentWords(text) {
   return normalized ? normalized.split(" ") : [];
 }
 
-// ------------------------------------------------------------
-// Signal 1 — burstiness: coefficient of variation (std / mean)
-// of sentence lengths in words. AI text is unnaturally uniform
-// (low CV); human writing bursts (high CV).
-// Returns an AI score 0..1: CV <= 0.15 -> 1, CV >= 0.55 -> 0.
-// ------------------------------------------------------------
+// Signal 1 — burstiness: coefficient of variation (std / mean) of sentence lengths in
+// words.
 export function burstinessScore(sentenceLengths) {
   const lengths = (sentenceLengths || []).filter((n) => n > 0);
   if (lengths.length < 2) return 0.5;
@@ -81,14 +44,8 @@ export function burstinessScore(sentenceLengths) {
   return (0.55 - cv) / 0.4;
 }
 
-// ------------------------------------------------------------
-// Signal 2 — perplexity proxy: share of words that sit in the
-// ~220 most common English words. AI text leans on common,
-// highly predictable words (high share); human text uses rarer
-// words (low share). A raw average-surprisal score drowns in
-// out-of-list words, so the share is the discriminating value.
-// Returns an AI score 0..1: share >= 0.80 -> 1, <= 0.60 -> 0.
-// ------------------------------------------------------------
+// Signal 2 — perplexity proxy: share of words that sit in the ~220 most common English
+// words.
 export const FREQUENT_WORDS = (
   "the of and a to in is you that it he was for on are as with his they i " +
   "at be this have from or one had by word but not what all were we when " +
@@ -130,12 +87,8 @@ export function perplexityScore(words) {
   return (share - 0.6) / 0.2;
 }
 
-// ------------------------------------------------------------
-// Signal 3 — vocabulary diversity: moving-average type-token
-// ratio over 50-word windows (MATTR-50, length-stable unlike
-// raw TTR). AI text repeats a narrower vocabulary (low MATTR).
-// Returns an AI score 0..1: MATTR <= 0.72 -> 1, >= 0.84 -> 0.
-// ------------------------------------------------------------
+// Signal 3 — vocabulary diversity: moving-average type-token ratio over 50-word windows
+// (MATTR-50, length-stable unlike raw TTR).
 export function mattrScore(words, windowSize = 50) {
   if (!words || words.length < 10) return 0.5;
   const windows = [];
@@ -155,11 +108,7 @@ export function mattrScore(words, windowSize = 50) {
   return (0.84 - mattr) / 0.12;
 }
 
-// ------------------------------------------------------------
-// Signal 4 — AI marker phrases: stock phrases LLMs lean on.
-// Density = hits per 1000 words. Returns an AI score 0..1:
-// 0 hits -> 0, >= 50 hits/1000 words -> 1 (linear between).
-// ------------------------------------------------------------
+// Signal 4 — AI marker phrases: stock phrases LLMs lean on. Density = hits per 1000 words.
 export const AI_MARKER_PHRASES = [
   "as an ai language model",
   "as an ai",
@@ -213,16 +162,8 @@ export function markerScore(normalizedText, wordCount) {
   return density / 100;
 }
 
-// ------------------------------------------------------------
-// Signal 5 — formulaic sentence starts: share of sentences
-// that open with a transition word/phrase (Furthermore,
-// Moreover, Additionally, In conclusion, ...). AI text opens
-// sentence after sentence with one of these; human writing
-// starts sentences in far more varied ways. (A same-first-word
-// share was tried first and barely separated the two — the
-// transition-word share does.)
-// Returns an AI score 0..1: share 0 -> 0, >= 0.60 -> 1.
-// ------------------------------------------------------------
+// Signal 5 — formulaic sentence starts: share of sentences that open with a transition
+// word/phrase (Furthermore, Moreover, Additionally, In conclusion,...).
 export const TRANSITION_STARTS = [
   "furthermore",
   "moreover",
@@ -280,11 +221,8 @@ export function initialWordScore(sentences) {
   return share / 0.6;
 }
 
-// ------------------------------------------------------------
-// Signal 6 — repeated 5-gram rate: share of 5-word windows
-// that occur more than once (AI text reuses stock phrasing).
-// Returns an AI score 0..1: 0 -> 0, >= 0.15 -> 1.
-// ------------------------------------------------------------
+// Signal 6 — repeated 5-gram rate: share of 5-word windows that occur more than once (AI
+// text reuses stock phrasing).
 export function repeatedNgramScore(words, n = 5) {
   if (!words || words.length < n * 2) return 0;
   const seen = new Set();
@@ -303,14 +241,7 @@ export function repeatedNgramScore(words, n = 5) {
   return rate / 0.15;
 }
 
-// ------------------------------------------------------------
 // Combined detector. Weights documented in the file header.
-// Returns a report:
-// { percentage, verdict, totalWords, totalSentences,
-//   lowConfidence, emptyDocument, signals: [
-//     { id, label, display, value (0..1 AI score),
-//       points (weighted contribution, 0..weight*100) } ] }
-// ------------------------------------------------------------
 export const SIGNAL_WEIGHTS = {
   burstiness: 0.3,
   perplexity: 0.1,
@@ -451,9 +382,6 @@ export function detectAIText(documentText) {
 }
 
 // Plain-text summary of a report (history PDF download / sharing).
-// Handles BOTH shapes: the new AI-detector report (signals) and a
-// legacy Round 70 plagiarism report (sources/matches) so saved
-// plagiarism reports still export correctly.
 export function aiDetectionReportAsText(report) {
   if (!report) return "";
   if (Array.isArray(report.signals)) {
@@ -463,7 +391,7 @@ export function aiDetectionReportAsText(report) {
     ];
     return lines.join("\n");
   }
-  // Legacy plagiarism report (Round 70 shape).
+  // Legacy plagiarism report (shape).
   if (typeof report.percentage !== "number") return "";
   const lines = [
     `Plagiarism check (saved before the AI detector update): ${report.percentage}% similarity.`,
@@ -487,16 +415,7 @@ export function aiDetectionReportAsText(report) {
   return lines.join("\n");
 }
 
-// ------------------------------------------------------------
-// Daily limit (Round 72, Task G): 2 AI Detector checks per day.
-// The detector runs locally, but for signed-in users the count lives
-// on the server (POST /api/detector-check, UTC day in Firestore), so
-// changing the device clock cannot reset it. This localStorage counter
-// is only the signed-out / offline fallback: it is keyed by the local
-// calendar date and resets when the stored date is not today (midnight
-// local time). Each run on non-empty material consumes 1 check;
-// re-checking the same document counts again (no dedup).
-// ------------------------------------------------------------
+// Daily limit (Task G): 2 AI Detector checks per day.
 export const AI_DETECTOR_DAILY_LIMIT = 2;
 export const AI_DETECTOR_USAGE_KEY = "sq-ai-detector-usage";
 

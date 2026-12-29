@@ -26,12 +26,7 @@ import {
 import "./App.css";
 import "./Transcribing.css";
 
-// ROUND 84 — code-split the first-load bundle. The sections below are only
-// rendered on demand (a sub-view, the Planner, or after a mind map is
-// generated), so they load as separate chunks the first time they are
-// needed instead of shipping in the 1 MB main bundle. The tiny values
-// (getPlanId, SAMPLE_LECTURE_TEXT) live in planUtils.js so the lazy
-// modules stay out of the first paint entirely.
+// Code-split the first-load bundle.
 const MindMap = lazy(() => import("./MindMap.jsx"));
 const StudyPlannerPage = lazy(() =>
   import("./Planner.jsx").then((m) => ({ default: m.StudyPlannerPage }))
@@ -62,11 +57,6 @@ const DashboardAnalytics = lazy(() =>
 );
 
 // Minimal fallback while a lazy chunk loads (first visit to a sub-view).
-// It uses the same .sf2-page shell as the loaded sub-pages (Planner,
-// Plans, Settings, …), so the loading view is exactly as wide as the
-// content that replaces it — no narrow loading state, no layout jump.
-// The min-height makes it roughly as tall as a loaded sub-page too,
-// so the page does not jump in height when the chunk arrives either.
 function LazyPageFallback() {
   return (
     <main className="sf2-page" style={{ minHeight: "70vh" }}>
@@ -83,15 +73,8 @@ const API_BASE_URL =
   (import.meta.env?.VITE_API_BASE_URL ||
     "https://studyque-backend.vercel.app").replace(/\/+$/, "");
 
-// ========================================================
-// API HELPER
-// ========================================================
-
-// Auth contract with the backend: every backend call carries the
-// signed-in user's Firebase ID token as a Bearer token. If nobody is
-// signed in (or the token cannot be read), do NOT crash — send the
-// request without a token and let the backend answer 401, which is
-// turned into a friendly "please sign in" message below.
+// API HELPER Auth contract with the backend: every backend call carries the signed-in
+// user's Firebase ID token as a Bearer token.
 const fetchIdToken = async () => {
   const fb = await getFirebase();
   try {
@@ -161,9 +144,6 @@ const apiRequest = async (endpoint, options = {}) => {
   }
 
   // A 429 means the daily quota for the user's plan is used up.
-  // Surface a friendly message that points at Plans / coming-soon Pro
-  // instead of the backend's raw error, and tell the app (via a
-  // window event) so it can show a banner with a link to Plans.
   if (response.status === 429) {
     const quotaError = new Error(
       "You've reached today's Free plan limit. Upgrade your Plan"
@@ -195,11 +175,8 @@ const apiRequest = async (endpoint, options = {}) => {
   return data;
 };
 
-// OTP verification calls need the raw response: the backend's 429
-// resend-cooldown carries retry_after_seconds, which apiRequest
-// rewrites into a quota message. This thin wrapper returns the
-// parsed JSON plus the HTTP status so callers can read data.error
-// and retry_after_seconds themselves.
+// OTP verification calls need the raw response: the backend's 429 resend-cooldown carries
+// retry_after_seconds, which apiRequest rewrites into a quota message.
 const otpRequest = async (endpoint, body) => {
   const authToken = await fetchIdToken();
   let response;
@@ -226,19 +203,8 @@ const otpRequest = async (endpoint, body) => {
   return { status: response.status, ok: response.ok, data };
 };
 
-// Stream a server-sent-events response (currently
-// /api/generate-stream) and render tokens progressively. Returns the
-// same shape as apiRequest ({success, result, language, provider,
-// model}) once the done event arrives, so callers keep their existing
-// result handling.
-//
-// Fallback contract: if the stream cannot START (network error, a
-// non-SSE answer, or an empty stream) the thrown error has
-// `canFallback = true` and the caller should retry the same call
-// non-streaming. Once the first token has arrived (`streamStarted`),
-// the error is final — the partial text stays on screen and the
-// caller surfaces the error instead of retrying (retrying would
-// spend a second quota unit for the same generation).
+// Stream a server-sent-events response (currently /api/generate-stream) and render tokens
+// progressively.
 const apiRequestStream = async (endpoint, options = {}, callbacks = {}) => {
   const authToken = await fetchIdToken();
   const { onToken, onRestart } = callbacks;
@@ -391,10 +357,8 @@ const apiRequestStream = async (endpoint, options = {}, callbacks = {}) => {
 
   return {
     success: true,
-    // Round 119: the backend attaches the cleaned full text to the
-    // done event (the streamed tokens are raw — the non-streaming
-    // path already cleans, the stream never did). Prefer it so the
-    // saved / shared result has no literal Markdown markers.
+    // The backend attaches the cleaned full text to the done event (the streamed tokens are
+    // raw — the non-streaming path already cleans, the stream never did).
     result:
       typeof done.result === "string" && done.result
         ? done.result
@@ -405,15 +369,8 @@ const apiRequestStream = async (endpoint, options = {}, callbacks = {}) => {
   };
 };
 
-// ========================================================
-// AUDIO CHUNKING FOR LARGE LECTURES
-// ========================================================
-//
-// Vercel Functions reject request bodies larger than about 4.5 MB.
-// Keep direct multipart uploads safely below that limit. Larger audio
-// and video files are decoded in the browser and sent as short WAV parts.
-// The original recording can be up to 100 MB; each part stays small enough
-// to pass through the serverless request-size limit.
+// AUDIO CHUNKING FOR LARGE LECTURES Vercel Functions reject request bodies larger than
+// about 4.
 
 const MAX_TRANSCRIPTION_FILE_SIZE = 100 * 1024 * 1024;
 const DIRECT_UPLOAD_LIMIT = 4 * 1024 * 1024;
@@ -496,10 +453,8 @@ const decodeAudioFile = async (file) => {
     throw new Error("This browser cannot decode audio for large uploads. Try a smaller file or a different browser.");
   }
 
-  // Decode straight to the 16 kHz rate Whisper uses: the browser's native
-  // decoder resamples for us, so toMono16k no longer has to walk the whole
-  // file in JS (for a long lecture that walk takes seconds). Browsers that
-  // ignore the requested rate fall back to the resample inside toMono16k.
+  // Decode straight to the 16 kHz rate Whisper uses: the browser's native decoder resamples
+  // for us.
   let audioContext;
   try {
     audioContext = new AudioContextClass({ sampleRate: TRANSCRIPTION_SAMPLE_RATE });
@@ -523,8 +478,8 @@ const transcribeFileInSegments = async (file, onProgress, forcedLanguage, signal
     throw new DOMException("Transcription cancelled.", "AbortError");
   }
   let pcm = toMono16k(audioBuffer);
-  // Round 139: Free plan caps a run at its first 2 minutes. Slice the PCM
-  // before segmenting so no audio past the cap is ever sent.
+  // Free plan caps a run at its first 2 minutes. Slice the PCM before segmenting so no audio
+  // past the cap is ever sent.
   if (capSeconds) {
     pcm = pcm.subarray(0, Math.min(pcm.length, capSeconds * TRANSCRIPTION_SAMPLE_RATE));
   }
@@ -535,8 +490,8 @@ const transcribeFileInSegments = async (file, onProgress, forcedLanguage, signal
   const transcripts = new Array(totalSegments).fill("");
   let language = forcedLanguage || "unknown";
   let completedSegments = 0;
-  // Round 139: the backend answers `capped: true` once the Free 2-minute
-  // cap is hit — stop sending further segments after that.
+  // the backend answers `capped: true` once the Free 2-minute cap is hit — stop sending
+  // further segments after that.
   let capped = false;
 
   const transcribeSegment = async (index, languageForSegment) => {
@@ -545,8 +500,8 @@ const transcribeFileInSegments = async (file, onProgress, forcedLanguage, signal
     const wavBlob = encodeWavBlob(segment, TRANSCRIPTION_SAMPLE_RATE);
     const formData = new FormData();
     formData.append("file", wavBlob, `${baseName}-part-${index + 1}.wav`);
-    // Round 139: one run_id per run, so the backend reserves exactly one
-    // transcription per run and tracks the 2-minute cap across segments.
+    // one run_id per run, so the backend reserves exactly one transcription per run and tracks
+    // the 2-minute cap across segments.
     if (runId) {
       formData.append("run_id", runId);
     }
@@ -636,14 +591,8 @@ function BrandMark() {
   );
 }
 
-// ROUND 73: site links menu — the same 5 links on the welcome page
-// (below the feature cards) and at the bottom of the logged-in
-// workspace, so the footers only keep their copyright line.
-// ROUND 74: rich footer — brand column + STUDY TOOLS / EXPLORE / LEGAL
-// columns + bottom credit row, styled after the reference footer the
-// user sent. One shared component for the welcome page and every
-// logged-in view; the AuthPage footer is untouched. Only real
-// destinations are linked — nothing invented.
+// Site links menu — the same 5 links on the welcome page (below the feature cards) and at
+// the bottom of the logged-in workspace.
 const FOOTER_TOOLS = [
   { label: "Lecture Transcribing", detailTitle: "Lecture Transcribing", target: "transcribing-section" },
   { label: "Summaries", detailTitle: "Summaries", mode: "summary" },
@@ -665,10 +614,7 @@ function RichFooter({ loggedIn, onTool, onPricing, onFeatures, onFeedback, onPri
             <span className="rich-footer-status-dot" aria-hidden="true" />
             Live now
           </span>
-          {/* Round 106: social links under the "Live now" pill — GitHub
-              profile only. The email link was removed: his personal email
-              must not show anywhere. Instagram/X/LinkedIn/TikTok need
-              his handles first; never link invented profiles. */}
+          {/* Social links under the "Live now" pill — GitHub profile only. The email link was removed: his personal email must not show anywhere. */}
           <div className="rich-footer-social">
             <a href="https://github.com/m-talha1021" target="_blank" rel="noreferrer" aria-label="Muhammad Talha on GitHub">
               <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12" /></svg>
@@ -772,9 +718,9 @@ const FAQ_ITEMS = [
   ["Can I delete my account and my data?", "Yes. Go to Settings and choose Delete account — it removes your account and your saved study content."],
 ];
 
-// Round 107: testimonials, welcome page ONLY. These three quotes are
-// drafts written by Muse at Muhammad's request — replace them with
-// real words from real users as soon as he has them.
+// testimonials, welcome page ONLY. These three quotes are drafts written by Muse at
+// Muhammad's request — replace them with real words from real users as soon as he has
+// them.
 const TESTIMONIALS = [
   ["I used to spend a whole evening turning one lecture into notes. Now I get a summary and flashcards in a minute and actually revise.", "Ahmed", "MBBS student"],
   ["The quiz mode is what got me through finals. It asks the kind of questions our teachers ask.", "Bilal", "Computer Science student"],
@@ -782,18 +728,7 @@ const TESTIMONIALS = [
   ["The mind maps made revision so easy. One lecture becomes one clear diagram I can go through in five minutes before the paper.", "Usman", "Engineering student"],
 ];
 
-// Round 100: headings in generated text render bold. The backend tells
-// the model to use clear headings but forbids Markdown symbols (#, **),
-// so a heading arrives as a plain short line. A line counts as a heading
-// when it is short, carries no sentence-ending punctuation, is not a
-// bullet, numbered item, or MCQ option ("A) ...", "B. ..."), and more
-// content follows it. Used by the main result view, the shared-result
-// viewer and chat messages so headings look the same everywhere.
-// Round 103: one place that maps a generation mode to its display
-// title. The result header used to fall through to "Quiz" for every
-// mode that wasn't summary/explain/ai-detector, so a Mind Map
-// generation showed "Quiz" in the corner. Every surface that names
-// the result (header, share title, shared PDF metadata) uses this.
+// Headings in generated text render bold.
 function resultTitleForMode(mode) {
   if (mode === "ai-detector") return "Plagiarism Checker";
   if (mode === "summary") return "Summary";
@@ -819,12 +754,8 @@ function isResultHeadingLine(line, hasFollowingContent) {
   return true;
 }
 
-// Round 119: inline Markdown for the on-screen result renderer.
-// AI text is untrusted, so Markdown is parsed into React elements —
-// never dangerouslySetInnerHTML. Handles **bold**, __bold__,
-// *italic*, _italic_ and `code`. An unmatched marker is left as
-// literal text, so a half-arrived token mid-stream just flashes the
-// raw marker briefly instead of breaking the render.
+// Inline Markdown for the on-screen result renderer. AI text is untrusted, so Markdown is
+// parsed into React elements — never dangerouslySetInnerHTML.
 function renderInlineMarkdown(text, keyPrefix) {
   const nodes = [];
   let rest = String(text ?? "");
@@ -901,9 +832,8 @@ function renderInlineMarkdown(text, keyPrefix) {
   return nodes;
 }
 
-// Round 119: strip line-level Markdown the same way the PDF helpers
-// do (cleanPdfMarkdownLine): "# ..." and a whole line wrapped in
-// **...** / __...__ is a heading signal, not literal text.
+// strip line-level Markdown the same way the PDF helpers do (cleanPdfMarkdownLine): "#..."
+// and a whole line wrapped in **...** / __...__ is a heading signal, not literal text.
 function cleanResultLine(line) {
   let text = String(line ?? "").trim();
   let markdownHeading = false;
@@ -953,14 +883,8 @@ function isResultTableSeparatorRow(cells) {
   return cells.every((cell) => /^:?-{2,}:?$/.test(cell));
 }
 
-// Round 119: the on-screen renderer now parses the Markdown the
-// model still emits even though the prompts forbid it, so a freshly
-// generated result no longer shows literal **, `, # or | pipes:
-// whole-line **...** / "# ..." lines become headings, inline
-// **bold** / *italic* / `code` render as elements, consecutive
-// "| a | b |" rows become a real <table>, and "---" becomes <hr />.
-// Plain lines, bullets, numbered items, empty lines and the
-// isResultHeadingLine rule for plain short lines are unchanged.
+// The on-screen renderer now parses the Markdown the model still emits even though the
+// prompts forbid it, so a freshly generated result no longer shows literal **, `.
 function renderResultLines(text) {
   const lines = (text || "").split("\n");
   const out = [];
@@ -1029,17 +953,7 @@ function renderResultLines(text) {
   return out;
 }
 
-// Round 118: PDF sanitization shared by the two html2pdf download
-// paths (history PDF + shared PDF). The downloaded PDF showed black
-// boxes for characters the PDF font cannot render (subscript digits
-// like ₂, the arrow →, the non-breaking hyphen in "Light-dependent")
-// and literal Markdown (** headings, | tables). The same
-// normalization the backend generator applies is applied here:
-// sub/superscripts become real <sub>/<sup> elements, unsafe symbols
-// become ASCII, Markdown markers are stripped, **-wrapped lines
-// become headings, and | rows become a real HTML table. Every
-// paragraph also gets break-inside: avoid so a line is never sliced
-// in half across a page boundary.
+// PDF sanitization shared by the two html2pdf download paths (history PDF + shared PDF).
 const PDF_SUBSCRIPT_DIGITS = {
   "₀": "0", "₁": "1", "₂": "2", "₃": "3", "₄": "4",
   "₅": "5", "₆": "6", "₇": "7", "₈": "8", "₉": "9",
@@ -1182,10 +1096,8 @@ function buildPdfTable(doc, rows) {
   return table;
 }
 
-// Builds the PDF body for one generated result: one <p> per line
-// (headings bold), Markdown tables as real tables, and
-// break-inside: avoid on every block so no line is sliced across
-// a page boundary and no heading is orphaned at a page bottom.
+// Builds the PDF body for one generated result: one <p> per line (headings bold), Markdown
+// tables as real tables.
 function appendPdfBodyLines(body, textContent) {
   const doc = body.ownerDocument;
   const lines = String(textContent || "").split("\n");
@@ -1237,9 +1149,9 @@ function appendPdfBodyLines(body, textContent) {
 
 function WelcomePage({ onLogin, onSignup, onPrivacy, onTerms, onFeedback, onPlans, onAbout, onGuide, theme, onToggleTheme }) {
   const [featureDetail, setFeatureDetail] = useState(null);
-  // Round 167: mobile-only install. The "Install .apk" button is
-  // rendered on phones only (never on desktop), and hidden once the
-  // app is installed (standalone mode) or the install was accepted.
+  // mobile-only install. The "Install.apk" button is rendered on phones only (never on
+  // desktop), and hidden once the app is installed (standalone mode) or the install was
+  // accepted.
   const [installDone, setInstallDone] = useState(false);
   const showInstallButton =
     isMobileDevice() && !isStandalone() && !installDone;
@@ -1261,15 +1173,13 @@ function WelcomePage({ onLogin, onSignup, onPrivacy, onTerms, onFeedback, onPlan
       showToast("To install on iPhone: tap Share, then Add to Home Screen.");
       return;
     }
-    // No install prompt available right now (in-app browser, or the
-    // prompt was already used): point the user at the browser's own
-    // install option instead of downloading anything. The old Drive
-    // APK link is gone from this button on purpose.
+    // No install prompt available right now (in-app browser, or the prompt was already used):
+    // point the user at the browser's own install option instead of downloading.
     showToast("To install: open this site in Chrome, tap the menu (⋮), then Install app.");
   };
-  // Round 99: FAQ accordion — index of the one open question (null = none).
+  // FAQ accordion — index of the one open question (null = none).
   const [openFaq, setOpenFaq] = useState(null);
-  // Round 107: newsletter signup (public — no sign-in needed).
+  // newsletter signup (public — no sign-in needed).
   const [newsletterEmail, setNewsletterEmail] = useState("");
   const [newsletterStatus, setNewsletterStatus] = useState("idle"); // idle | sending | done
   const [newsletterError, setNewsletterError] = useState("");
@@ -1300,11 +1210,8 @@ function WelcomePage({ onLogin, onSignup, onPrivacy, onTerms, onFeedback, onPlan
       setNewsletterError(error?.message || "Could not subscribe. Try again later.");
     }
   };
-  // Round 92: staggered reveal — IntersectionObserver adds .in-view
-  // as welcome sections/cards enter the viewport. The .sf-reveal-on
-  // class gates the hidden initial state in CSS, so content stays
-  // fully visible if JS/IO is unavailable; reduced-motion users skip
-  // the observer and the CSS guard keeps everything visible.
+  // Staggered reveal — IntersectionObserver adds. in-view as welcome sections/cards enter
+  // the viewport.
   useEffect(() => {
     if (
       typeof window === "undefined" ||
@@ -1458,7 +1365,7 @@ function WelcomePage({ onLogin, onSignup, onPrivacy, onTerms, onFeedback, onPlan
           </div>
         </section>
 
-        {/* Round 107: testimonials — welcome page ONLY. */}
+        {/* testimonials — welcome page ONLY. */}
         <section className="lp-section lp-testimonials">
           <h2>What students say</h2>
           <div className="lp-testimonials-grid">
@@ -1484,8 +1391,7 @@ function WelcomePage({ onLogin, onSignup, onPrivacy, onTerms, onFeedback, onPlan
             <details key={question} open={openFaq === index}>
               <summary
                 onClick={(event) => {
-                  // Round 99: one open question at a time — stop the
-                  // native toggle and drive it from state, so opening
+                  // one open question at a time — stop the native toggle and drive it from state, so opening
                   // one closes the rest (tapping the open one closes it).
                   event.preventDefault();
                   setOpenFaq(openFaq === index ? null : index);
@@ -1504,7 +1410,7 @@ function WelcomePage({ onLogin, onSignup, onPrivacy, onTerms, onFeedback, onPlan
           <button type="button" onClick={onSignup}>Create your account</button>
         </section>
 
-        {/* Round 107: newsletter — study tips and StudyQue news, once in a while. */}
+        {/* newsletter — study tips and StudyQue news, once in a while. */}
         <section className="lp-section lp-newsletter">
           <h2>Study tips, once in a while</h2>
           <p>Short, useful study tips and StudyQue news in your inbox. Unsubscribe anytime.</p>
@@ -1558,9 +1464,8 @@ function WelcomePage({ onLogin, onSignup, onPrivacy, onTerms, onFeedback, onPlan
   );
 }
 
-// OTP verification card (Round 229): 6 single-digit boxes + Verify.
-// It mounts fresh each time the OTP step opens, so the boxes start
-// empty and the first box is focused.
+// OTP verification card: 6 single-digit boxes + Verify. It mounts fresh each time the OTP
+// step opens, so the boxes start empty and the first box is focused.
 function OtpVerifyCard({ email, error, info, verifying, verified, resending, resendIn, onVerify, onResend, onBack }) {
   const [digits, setDigits] = useState(["", "", "", "", "", ""]);
   const boxRefs = useRef([]);
@@ -2114,11 +2019,8 @@ function clampQuizCount(value, fallback, min, max) {
 }
 
 
-// ------------------------------------------------------------
-// WELCOME FEATURE DETAILS (Round 72, Task H) — each welcome
-// feature card opens a small modal with a 4–5 line description.
-// Descriptions state only what the app actually does.
-// ------------------------------------------------------------
+// WELCOME FEATURE DETAILS (Task H) — each welcome feature card opens a small modal with a
+// 4–5 line description.
 const FEATURE_DETAILS = [
 {
     icon: "🎙️",
@@ -2528,11 +2430,8 @@ function pickMotivationalQuote(previousQuote = "") {
   return quotes[Math.floor(Math.random() * quotes.length)];
 }
 
-// ========================================================
-// THEME TOGGLE (light / dark mode)
-// Sun icon when the app is dark (tap to go light), moon icon
-// when the app is light (tap to go dark). Inlined SVGs, no emoji.
-// ========================================================
+// THEME TOGGLE (light / dark mode) Sun icon when the app is dark (tap to go light), moon
+// icon when the app is light (tap to go dark).
 
 function ThemeToggle({ theme, onToggle, className = "theme-toggle-button", label }) {
   const isDark = theme === "dark";
@@ -2566,13 +2465,7 @@ function ThemeToggle({ theme, onToggle, className = "theme-toggle-button", label
   );
 }
 
-// ========================================================
-// APP
-// ========================================================
-
-// ROUND 96: counts a numeric stat value up from 0 on mount (700ms
-// ease-out). Non-numbers (e.g. the rank emoji) render as-is, and
-// reduced-motion users get the final value immediately.
+// APP: counts a numeric stat value up from 0 on mount (700ms ease-out). Non-numbers (e.
 function AnimatedNumber({ value }) {
   const [n, setN] = useState(0);
   useEffect(() => {
@@ -2595,26 +2488,8 @@ function AnimatedNumber({ value }) {
   return <>{typeof value === "number" ? n : value}</>;
 }
 
-// ============================================================
-// CLEAN PAGE URLS
-// ============================================================
-// Every public/auth screen lives at its own path so it can be
-// linked, bookmarked, and shared like a real page — the site is
-// not just a single URL anymore. The Vercel SPA rewrite serves
-// index.html for every path and the app renders the matching view.
-//   /            welcome (home)
-//   /login       log-in form
-//   /signup      sign-up form
-//   /about       about page
-//   /pricing     pricing / plans page ("/plans" redirects here)
-//   /privacy     privacy policy
-//   /terms       terms of service
-// "Remember me" saved login (login page only): when the user logs in
-// with Remember me checked, the email and password are saved in this
-// browser (localStorage) so the login form is already filled in on the
-// next visit. Unchecking Remember me at login removes the saved copy.
-// NOTE: the password is stored in plain text in this browser — anyone
-// with access to this browser can read it from localStorage.
+// CLEAN PAGE URLS Every public/auth screen lives at its own path so it can be linked,
+// bookmarked, and shared like a real page.
 const REMEMBERED_LOGIN_KEY = "studyque_remembered_login";
 function readRememberedLogin() {
   try {
@@ -2677,17 +2552,8 @@ function viewFromUrl() {
   }
 }
 
-// Signed-in subpages live at their own URLs too, sharing the public
-// addresses where the page exists for visitors (/pricing, /privacy,
-// /terms, /about, /guide) and adding the app-only ones (/planner, /settings).
-//   /            workspace
-//   /pricing     plans (with the user's current plan)
-//   /planner     study planner
-//   /settings    settings
-//   /privacy     privacy policy (in-app version)
-//   /terms       terms of service (in-app version)
-//   /about       about (in-app version)
-//   /guide       user guide (in-app version)
+// Signed-in subpages live at their own URLs too, sharing the public addresses where the
+// page exists for visitors (/pricing, /privacy, /terms, /about.
 const APP_PATHS = {
   app: "/",
   plans: "/pricing",
@@ -2741,11 +2607,8 @@ function App() {
   const [user, setUser] = useState(null);
   const [motivationalQuote, setMotivationalQuote] = useState("");
   const previousQuoteRef = useRef("");
-  // Which page the URL address shows (welcome, login, signup, about,
-  // pricing, privacy, terms, or the branded 404). Round 100: an
-  // unknown path is a branded 404, not Vercel's bare page — the
-  // vercel.json rewrite serves the app for any path, and the app
-  // shows this view when the path is not a real entry point.
+  // Which page the URL address shows (welcome, login, signup, about, pricing, privacy,
+  // terms, or the branded 404).
   const [authView, setAuthView] = useState(() => viewFromUrl());
   // In-app view for a signed-in user: "app" (workspace) or a subpage,
   // taken from the URL so a link like /planner opens that page.
@@ -2776,10 +2639,7 @@ function App() {
     } catch { /* ignore */ }
   }, []);
 
-  // Browser Back/Forward across the clean page URLs re-renders the
-  // matching view. While signed in, the app lives at "/" and a Back
-  // into a public/auth path pins the URL back to "/" instead of
-  // showing the sign-in form to a signed-in user.
+  // Browser Back/Forward across the clean page URLs re-renders the matching view.
   useEffect(() => {
     const onPopState = () => {
       try {
@@ -2799,10 +2659,8 @@ function App() {
     return () => window.removeEventListener("popstate", onPopState);
   }, [user]);
 
-  // Each page gets its own browser-tab title, meta description and
-  // canonical URL so the pages are real, distinct entries (not just
-  // one single-page view). The description is the snippet text Google
-  // shows under the page title in search results.
+  // Each page gets its own browser-tab title, meta description and canonical URL so the
+  // pages are real, distinct entries (not just one single-page view).
   useEffect(() => {
     const titles = {
       welcome: "StudyQue — Turn Lectures into Summaries, Quizzes & Flashcards",
@@ -2859,12 +2717,8 @@ function App() {
     } catch { /* ignore */ }
   }, [authView]);
 
-  // Keep the address bar in sync with the signed-in subpage, so
-  // /planner, /settings, /pricing … are real pages with Back and
-  // Forward support. Only pushes when the URL does not already
-  // match (the sign-in flow syncs it with replaceState instead).
-  // Logout and account delete set user to null first, so this
-  // never pushes a URL while signed out.
+  // Keep the address bar in sync with the signed-in subpage, so /planner, /settings,
+  // /pricing … are real pages with Back and Forward support.
   useEffect(() => {
     if (!user) return;
     try {
@@ -2874,10 +2728,7 @@ function App() {
       }
     } catch { /* ignore */ }
   }, [appView, user]);
-  // Light / dark mode: saved choice in localStorage ("sf-theme"),
-  // otherwise the OS setting. Applied to <html data-theme> so the
-  // CSS can scope dark overrides; index.html sets the same value
-  // before first paint to avoid a white flash on reload.
+  // Light / dark mode: saved choice in localStorage ("sf-theme"), otherwise the OS setting.
   const [theme, setTheme] = useState(() => {
     try {
       const saved = localStorage.getItem("sf-theme");
@@ -2899,9 +2750,7 @@ function App() {
     setTheme((current) => (current === "dark" ? "light" : "dark"));
   // Plan from users/{uid}.plan; a missing field means "free".
   const [userPlan, setUserPlan] = useState("free");
-  // Daily quota from GET /api/quota (null = not loaded yet). The backend
-  // enforces the limits with Firestore transactions; this is only a
-  // proactive UX layer — a failed quota read never locks the user out.
+  // Daily quota from GET /api/quota (null = not loaded yet).
   const [quota, setQuota] = useState(null);
 
   // Call after every AI action (success or 429) so the lockout UI
@@ -2921,19 +2770,16 @@ function App() {
   // Chat has its own limit (Free 20 questions/day) — the 5/day
   // generation limit never blocks it.
   const chatLocked = quota?.chat?.remaining === 0;
-  // Round 139: transcription is counted per run, not per minute —
-  // Free 1 transcription/day, Pro 150/day (GET /api/quota returns
-  // transcription: { used, limit, remaining }).
+  // transcription is counted per run, not per minute — Free 1 transcription/day, Pro 150/day
+  // (GET /api/quota returns transcription: { used, limit, remaining }).
   const transcriptionLocked = quota?.transcription?.remaining === 0;
   const [showOnboarding, setShowOnboarding] = useState(false);
   const [oralUnsupported, setOralUnsupported] = useState(false);
   const [authLoading, setAuthLoading] = useState(false);
   const [authError, setAuthError] = useState("");
   const [authSuccess, setAuthSuccess] = useState("");
-  // OTP verification step (Round 229): after signup (or an unverified
-  // login) the auth form is replaced by 6 single-digit boxes. otpEmail
-  // is the address the code went to; otpResendIn counts down the
-  // 60-second resend cooldown.
+  // OTP verification step: after signup (or an unverified login) the auth form is replaced
+  // by 6 single-digit boxes.
   const [otpStep, setOtpStep] = useState(false);
   const [otpEmail, setOtpEmail] = useState("");
   const [otpError, setOtpError] = useState("");
@@ -3091,15 +2937,9 @@ function App() {
   const [result, setResult] = useState("");
   const [resultLanguage, setResultLanguage] =
     useState("");
-  // Explicit-save state: generated results are NO LONGER auto-saved to
-  // history. Each mode tracks whether the result currently on screen
-  // has already been saved, so its Save button can flip to "Saved ✓"
-  // and a second click can never write a duplicate entry.
+  // Explicit-save state: generated results are NO LONGER auto-saved to history.
   const [resultSaved, setResultSaved] = useState(false);
-  // Synchronous in-flight guard per mode ("result" | "flashcards" |
-  // "mindmap" | "test"). State updates are async, so a rapid
-  // double-click could pass the `*Saved` check twice before the
-  // re-render — the ref is set before the await and cleared after.
+  // Synchronous in-flight guard per mode ("result" | "flashcards" | "mindmap" | "test").
   const saveBusyRef = useRef({});
   const [sharedPublicData, setSharedPublicData] = useState(null);
   const [sharedPublicError, setSharedPublicError] = useState("");
@@ -3110,11 +2950,8 @@ function App() {
   // Allows the in-flight transcription to be cancelled when the user
   // removes the file with the × button mid-run.
   const transcriptionAbortControllerRef = useRef(null);
-  // Guards the chat submit against a double submit (two rapid Enter
-  // presses / double-clicks before the loading state disables the
-  // button): one user message must reserve exactly one chat question,
-  // and the chatbot's reply — part of the same /api/chat response —
-  // is never counted separately.
+  // Guards the chat submit against a double submit (two rapid Enter presses / double-clicks
+  // before the loading state disables the button): one user message must reserve.
   const chatSubmitInFlightRef = useRef(false);
   const [transcriptionText, setTranscriptionText] = useState("");
   const [transcriptionLanguage, setTranscriptionLanguage] = useState("");
@@ -3149,12 +2986,8 @@ function App() {
   const [testLoading, setTestLoading] = useState(false);
   const [testSaved, setTestSaved] = useState(false);
 
-  // AI Detector (local only, no backend, no quota): the report
-  // for the current document — AI likelihood + verdict + signals.
-  // The report is NEVER auto-saved; see handleSaveAIDetection.
-  // Daily limit (2 checks/day) is counted server-side for signed-in
-  // users (see /api/detector-check); the localStorage counter in
-  // src/plagiarism.js is only the signed-out / offline fallback.
+  // AI Detector (local only, no backend, no quota): the report for the current document — AI
+  // likelihood + verdict + signals.
   const [aiDetectionReport, setAiDetectionReport] = useState(null);
   const [aiDetectionSaved, setAiDetectionSaved] = useState(false);
   const [aiDetectionChecking, setAiDetectionChecking] = useState(false);
@@ -3266,14 +3099,7 @@ function App() {
     };
   }, []);
 
-  // ========================================================
-  // FIREBASE SESSION LISTENER
-  // ========================================================
-
-  // ROUND 94 — the Firebase SDK loads lazily (see firebase.js), so the
-  // session listener waits for it. While it loads, the "Loading StudyQue..."
-  // screen stays up; if the SDK cannot load at all (offline), the welcome
-  // page still renders instead of hanging on the loading screen.
+  // FIREBASE SESSION LISTENER — the Firebase SDK loads lazily (see firebase.
   useEffect(() => {
     let unsubscribe = null;
     let cancelled = false;
@@ -3307,11 +3133,8 @@ function App() {
     };
   }, []);
 
-  // "Remember me": whenever the login form is shown while signed out,
-  // fill in any empty email/password fields from the saved login, so
-  // the details are already there after logout, a Back-button return,
-  // or a deep link to /login. Only empty fields are filled — anything
-  // the user typed is left alone.
+  // "Remember me": whenever the login form is shown while signed out, fill in any empty
+  // email/password fields from the saved login.
   useEffect(() => {
     if (authView !== "login" || user) return;
     const saved = readRememberedLogin();
@@ -3504,13 +3327,8 @@ function App() {
     return () => window.clearInterval(timer);
   }, [testStarted, testFinished, testTimeLeft]);
 
-  // ========================================================
-  // SCROLL LISTENER
-  // ========================================================
-
-  // ROUND 138: the limit toast's "Upgrade your Plan" link (rendered
-  // by ToastHost outside App) asks to open the Plans page via this
-  // event — same destination as the "View Plans" buttons.
+  // SCROLL LISTENER: the limit toast's "Upgrade your Plan" link (rendered by ToastHost
+  // outside App) asks to open the Plans page via this event.
   useEffect(() => {
     const openPlans = () => setAppView("plans");
     window.addEventListener("studyque:view-plans", openPlans);
@@ -3762,16 +3580,8 @@ function App() {
     }
   };
 
-  // ========================================================
-  // FIREBASE AUTHENTICATION HANDLERS
-  // ========================================================
-
-  // Retry a Firestore profile read/write once if it fails with
-  // permission-denied. Right after sign-in the auth token can lag
-  // behind, so the first call can go out before Firestore knows the
-  // user is signed in — even though the rules allow it. A short wait
-  // lets the token settle; if the rules genuinely deny it, the retry
-  // fails the same way and the error is shown.
+  // FIREBASE AUTHENTICATION HANDLERS Retry a Firestore profile read/write once if it fails
+  // with permission-denied.
   const retryProfileOnDenied = async (fn) => {
     try {
       return await fn();
@@ -3784,12 +3594,8 @@ function App() {
     }
   };
 
-  // OTP verification (Round 229) ---------------------------------
-  //
-  // Request a fresh code for the signed-in user and show the result
-  // on the OTP screen. Returns true when a code was sent (or the
-  // account turned out already verified, in which case the user is
-  // taken straight into the app).
+  // OTP verification Request a fresh code for the signed-in user and show the result on the
+  // OTP screen.
   const requestOtpCode = async (email) => {
     setOtpError("");
     try {
@@ -3813,10 +3619,8 @@ function App() {
         setOtpInfo("Email verified successfully!");
         return true;
       }
-      // No "we sent a code" banner: the "Check your email" heading
-      // already says the code went to this address, so the extra
-      // green box is redundant. The success message below still uses
-      // otpInfo when the code is verified.
+      // No "we sent a code" banner: the "Check your email" heading already says the code went to
+      // this address, so the extra green box is redundant.
       setOtpResendIn(60);
       return true;
     } catch (error) {
@@ -3896,10 +3700,8 @@ function App() {
     setAuthLoading(true);
 
     try {
-      // Remember me (login only): local persistence keeps the user
-      // signed in across browser restarts; session persistence ends
-      // the session when the browser/tab closes. Signup always uses
-      // local persistence (no checkbox there).
+      // Remember me (login only): local persistence keeps the user signed in across browser
+      // restarts; session persistence ends the session when the browser/tab closes.
       await fb.setPersistence(
         fb.auth,
         !isSignup && !rememberMe ? fb.browserSessionPersistence : fb.browserLocalPersistence
@@ -3943,10 +3745,8 @@ function App() {
           )
         );
 
-        // Stay signed in: the 6-digit code goes to this email and the
-        // user enters it right here (6 boxes) instead of clicking a
-        // verification link. A send failure does not block the screen;
-        // the user can tap "Resend code" to try again.
+        // Stay signed in: the 6-digit code goes to this email and the user enters it right here (6
+        // boxes) instead of clicking a verification link.
         setOtpEmail(email);
         setOtpStep(true);
         setOtpError("");
@@ -3966,10 +3766,8 @@ function App() {
           password
         );
 
-        // Remember me: save these credentials in this browser so the
-        // login form is already filled in on the next visit; unchecking
-        // Remember me removes the saved copy. Saving is a convenience
-        // only — a storage failure must not block the sign-in.
+        // Remember me: save these credentials in this browser so the login form is already filled
+        // in on the next visit; unchecking Remember me removes the saved copy.
         try {
           if (rememberMe) {
             localStorage.setItem(
@@ -3984,10 +3782,8 @@ function App() {
         }
 
         if (!credential.user.emailVerified) {
-          // Stay signed in so the code can be sent and checked: the
-          // OTP screen replaces the login form until the email is
-          // verified. (Previously this signed the user out with a
-          // "use the link we sent you" error; the link is gone.)
+          // Stay signed in so the code can be sent and checked: the OTP screen replaces the login
+          // form until the email is verified.
           setOtpEmail(credential.user.email || email);
           setOtpStep(true);
           setOtpError("");
@@ -4103,10 +3899,8 @@ function App() {
     } catch { /* ignore */ }
   };
 
-  // Enter the signed-in app at the page the URL asks for (a deep link
-  // to /planner, /settings, /pricing …), or at the workspace "/".
-  // Replaces the current entry so Back does not return to the
-  // sign-in form. Shared-result links keep their URL.
+  // Enter the signed-in app at the page the URL asks for (a deep link to /planner,
+  // /settings, /pricing …), or at the workspace "/".
   const enterApp = () => {
     const next = appViewFromUrl();
     setAppView(next);
@@ -4171,10 +3965,8 @@ function App() {
     setChatMessages([]);
   };
 
-  // Open a public page at its own clean URL (e.g. /privacy) and keep
-  // the URL in sync so the page is a real, shareable entry point.
-  // Going home always resets the URL to "/" (a 404 path must not
-  // survive the trip).
+  // Open a public page at its own clean URL (e. g. /privacy) and keep the URL in sync so the
+  // page is a real, shareable entry point.
   const openPublicPage = (page) => {
     setAuthError("");
     setAuthSuccess("");
@@ -4301,13 +4093,7 @@ function App() {
     }
   };
 
-  // Write one generated result to the signed-in user's private Firestore
-  // subcollection. Keep documents below Firestore's 1 MiB limit.
-  // Returns true only when the document was actually written, so the
-  // explicit Save buttons can flip to "Saved ✓" (and stay clickable for
-  // a retry) based on the real outcome. Called ONLY from the explicit
-  // Save buttons below — except transcription, which still auto-saves
-  // its transcript (material history, out of scope for this change).
+  // Write one generated result to the signed-in user's private Firestore subcollection.
   const getCurrentSourceFileNames = () => {
     if (Array.isArray(files) && files.length) {
       return files.map((selectedFile) => selectedFile.name).filter(Boolean);
@@ -4356,12 +4142,8 @@ function App() {
     }
   };
 
-  // ========================================================
-  // EXPLICIT SAVE — a generated result is stored in history
-  // ONLY when the user taps its Save button. Nothing on any
-  // generation path calls saveGeneratedHistory any more
-  // (except transcription, which is material history).
-  // ========================================================
+  // EXPLICIT SAVE — a generated result is stored in history ONLY when the user taps its Save
+  // button.
 
   const handleSaveResult = async () => {
     if (!result?.trim() || resultSaved || saveBusyRef.current.result) return;
@@ -4457,11 +4239,8 @@ function App() {
     setAiDetectionNotice("");
     setAiDetectionReport(null);
     setAiDetectionSaved(false);
-    // ROUND 79: a fresh check is a new result, not a history-opened one —
-    // without this, opening any saved item left openedFromHistory true and
-    // the Save button stayed hidden for every later check until the result
-    // section was closed (pre-existing since Round 68; same flag the close
-    // button clears in closeOpenedHistoryContent).
+    // A fresh check is a new result, not a history-opened one — without this, opening any
+    // saved item left openedFromHistory true and the Save button stayed hidden for every.
     setOpenedFromHistory(false);
     setResult("");
     setResultSaved(false);
@@ -4470,10 +4249,7 @@ function App() {
       setTimeout(() => document.getElementById("result-section")?.scrollIntoView({ behavior: "smooth", block: "start" }), 100);
       return;
     }
-    // Daily limit: 2 Plagiarism Checker checks per day. Signed-in users
-    // count on the server (server clock — changing the device clock
-    // cannot reset it); signed-out users, or a failed server call, fall
-    // back to the localStorage counter.
+    // Daily limit: 2 Plagiarism Checker checks per day.
     let serverRemaining = null;
     if (user?.uid) {
       try {
@@ -4628,9 +4404,8 @@ function App() {
       const body = document.createElement("div");
       body.dir = /[\u0600-\u06ff]/.test(textContent) ? "auto" : "ltr";
       body.style.cssText = "font-size: 12px; line-height: 1.7; overflow-wrap: anywhere;";
-      // Round 101/118: headings bold in the PDF too, Markdown
-      // cleaned, tables rendered, and no line sliced at a page
-      // break (appendPdfBodyLines).
+      // /118: headings bold in the PDF too, Markdown cleaned, tables rendered, and no line
+      // sliced at a page break (appendPdfBodyLines).
       appendPdfBodyLines(body, textContent);
       wrapper.appendChild(body);
 
@@ -4752,15 +4527,7 @@ function App() {
     }, 100);
   };
 
-  // ========================================================
-  // PROCESS MULTIPLE FILES
-  // ========================================================
-
-  // Compress large camera/photos in the browser before uploading. This reduces
-  // upload time and OCR latency; if the browser cannot decode the format, keep
-  // the original file and let the backend handle it. Camera photos are
-  // several MB at 4000px — 1600px is plenty for the model to read a page,
-  // and the smaller file uploads far faster on mobile data.
+  // PROCESS MULTIPLE FILES Compress large camera/photos in the browser before uploading.
   const compressStudyImage = async (file) => {
     if (!file || !file.type?.startsWith("image/") || file.size < 0.8 * 1024 * 1024) return file;
     if (!("createImageBitmap" in window)) return file;
@@ -4919,10 +4686,8 @@ function App() {
       setProcessedMaterialText(combinedMaterialText);
       setMaterialReady(true);
 
-      // Uploading is free, but generation is not: when the daily limit
-      // is already reached, warn immediately with the same toast a 429
-      // shows, instead of letting the user discover the locked
-      // Generate button only after the file is ready.
+      // Uploading is free, but generation is not: when the daily limit is already reached, warn
+      // immediately with the same toast a 429 shows.
       if (generationLocked) {
         showToast("You've reached today's Free plan limit. Upgrade your Plan");
       }
@@ -5167,12 +4932,8 @@ function App() {
     acceptTranscriptionFile(droppedFile);
   };
 
-  // ========================================================
-  // LECTURE TRANSCRIPTION
-  // ========================================================
-
-  // Shared by the file picker and drag and drop: same validation, same
-  // errors, same 100MB limit. Returns true when the file was accepted.
+  // LECTURE TRANSCRIPTION Shared by the file picker and drag and drop: same validation, same
+  // errors, same 100MB limit.
   const acceptTranscriptionFile = (selectedFile) => {
     if (!/\.(mp3|mp4|mpeg|mpga|m4a|wav|webm|ogg|flac)$/i.test(selectedFile.name)) {
       setTranscriptionFile(null);
@@ -5201,9 +4962,8 @@ function App() {
     event.target.value = "";
   };
 
-  // × on the selected transcription file. While a transcription is
-  // running this cancels the in-flight request(s) and clears the file;
-  // when idle it just removes the file. Cancelling never shows an error.
+  // × on the selected transcription file. While a transcription is running this cancels the
+  // in-flight request(s) and clears the file; when idle it just removes the file.
   const removeTranscriptionFile = () => {
     if (transcriptionLoading) {
       transcriptionAbortControllerRef.current?.abort();
@@ -5240,17 +5000,15 @@ function App() {
           ? transcriptionSourceLanguage
           : "";
 
-      // Round 139: one run_id per run, so the backend reserves exactly one
-      // transcription per run and tracks the 2-minute cap across segments.
+      // one run_id per run, so the backend reserves exactly one transcription per run and tracks
+      // the 2-minute cap across segments.
       const runId =
         typeof crypto !== "undefined" && crypto.randomUUID
           ? crypto.randomUUID()
           : `run-${Date.now()}-${Math.random().toString(36).slice(2)}`;
 
-      // Round 139: Free plan allows 1 transcription a day of at most
-      // 2 minutes. If the recording is longer, transcribe only its first
-      // 2 minutes via the segmented path. Unknown plan (quota not loaded)
-      // is never capped client-side — the backend enforces.
+      // Free plan allows 1 transcription a day of at most 2 minutes. If the recording is longer,
+      // transcribe only its first 2 minutes via the segmented path.
       let capSeconds = 0;
       if (quota?.plan === "free") {
         try {
@@ -5278,11 +5036,8 @@ function App() {
           signal: transcriptionController.signal,
         });
       } else {
-        // Files over 4 MB: decode in the browser and upload small WAV
-        // segments that stay under Vercel's 4.5 MB request-body limit.
-        // This allows recordings up to 100 MB without sending the original
-        // large file as one request. Free recordings over 2 minutes also
-        // take this path (capSeconds 120) even when small.
+        // Files over 4 MB: decode in the browser and upload small WAV segments that stay under
+        // Vercel's 4.
         data = await transcribeFileInSegments(transcriptionFile, (part, total) => {
           setTranscriptionProgress(`Transcribing part ${part} of ${total}…`);
         }, forcedLanguage, transcriptionController.signal, runId, capSeconds || undefined);
@@ -5291,10 +5046,8 @@ function App() {
       setTranscriptionText(data.transcript || "");
       setTranscriptionLanguage(data.language || "unknown");
       if (data.capped) {
-        // Round 139: capped run — show the partial text exactly like a
-        // normal success, with the cap as the notice. No limit toast:
-        // this notice plus the locked line under the button (after
-        // refreshQuota below) are the limit message.
+        // Capped run — show the partial text exactly like a normal success, with the cap as the
+        // notice.
         setTranscriptionNotice("Only the first 2 minutes were transcribed — Free plan allows 1 transcription a day (up to 2 minutes each).");
       } else {
         setTranscriptionNotice("Transcription completed.");
@@ -5381,10 +5134,8 @@ function App() {
     setChatQuestion("");
     stopSpeech();
 
-    // Pasted text needs no server analysis: generation endpoints already
-    // chunk, language-detect and retrieve from materialText. Keeping this
-    // local makes it instant and avoids spending an AI quota call before
-    // the actual generation.
+    // Pasted text needs no server analysis: generation endpoints already chunk,
+    // language-detect and retrieve from materialText.
     setProcessedMaterialText(pastedText.slice(0, 120000));
     setMaterialReady(true);
     setProcessing(false);
@@ -5503,14 +5254,7 @@ function App() {
     }
   };
 
-  // ========================================================
-  // MIND MAP
-  // ========================================================
-
-  // Download the mind map as a PNG. The map is exported fully
-  // expanded (every branch open) at 2x scale, whatever is collapsed
-  // on screen — the export lives in MindMap.jsx and leaves the
-  // visible map exactly as it was.
+  // MIND MAP Download the mind map as a PNG.
   const handleDownloadMindmapPng = async () => {
     if (mindmapDownloading || !mindmapDownloadRef.current) return;
     setMindmapDownloading(true);
@@ -5991,11 +5735,7 @@ function App() {
   // ========================================================
 
   const handleGenerate = async (quizCounts) => {
-    // Only a real { mcqCount, shortCount } object counts as supplied
-    // counts. React passes the click event when a handler is wired as
-    // onClick={handleGenerate}, and that truthy event used to skip the
-    // quiz question-count picker entirely (the modal never opened and
-    // the quiz generated straight away with default counts).
+    // Only a real { mcqCount, shortCount } object counts as supplied counts.
     const counts =
       quizCounts &&
         typeof quizCounts.mcqCount === "number" &&
@@ -6104,12 +5844,8 @@ function App() {
         return;
       }
 
-      // Generate result — stream tokens progressively so the answer
-      // appears as it is written instead of after the whole call.
-      // If the stream cannot start, fall back to the non-streaming
-      // endpoint. A stream that already delivered tokens never falls
-      // back — retrying it would spend a second quota unit for the
-      // same generation.
+      // Generate result — stream tokens progressively so the answer appears as it is written
+      // instead of after the whole call.
       const generateBody = JSON.stringify({
         mode: mode,
         materialText: processedMaterialText || (text.trim() ? text.trim() : ""),
@@ -6358,15 +6094,8 @@ function App() {
     }
   };
 
-  // ========================================================
-  // DOWNLOAD SHARED RESULT AS PDF (no sign-in required)
-  // ========================================================
-  // Shared links are public: anyone with the link can open the result,
-  // so downloading it must NOT call the protected backend generate-pdf
-  // endpoint (that answers 401 without a token). This builds the PDF
-  // client-side with html2pdf.js from the result already on the page —
-  // zero network calls, zero auth. The brand header uses the embedded
-  // PNG logo (see src/logoPng.js) because html2canvas mangles SVG <img>.
+  // DOWNLOAD SHARED RESULT AS PDF (no sign-in required) Shared links are public: anyone with
+  // the link can open the result.
 
   const handleDownloadSharedPDF = async () => {
     if (!result) {
@@ -6409,9 +6138,8 @@ function App() {
       const body = document.createElement("div");
       body.dir = /[\u0600-\u06ff]/.test(result) ? "auto" : "ltr";
       body.style.cssText = "font-size: 12px; line-height: 1.7; overflow-wrap: anywhere;";
-      // Round 101/118: headings bold in the PDF too, Markdown
-      // cleaned, tables rendered, and no line sliced at a page
-      // break (appendPdfBodyLines).
+      // /118: headings bold in the PDF too, Markdown cleaned, tables rendered, and no line
+      // sliced at a page break (appendPdfBodyLines).
       appendPdfBodyLines(body, result);
       wrapper.appendChild(body);
 
@@ -6889,9 +6617,8 @@ function App() {
       );
     }
 
-    // Round 100: branded 404 for unknown paths (reached via the
-    // vercel.json SPA rewrite). Inline styles keep it independent of
-    // the stylesheet so it renders even if CSS fails to load.
+    // branded 404 for unknown paths (reached via the vercel.json SPA rewrite). Inline styles
+    // keep it independent of the stylesheet so it renders even if CSS fails to load.
     if (authView === "notfound") {
       return (
         <div className="auth-shell">
@@ -7262,9 +6989,8 @@ function App() {
     }
   };
 
-  // ROUND 74: rich-footer navigation — always return to the main
-  // workspace first, then switch mode / open history / scroll, so the
-  // footer links work from sub-view pages too.
+  // rich-footer navigation — always return to the main workspace first, then switch mode /
+  // open history / scroll, so the footer links work from sub-view pages too.
   const goToFooterMode = (mode) => {
     setAppView("app");
     setMode(mode);
@@ -7299,11 +7025,8 @@ function App() {
     goToFooterMode(tool.mode);
   };
 
-  // ========================================================
-  // PHASE 2 SUB-VIEWS (logged-in): Plans / Settings / legal
-  // ========================================================
-  // Rendered instead of the workspace, with a simple header.
-  // The main workspace below is untouched.
+  // PHASE 2 SUB-VIEWS (logged-in): Plans / Settings / legal Rendered instead of the
+  // workspace, with a simple header.
 
   if (appView !== "app") {
     const goBackToApp = () => {
@@ -7402,11 +7125,7 @@ function App() {
   return (
     <div className="app">
 
-      {/* ==================================================
-          LOGGED-IN NAVBAR
-          Desktop: logo + navigation + account
-          Mobile: logo + hamburger menu
-      ================================================== */}
+      {/* LOGGED-IN NAVBAR Desktop: logo + navigation + account Mobile: logo + hamburger menu. */}
 
       <header ref={appNavbarRef} className="app-navbar">
         <a
@@ -8674,8 +8393,7 @@ function App() {
                         : `✨ Generate ${mode}`}
           </button>
 
-          {/* The remaining-count line lives only under "What would
-              you like to do?" above (Round 130) — not here. */}
+          {/* The remaining-count line lives only under "What would you like to do?" above — not here. */}
 
           {mode === "ai-detector" && (
             <p className="ai-detector-limit">
@@ -9072,13 +8790,7 @@ function App() {
               </div>
             )}
 
-            {/* Round 135: the Transcribe button is never disabled for
-                having no file yet — it stays enabled from the start and
-                only locks when the day's transcription is used up
-                (Round 139: Free 1 transcription/day, Pro 150/day —
-                transcriptionLocked) or a run is in progress.
-                Clicking it with no file shows "Please choose an audio
-                or video file first" (handled in transcribeLecture). */}
+            {/* Transcribe stays enabled with no file; it locks only when the day's transcription is used up or a run is in progress. */}
             <button type="button" className="transcription-submit-button" onClick={transcribeLecture} disabled={transcriptionLoading || transcriptionLocked}>
               {transcriptionLoading ? "Transcribing..." : "Transcribe"}
             </button>
@@ -9133,10 +8845,7 @@ function App() {
 
       </main>
 
-      {/* ==================================================
-          GENERATED STUDY SECTIONS
-          Keep generated UI aligned with the main app width.
-      ================================================== */}
+      {/* GENERATED STUDY SECTIONS Keep generated UI aligned with the main app width. */}
 
       <div className="generated-study-sections">
 

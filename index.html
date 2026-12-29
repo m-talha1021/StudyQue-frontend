@@ -6,9 +6,7 @@
     <link rel="shortcut icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="icon" type="image/png" sizes="512x512" href="/apple-touch-icon.png" />
     <link rel="preload" href="/fonts/plus-jakarta-sans.woff2" as="font" type="font/woff2" crossorigin />
-    <!-- Warm the connections the app needs first: backend generation and
-         Firebase auth/Firestore. This removes DNS/TLS setup from the first
-         signed-in action without downloading anything extra. -->
+    <!-- Warm the connections the app needs first: backend generation and Firebase auth/Firestore. -->
     <link rel="preconnect" href="https://studyque-backend.vercel.app" crossorigin />
     <link rel="preconnect" href="https://firestore.googleapis.com" crossorigin />
     <link rel="preconnect" href="https://identitytoolkit.googleapis.com" crossorigin />
@@ -67,9 +65,7 @@
       }
     </script>
 
-    <!-- Structured data: WebSite — helps search engines understand
-         StudyQue as a site, so it can show the site name and its
-         pages in search results (Round 225). -->
+    <!-- Structured data: WebSite — helps search engines understand StudyQue as a site, so it can show the site name and its pages in search results. -->
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
@@ -82,8 +78,7 @@
       }
     </script>
 
-    <!-- Structured data: FAQ — must match the visible FAQ on the welcome
-         page word for word (Round 105). -->
+    <!-- Structured data: FAQ — must match the visible FAQ on the welcome page word for word. -->
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
@@ -133,12 +128,7 @@
       }
     </script>
 
-    <!-- Theme: set data-theme before first paint so a saved dark mode
-         never flashes white on reload. Mirrors the "sf-theme" key
-         used by the App (localStorage). No saved choice (first visit):
-         follow the device setting (prefers-color-scheme), so a
-         dark-mode device opens in dark mode and a light-mode device
-         opens in light mode. A saved choice always wins. -->
+    <!-- Theme: set data-theme before first paint so a saved dark mode never flashes white on reload. -->
     <script>
       (function () {
         try {
@@ -156,12 +146,7 @@
       })();
     </script>
 
-    <!-- Boot loading screen (Round 190): shows the StudyQue loading screen
-         from the very first paint, inside #root, so a refresh never shows
-         an extra blank gray screen before React mounts. React replaces
-         this with the app (which shows the same loading screen while
-         Firebase auth resolves). Background matches the theme so there is
-         no gray flash in either mode. -->
+    <!-- Boot loading screen: shows the StudyQue loading screen from the very first paint, inside #root. -->
     <style>
       .boot-loading {
         position: fixed;

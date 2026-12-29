@@ -7,13 +7,7 @@ export default defineConfig({
   build: {
     rollupOptions: {
       output: {
-        // Round 228 (pre-render): the entry JS/CSS use STABLE filenames
-        // (assets/app.js, assets/app.css) so the prerendered HTML files
-        // can reference them across builds. Only the entry is stable —
-        // lazy chunks stay content-hashed and immutable, and the entry
-        // is rebuilt every deploy so its chunk references are current.
-        // vercel.json serves these two files with max-age=0 (never
-        // immutable), and the service worker never caches them.
+        // (pre-render): the entry JS/CSS use STABLE filenames (assets/app. js, assets/app.
         entryFileNames: 'assets/app.js',
         chunkFileNames: 'assets/[name]-[hash].js',
         assetFileNames: (assetInfo) => {

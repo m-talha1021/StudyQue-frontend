@@ -2,9 +2,7 @@
     <meta charset="UTF-8">
     <link rel="icon" type="image/svg+xml" href="/favicon.svg">
     <link rel="preload" href="/fonts/plus-jakarta-sans.woff2" as="font" type="font/woff2" crossorigin="">
-    <!-- Warm the connections the app needs first: backend generation and
-         Firebase auth/Firestore. This removes DNS/TLS setup from the first
-         signed-in action without downloading anything extra. -->
+    <!-- Warm the connections the app needs first: backend generation and Firebase auth/Firestore. -->
     <link rel="preconnect" href="https://studyque-backend.vercel.app" crossorigin="">
     <link rel="preconnect" href="https://firestore.googleapis.com" crossorigin="">
     <link rel="preconnect" href="https://identitytoolkit.googleapis.com" crossorigin="">
@@ -53,9 +51,7 @@
       }
     </script>
 
-    <!-- Structured data: WebSite — helps search engines understand
-         StudyQue as a site, so it can show the site name and its
-         pages in search results (Round 225). -->
+    <!-- Structured data: WebSite — helps search engines understand StudyQue as a site, so it can show the site name and its pages in search results. -->
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
@@ -66,12 +62,7 @@
       }
     </script>
 
-    <!-- Theme: set data-theme before first paint so a saved dark mode
-         never flashes white on reload. Mirrors the "sf-theme" key
-         used by the App (localStorage). No saved choice (first visit):
-         follow the device setting (prefers-color-scheme), so a
-         dark-mode device opens in dark mode and a light-mode device
-         opens in light mode. A saved choice always wins. -->
+    <!-- Theme: set data-theme before first paint so a saved dark mode never flashes white on reload. -->
     <script>
       (function () {
         try {
@@ -89,12 +80,7 @@
       })();
     </script>
 
-    <!-- Boot loading screen (Round 190): shows the StudyQue loading screen
-         from the very first paint, inside #root, so a refresh never shows
-         an extra blank gray screen before React mounts. React replaces
-         this with the app (which shows the same loading screen while
-         Firebase auth resolves). Background matches the theme so there is
-         no gray flash in either mode. -->
+    <!-- Boot loading screen: shows the StudyQue loading screen from the very first paint, inside #root. -->
     <style>.boot-loading{z-index:99999;flex-direction:column;justify-content:center;align-items:center;gap:16px;font-family:Inter,ui-sans-serif,system-ui,sans-serif;font-weight:700;display:flex;position:fixed;inset:0}html[data-theme=dark] .boot-loading{color:#e2e8f0;background:#000}html:not([data-theme=dark]) .boot-loading{color:#0f172a;background:#faf9f6}.boot-loading img{object-fit:contain;width:120px;max-width:30vw;height:120px;max-height:30vw;display:block}</style>
     <script type="module" crossorigin="" src="/assets/app.js"></script>
     <link rel="modulepreload" crossorigin="" href="/assets/rolldown-runtime-BCiCTKAo.js">

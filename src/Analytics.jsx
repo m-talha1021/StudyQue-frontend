@@ -1,24 +1,4 @@
-// ========================================================
-// STUDYFLOW AI — DASHBOARD ANALYTICS
-// ========================================================
-// Analytics section rendered inside the Dashboard (App.jsx).
-// Presentational only: it takes the data the Dashboard already
-// loaded (dashboardStats + the three history lists) as props
-// and computes everything client-side — no new queries, no new
-// collections, no writes, no AI calls.
-//   users/{uid} counters: totalMaterials, studySessions,
-//     completedQuizzes, totalQuizScore, flashcardsCreated
-//     (average quiz score = totalQuizScore / completedQuizzes)
-//   users/{uid}/materialHistory: { fileNames[], createdAt }
-//   users/{uid}/flashcardHistory: { cards[], fileNames[], createdAt }
-//   users/{uid}/generatedHistory: { title, type, kind, content,
-//     sourceFiles[], language, mode, createdAt }
-// All createdAt values are Date.now() milliseconds.
-// NOTE: quiz/test results are stored only as an aggregate
-// percentage in the user doc — no per-question correctness and
-// no per-topic data exists anywhere, so there is deliberately
-// NO weak-topics card here (it would have to be invented).
-// ========================================================
+// StudyQue — DASHBOARD ANALYTICS Analytics section rendered inside the Dashboard (App.
 
 import { useMemo } from "react";
 
@@ -99,10 +79,8 @@ export function weeklyBuckets(items, today = new Date()) {
   return buckets;
 }
 
-// Current streak: consecutive active days ending today — or
-// yesterday, so the streak is not lost just because the user
-// has not studied yet today. Best streak: the longest run
-// anywhere in the history.
+// Current streak: consecutive active days ending today — or yesterday, so the streak is
+// not lost just because the user has not studied yet today.
 export function computeStreaks(activeDays, today = new Date()) {
   const days = activeDays instanceof Set ? activeDays : new Set();
   if (days.size === 0) return { current: 0, best: 0 };

@@ -1,18 +1,11 @@
-// ========================================================
-// STUDYFLOW AI — PHASE 2 VIEWS
-// ========================================================
-// Plans / upgrade UI (free-only, Pro is "coming soon" — no
-// Stripe.js, no checkout call), legal pages, Settings page
-// (profile, plan, account deletion), and first-run onboarding
-// with a built-in sample lecture. All views are state-based,
-// like the rest of the app (no router).
-// ========================================================
+// StudyQue — PHASE 2 VIEWS Plans / upgrade UI (free-only, Pro is "coming soon" — no
+// Stripe.
 
 import { useEffect, useState } from "react";
 import { getFirebase } from "./firebase";
 import { getPlanId } from "./planUtils.js";
 
-// Same backend base as App.jsx (newsletter sending, Round 110).
+// Same backend base as App.jsx (newsletter sending,).
 const API_BASE_URL =
   (import.meta.env?.VITE_API_BASE_URL ||
     "https://studyque-backend.vercel.app").replace(/\/+$/, "");
@@ -23,16 +16,8 @@ async function newsletterAuthHeaders() {
   return { "Content-Type": "application/json", Authorization: `Bearer ${token}` };
 }
 
-// --------------------------------------------------------
-// PLANS
-// --------------------------------------------------------
-// Free quotas match the Phase 1 backend caps. Pro is fixed at 150 AI
-// calls and 100 transcriptions per day. Chat has its own
-// counter: 20 questions/day on Free, 150/day on Pro. Study plans:
-// 1 created a day on Free, unlimited on Pro (POST /api/plan-check).
-// The backend reads a `plan` field on users/{uid}; a missing
-// field means "free". Pro is NOT for sale yet — the upgrade
-// button is disabled and labelled "coming soon".
+// PLANS Free quotas match the Phase 1 backend caps. Pro is fixed at 150 AI calls and 100
+// transcriptions per day.
 
 export const PLANS = {
   free: {
@@ -413,8 +398,8 @@ export function SettingsPage({ user, currentPlan, onBack, onViewPlans, onSignOut
     (provider) => provider?.providerId === "google.com"
   );
 
-  // Round 110: newsletter sending (owner only — the backend enforces
-  // this too; hiding the section just keeps Settings tidy for others).
+  // newsletter sending (owner only — the backend enforces this too; hiding the section just
+  // keeps Settings tidy for others).
   const isOwner = (user?.email || "").trim().toLowerCase() === "0562talha@gmail.com";
   const [nlSubject, setNlSubject] = useState("");
   const [nlBody, setNlBody] = useState("");
@@ -690,12 +675,7 @@ export function SettingsPage({ user, currentPlan, onBack, onViewPlans, onSignOut
   );
 }
 
-// --------------------------------------------------------
-// ABOUT PAGE (Round 107)
-// Public /about page: what StudyQue is, who built it,
-// and how to reach us. No testimonials here — those live only on
-// the welcome page.
-// --------------------------------------------------------
+// ABOUT PAGE Public /about page: what StudyQue is, who built it, and how to reach us.
 export function AboutPage({ onBack }) {
   return (
     <SubPageShell title="About StudyQue" subtitle="Built by a student, for students." onBack={onBack}>

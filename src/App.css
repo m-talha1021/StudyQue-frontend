@@ -742,8 +742,7 @@ textarea::placeholder {
 
 }
 
-/* Round 119: headings and Markdown tables rendered on screen by
-   renderResultLines — a real table, not raw | pipes. */
+/* headings and Markdown tables rendered on screen by renderResultLines — a real table, not raw | pipes. */
 
 .result-content p.result-heading,
 .message-content p.result-heading {
@@ -1588,9 +1587,7 @@ footer h3 {
 
 .public-navbar,
 .app-navbar {
-  /* ROUND 83: navbar a little taller — base 82px -> 90px. This sets the
-     signed-out navbar's desktop height; the logged-in navbar is floored
-     by its own later rule (~2483). */
+  /* navbar a little taller — base 82px -> 90px. This sets the signed-out navbar's desktop height; the logged-in navbar is floored by its own later rule (~2483). */
   min-height: 90px;
   padding: 0 clamp(20px, 5vw, 72px);
   box-sizing: border-box;
@@ -1673,9 +1670,7 @@ footer h3 {
 .app-nav-links button:hover {
   color: #fff;
   background: rgba(255, 255, 255, 0.06);
-  /* ROUND 41: no translateY on hover — lifting the button moves it out
-     from under a cursor parked at its bottom edge, so :hover toggles
-     in a loop and the button flickers. */
+  /* no translateY on hover — lifting the button moves it out from under a cursor parked at its bottom edge, so:hover toggles in a loop and the button flickers. */
 }
 
 .nav-signup-button,
@@ -1690,7 +1685,7 @@ footer h3 {
 
 .nav-signup-button:hover,
 .logout-button:hover {
-  /* ROUND 41: no translateY on hover (see note above). */
+  /* no translateY on hover (see note above). */
   box-shadow: 0 13px 30px rgba(139, 69, 232, 0.38);
 }
 
@@ -2197,7 +2192,7 @@ footer h3 {
   box-shadow:
     0 8px 24px rgba(124, 58, 237, 0.24),
     inset 0 1px 0 rgba(255,255,255,0.12);
-  /* ROUND 41: no translateY on hover (see note above). */
+  /* no translateY on hover (see note above). */
 }
 
 /* Username + logout */
@@ -2249,7 +2244,7 @@ footer h3 {
 }
 
 .navbar-menu-button:hover {
-  /* ROUND 41: no translateY on hover (see note above). */
+  /* no translateY on hover (see note above). */
   box-shadow: 0 12px 28px rgba(192, 38, 114, 0.24);
 }
 
@@ -2332,7 +2327,7 @@ footer h3 {
 
   /* Public welcome/auth navbar */
   .public-navbar {
-    /* ROUND 83: 64px -> 70px (+6px on mobile). */
+    /* 64px -> 70px (+6px on mobile). */
     min-height: 70px;
     padding: 0 15px;
     gap: 10px;
@@ -2375,10 +2370,7 @@ footer h3 {
 }
 
 
-/* ============================================================
-   STUDYFLOW NAVBAR - MOBILE HAMBURGER OVERRIDES
-   Not sticky: normal document flow is preserved.
-============================================================ */
+/* STUDYQUE NAVBAR - MOBILE HAMBURGER OVERRIDES Not sticky: normal document flow is preserved. */
 .app-navbar {
   box-sizing: border-box;
   z-index: 1000;
@@ -2486,11 +2478,7 @@ footer h3 {
 }
 
 
-/* ============================================================
-   FINAL LAYOUT SAFETY OVERRIDES
-   These rules intentionally come last so older navbar styles
-   cannot conflict with the logged-in navigation.
-============================================================ */
+/* FINAL LAYOUT SAFETY OVERRIDES These rules intentionally come last so older navbar styles cannot conflict with the logged-in navigation. */
 
 *,
 *::before,
@@ -2507,9 +2495,7 @@ html {
   position: sticky;
   top: 0;
   width: 100%;
-  /* ROUND 83: taller navbar — the rendered height was 87px, content-driven
-     by the 66px Convert toggle + 20px vertical padding, so the floor must
-     clear 87px to show: 74px -> 95px gives a visible +8px (87px -> 95px). */
+  /* Taller navbar — the rendered height was 87px, content-driven by the 66px Convert toggle + 20px vertical padding. */
   min-height: 95px;
   padding: 10px clamp(14px, 4vw, 56px);
   display: flex;
@@ -2625,7 +2611,7 @@ html {
 
 @media (max-width: 900px) {
   .app-navbar {
-    /* ROUND 83: 68px -> 74px (+6px on mobile). */
+    /* 68px -> 74px (+6px on mobile). */
     min-height: 74px;
     padding: 8px 14px;
   }
@@ -2727,7 +2713,7 @@ html {
 
 @media (max-width: 520px) {
   .app-navbar {
-    /* ROUND 83: 62px -> 68px (+6px on small phones). */
+    /* 62px -> 68px (+6px on small phones). */
     min-height: 68px;
     padding: 7px 11px;
   }
@@ -2792,11 +2778,7 @@ html {
 }
 
 
-/* ============================================================
-   FINAL LAYOUT STABILITY OVERRIDES
-   Keep the original StudyQue UI width and spacing unchanged
-   when generated results, flashcards, or tests appear.
-============================================================ */
+/* FINAL LAYOUT STABILITY OVERRIDES Keep the original StudyQue UI width and spacing unchanged when generated results, flashcards, or tests appear. */
 
 /* Reserve scrollbar space so the whole page does not shift
    horizontally when generated content makes the page taller. */
@@ -4231,10 +4213,7 @@ a:active {
   }
 }
 
-/* ============================================================
-   GAMES PANEL
-   Games stay hidden until the Games navbar button is clicked.
-============================================================ */
+/* GAMES PANEL Games stay hidden until the Games navbar button is clicked. */
 
 .games-overlay {
   position: fixed;
@@ -5209,13 +5188,7 @@ a:active {
   }
 }
 
-/* ============================================================
-   FINAL DASHBOARD OVERRIDES
-   - Welcome text has no background box on desktop/mobile
-   - Dashboard panel is wide and centered on desktop
-   - Dashboard keeps 3 cards per row on desktop
-   - Dashboard keeps 2 cards per row on mobile
-============================================================ */
+/* FINAL DASHBOARD OVERRIDES - Welcome text has no background box on desktop/mobile - Dashboard panel is wide and centered on desktop - Dashboard keeps 3 cards per row on. */
 
 .dashboard-welcome {
   width: 100% !important;
@@ -5902,7 +5875,7 @@ select:focus-visible {
   color:
     #FFFFFF;
 
-  /* ROUND 41: no translateY on hover (see note above). */
+  /* no translateY on hover (see note above). */
 
   box-shadow:
     0 8px 22px rgba(37, 99, 235, 0.12);
@@ -5955,7 +5928,7 @@ select:focus-visible {
       #0EA5E9
     );
 
-  /* ROUND 41: no translateY on hover (see note above). */
+  /* no translateY on hover (see note above). */
 
   box-shadow:
     0 12px 30px rgba(37, 99, 235, 0.35);
@@ -6478,10 +6451,7 @@ html body footer, html body .footer{
 }
 
 
-/* ============================================================
-   FINAL BACKGROUND OVERRIDE
-   KEEP ALL PREVIOUS CSS — THIS GOES AT THE VERY END
-   ============================================================ */
+/* FINAL BACKGROUND OVERRIDE KEEP ALL PREVIOUS CSS — THIS GOES AT THE VERY END. */
 
 html,
 body,
@@ -8302,10 +8272,7 @@ footer p {
     border: 1px solid #113d73;
 }
 
-/* ============================================================
-   StudyQue — FULL UI REDESIGN LAYER (2026-11-24)
-   ------------------------------------------------------------
-   ============================================================ */
+/* StudyQue — FULL UI REDESIGN LAYER. */
 
 /* ---------- 1. DESIGN TOKENS ---------- */
 :root {
@@ -8857,9 +8824,7 @@ body {
   color: var(--sf-ink);
 }
 
-/* ROUND 81: the gray band behind the "OR" divider is gone — the row itself
-   is transparent; the 1px lines carry the border color instead, so the
-   divider still reads as line — OR — line. */
+/* the gray band behind the "OR" divider is gone — the row itself is transparent; the 1px lines carry the border color instead, so the divider still reads as line — OR — line. */
 .divider {
   background: transparent;
 }
@@ -9157,10 +9122,7 @@ body {
   color: var(--sf-ink);
   overflow: hidden;
 }
-/* ROUND 72 Task L — same root cause as .feature-modal: the feedback
-   box is a <section>, so "#root section { background: transparent
-   !important }" forced it transparent in both themes. --sf-surface
-   is theme-aware (#fff light / #1e293b dark), so one rule covers both. */
+/* Task L — same root cause as. feature-modal: the feedback box is a <section>, so "#root section { background: transparent ! */
 #root .feedback-modal {
   background: var(--sf-surface) !important;
 }
@@ -9527,10 +9489,7 @@ footer p { color: var(--sf-muted); }
   }
 }
 
-/* ============================================================
-   TEXT COLOR FIX LAYER (2026-11-24) — readability pass
-   ------------------------------------------------------------
-   ============================================================ */
+/* TEXT COLOR FIX LAYER — readability pass. */
 
 /* ---------- Stronger gray text tokens (contrast on light) ---------- */
 :root {
@@ -10439,11 +10398,7 @@ section.result-section,
 
 
 
-/* ============================================================
-   ROUND 20 (2026-11-24) — remove the "x/50 sessions •
-   x/50 materials" text line under the rank progress bar
-   (Muhammad). The bar itself stays.
-   ============================================================ */
+/* Remove the "x/50 sessions • x/50 materials" text line under the rank progress bar (Muhammad). */
 
 .dashboard-rank-progress small {
   display: none !important;
@@ -10545,12 +10500,7 @@ section.result-section,
   transform: translateY(-50%) !important;
 }
 
-/* ============================================================
-   ROUND 27 (2026-11-24) — remove border from ALL selected
-   file rows (Muhammad). Round 22 only covered .selected-file;
-   the wide file row uses .selected-file-item, and the
-   transcription chip uses .transcription-selected-file.
-   ============================================================ */
+/* Remove border from ALL selected file rows (Muhammad). only covered. selected-file; the wide file row uses. */
 
 .selected-file,
 .selected-file-item,
@@ -10572,10 +10522,7 @@ section.result-section,
   background-color: #1e1b4b !important;
 }
 
-/* ========================================================
-   PHASE 2 — Plans, Settings, legal pages, onboarding,
-   quota banner, oral-exam notice (sf2-*)
-   ======================================================== */
+/* PHASE 2 — Plans, Settings, legal pages, onboarding, quota banner, oral-exam notice (sf2-*). */
 
 .sf2-footer-links { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; align-items: center; margin: 10px 0 0; font-size: 14px; }
 .sf2-footer-links button { background: none; border: none; cursor: pointer; color: inherit; font-size: inherit; text-decoration: underline; padding: 4px 2px; }
@@ -10740,9 +10687,7 @@ section.result-section,
   box-shadow: 0 4px 6px -1px rgba(15, 23, 42, 0.07), 0 10px 24px -8px rgba(79, 70, 229, 0.12);
 }
 .sf2-plan-card-pro { background: #eef2ff; border-color: #818cf8; }
-/* Signed-out Pricing view only (currentPlan null): visible indigo border on
-   the Free card so it does not blend into the light background. The
-   signed-in Free card keeps its green current-plan outline instead. */
+/* Signed-out Pricing view only (currentPlan null): visible indigo border on the Free card so it does not blend into the light background. */
 .sf2-plan-card-public { border: 2px solid #4f46e5; }
 .sf2-plan-card h2 { color: #0f172a; }
 .sf2-plan-price { color: #0f172a; }
@@ -11164,11 +11109,7 @@ footer > p{
   margin-right: 0 !important;
 }
 
-/* ============================================================
-   ROUND 52 — StudyQue agent icon: robot image replaces the robot emoji
-   The agent icon is now the supplied robot avatar (src/agentIcon.js,
-   base64 data URI). Sizes match what the emoji occupied at each spot.
-   ============================================================ */
+/* StudyQue agent icon: robot image replaces the robot emoji The agent icon is now the supplied robot avatar (src/agentIcon. */
 .heading-robot-icon img {
   width: 32px;
   height: 32px;
@@ -11208,11 +11149,7 @@ footer > p{
   display: block;
 }
 
-/* ============================================================
-   ROUND 55 — Quiz question-count picker
-   The modal asks for the number of MCQs (1-20) and short-answer
-   questions (0-10) before a quiz is generated.
-   ============================================================ */
+/* Quiz question-count picker The modal asks for the number of MCQs (1-20) and short-answer questions (0-10) before a quiz is generated. */
 
 .quiz-options-overlay {
   position: fixed;
@@ -11433,11 +11370,7 @@ footer{
   border-color: #818cf8;
 }
 
-/* --- Generating progress card: shown in the result section
-   while a quiz/summary/explanation is being generated, so the
-   wait is visible instead of an empty page. The result actions
-   (Copy/PDF/Share/Read aloud) stay hidden until there is a
-   result to act on. --- */
+/* Generating progress card: shown in the result section while a quiz/summary/explanation is being generated, so the wait is visible instead of an empty page. */
 .result-generating-state .result-actions {
   display: none;
 }
@@ -11476,13 +11409,7 @@ footer{
   }
 }
 
-/* ============================================================
-   ROUND 59 — Explicit save for generated results
-   Generated results are no longer auto-saved to history. A
-   green Save button sits in each generated section; after a
-   successful save it flips to a soft-green "✓ Saved" state
-   and is disabled so it can never write a duplicate entry.
-   ============================================================ */
+/* Explicit save for generated results Generated results are no longer auto-saved to history. */
 .save-history-button {
   display: inline-flex;
   align-items: center;
@@ -12069,11 +11996,7 @@ footer{
   height: 20px;
   flex-shrink: 0;
 }
-/* ROUND 69 (2026-11-28) — theme toggle beside the hamburger in the
-   logged-in mobile header: hidden on desktop, visible <=900px next
-   to the hamburger (42px, matching it); removed from inside the
-   mobile nav menu. margin-left:auto pushes it + the hamburger to
-   the right edge; the tighter header gap keeps them adjacent. */
+/* Theme toggle beside the hamburger in the logged-in mobile header: hidden on desktop, visible <=900px next to the hamburger (42px, matching it). */
 .mobile-header-theme-toggle,
 .app-navbar .mobile-header-settings-button {
   display: none;
@@ -12153,12 +12076,7 @@ html[data-theme="dark"] {
 
 /* --- 1. Page canvas --- */
 html[data-theme="dark"] body {
-  /* ROUND 145: pure black page canvas (was a navy gradient
-     #1e1b4b -> #0f172a). The welcome page's section backgrounds were
-     still showing this navy in his browser even though .auth-shell
-     is black — making the body itself black removes the last navy
-     layer behind everything. The logged-in app keeps its own
-     backgrounds; only the bare page canvas changes. */
+  /* Pure black page canvas (was a navy gradient #1e1b4b -> #0f172a). The welcome page's section backgrounds were still showing this navy in his browser even though. */
   background: #000000 !important;
   background-color: #000000 !important;
   color: #e2e8f0 !important;
@@ -12220,7 +12138,7 @@ html[data-theme="dark"] .feature-grid > div:hover {
   box-shadow: 0 14px 28px -10px rgba(0, 0, 0, 0.6) !important;
 }
 html[data-theme="dark"] .feature-grid span {
-  /* ROUND 145: black icon chip (was #0f172a). */
+  /* black icon chip (was #0f172a). */
   background: #000000 !important;
   border-color: #334155 !important;
 }
@@ -12329,7 +12247,7 @@ html[data-theme="dark"] .dashboard-rank-card {
   border-color: #4f46e5 !important;
 }
 
-/* --- 4. Dashboard analytics (ROUND 61) --- */
+/* 4. Dashboard analytics --- */
 html[data-theme="dark"] .sf-progress-empty {
   background: #1e293b !important;
 }
@@ -12369,10 +12287,7 @@ html[data-theme="dark"] .transcription-heading p {
 html[data-theme="dark"] .transcription-formats {
   color: #94a3b8 !important;
 }
-/* ROUND 81: the "OR" divider text was #71717a — only 2.14:1 against the old
-   gray band and ~3.0:1 against the dark card once the band is gone. In dark
-   mode only it now uses the muted token (#94a3b8, ~5.7:1 vs #1e293b); light
-   mode keeps #71717a (~4.8:1 vs white). Size/position unchanged. */
+/* The "OR" divider text was #71717a — only 2. 14:1 against the old gray band and ~3. */
 html[data-theme="dark"] .divider {
   color: #94a3b8 !important;
   -webkit-text-fill-color: #94a3b8 !important;
@@ -12391,9 +12306,7 @@ html[data-theme="dark"] .mode small {
 html[data-theme="dark"] .mode > span {
   color: #a5b4fc !important;
 }
-/* ROUND 64 (2026-11-27): in dark mode the SELECTED mode tile gets a
-   pure black background so it stands out from the unselected tiles
-   (the dark .mode rule above was flattening it). Light mode untouched. */
+/* In dark mode the SELECTED mode tile gets a pure black background so it stands out from the unselected tiles (the dark. */
 html[data-theme="dark"] .mode-buttons button.active,
 html[data-theme="dark"] .mode-buttons .mode.active,
 html[data-theme="dark"] .mode-buttons button.selected {
@@ -12494,7 +12407,7 @@ html[data-theme="dark"] .mindmap-zoom-label {
   color: #c7d2fe !important;
 }
 
-/* --- 7. Study Planner (ROUND 60) --- */
+/* 7. Study Planner --- */
 html[data-theme="dark"] .sf-planner-form,
 html[data-theme="dark"] .sf-planner-empty,
 html[data-theme="dark"] .sf-planner-card,
@@ -12696,9 +12609,7 @@ html[data-theme="dark"] .quiz-options-modal {
   color: #e2e8f0 !important;
   border-color: #334155 !important;
 }
-/* ROUND 72 Task L — same root cause as .feature-modal: the quiz
-   options box is a <section>, so "#root section { background:
-   transparent !important }" forced it transparent in both themes. */
+/* Task L — same root cause as.feature-modal: the quiz options box is a <section>, so "#root section { background: transparent !important }" forced it transparent in both themes. */
 #root .quiz-options-modal {
   background: #ffffff !important;
 }
@@ -12771,20 +12682,7 @@ html[data-theme="dark"] .shared-result-viewer {
   color: #e2e8f0 !important;
 }
 
-/* ============================================================
-   ROUND 66 (2026-11-27) — mobile public-navbar room for the
-   theme toggle + (Fix 1 lives in the dark hero rules above:
-   -webkit-text-fill-color added to the dark h1 / .spann rules)
-   Baseline: at 375px the navbar row was flush to the edges
-   (navbar 367px of a 375px viewport, toggle right edge at 357,
-   brand logo squished by flex-shrink) and at 320px the toggle
-   overflowed the viewport outright (right edge 334 of 320).
-   Fix: trim paddings/gaps/brand/toggle on <=480px, tighter
-   still on <=360px, so the toggle sits inside the row,
-   rightmost, with slack — no button removed, no JSX change.
-   Desktop (>=901px) untouched; AuthPage shares these classes
-   and benefits the same way.
-   ============================================================ */
+/* Mobile public-navbar room for the theme toggle + (Fix 1 lives in the dark hero rules above: -webkit-text-fill-color added to the dark h1 /. */
 @media (max-width: 480px) {
   .public-navbar {
     padding: 0 8px;
@@ -12836,16 +12734,7 @@ html[data-theme="dark"] .shared-result-viewer {
   }
 }
 
-/* ============================================================
-   ROUND 70 (2026-11-28) — Plagiarism Checker report card,
-   rebuilt in ROUND 72 as the AI Detector report card.
-   Local check only, no backend: the document is scored on
-   statistical signals of AI-written text. AI likelihood is
-   color-coded: green < 40% (likely human), amber 40-70%
-   (mixed / uncertain), red >= 70% (likely AI-written).
-   The same classes also render legacy Round 70 plagiarism
-   reports (similarity %, sources, matched sentences).
-   ============================================================ */
+/* Plagiarism Checker report card, rebuilt in as the AI Detector report card. */
 .ai-detector-report {
   text-align: left;
 }
@@ -12877,8 +12766,7 @@ html[data-theme="dark"] .shared-result-viewer {
   text-transform: uppercase;
   color: rgba(255, 255, 255, 0.85);
 }
-/* Round 102: the plagiarism score badge is always dark red with white
-   text (all three severity variants share the same box). */
+/* the plagiarism score badge is always dark red with white text (all three severity variants share the same box). */
 .ai-detector-score.ai-detector-low {
   background: linear-gradient(135deg, #991b1b, #7f1d1d);
 }
@@ -12984,8 +12872,7 @@ html[data-theme="dark"] .shared-result-viewer {
     font-size: 30px;
   }
 }
-/* Dark mode: report stays readable (explicit colors + fill, same
-   -webkit-text-fill-color lesson as Round 63/66). */
+/* Dark mode: report stays readable (explicit colors + fill, same -webkit-text-fill-color lesson as /66). */
 html[data-theme="dark"] .ai-detector-summary p {
   color: #e2e8f0 !important;
 }
@@ -13032,12 +12919,7 @@ html[data-theme="dark"] .ai-detector-no-match {
   color: #86efac !important;
 }
 
-/* ============================================================
-   ROUND 72 (2026-11-28) — AI Detector verdict +
-   daily-limit line; welcome feature-card modal (Task H);
-   feature cards are clickable (cursor + focus ring).
-   (ROUND 79 removed the per-signal breakdown.)
-   ============================================================ */
+/* AI Detector verdict + daily-limit line; welcome feature-card modal (Task H); feature cards are clickable (cursor + focus ring). */
 .ai-detector-verdict {
   font-size: 17px;
   font-weight: 800;
@@ -13069,11 +12951,7 @@ html[data-theme="dark"] .quota-plans-link {
   color: #a5b4fc;
 }
 
-/* Space between the daily-limit note under "What would you like to do?"
-   and the mode buttons below it. The remaining-calls line ("X of 5 AI
-   calls left today") and the locked note ("Daily free limit reached")
-   both use this class — Round 134 makes them bigger (15px, up from
-   the shared .ai-detector-limit 13px) so they are easy to read. */
+/* Space between the daily-limit note under "What would you like to do?" and the mode buttons below it. */
 .quota-heading-note {
   margin-bottom: 16px;
   font-size: 15px;
@@ -13178,11 +13056,7 @@ html[data-theme="dark"] .quota-plans-link {
     font-size: 18px;
   }
 }
-/* ROUND 72 Task L — the modal box is a <section>, so the
-   "#root section { background: transparent !important }" rule above
-   (make wrappers transparent so the gradient shows) forced it
-   transparent in BOTH themes and the welcome page bled through it.
-   An ID selector wins over that rule; the overlay dimming stays. */
+/* Task L — the modal box is a <section>, so the "#root section { background: transparent ! */
 #root .feature-modal {
   background: #ffffff !important;
 }
@@ -13212,17 +13086,7 @@ html[data-theme="dark"] .feature-modal-lines p {
   -webkit-text-fill-color: #e2e8f0 !important;
 }
 
-/* ============================================================
-   ROUND 74 — rich footer (brand + STUDY TOOLS / EXPLORE / LEGAL)
-   ROUND 75: footer background was the navbar color (#1e1b4b in both
-   themes), links plain text, bottom-row credit centered.
-   ROUND 76: footer background is back to the website background —
-   pure white #ffffff in light mode, #0f172a in dark mode; link colors
-   flip back with it. Hover changes NOTHING except an underline: no
-   background, no border, no color change, in either theme.
-   Selectors use footer.rich-footer so they beat the older
-   global footer rules, including the !important indigo backgrounds.
-   ============================================================ */
+/* Rich footer (brand + STUDY TOOLS / EXPLORE / LEGAL): footer background was the navbar color (#1e1b4b in both themes), links plain text, bottom-row credit centered. */
 footer.rich-footer {
   display: block !important;
   width: 100% !important;
@@ -13265,8 +13129,7 @@ footer.rich-footer h3 {
   gap: 28px;
   max-width: 1200px;
   margin: 0 auto;
-  /* ROUND 80: shorter main footer section — top 48px -> 24px,
-     bottom 36px -> 20px (saves ~40px of height). */
+  /* shorter main footer section — top 48px -> 24px, bottom 36px -> 20px (saves ~40px of height). */
   padding: 24px 24px 20px;
   box-sizing: border-box;
 }
@@ -13307,8 +13170,7 @@ footer.rich-footer h3 {
   background: #22c55e;
   flex-shrink: 0;
 }
-/* ROUND 106: social links under the "Live now" pill — GitHub profile
-   + email for now; Instagram/X/LinkedIn need his handles first. */
+/* social links under the "Live now" pill — GitHub profile + email for now; Instagram/X/LinkedIn need his handles first. */
 .rich-footer-social {
   display: flex;
   gap: 10px;
@@ -13360,9 +13222,7 @@ footer.rich-footer h3 {
   background: transparent !important;
   background-image: none !important;
   border: none !important;
-  /* ROUND 77: the navbar gradient-hover rule (nav button:hover, ~6826)
-     paints a violet+cyan box-shadow on these buttons — it beats nothing
-     here because this rule never set box-shadow. Kill it. */
+  /* the navbar gradient-hover rule (nav button:hover, ~6826) paints a violet+cyan box-shadow on these buttons — it beats nothing here because this rule never set box-shadow. Kill it. */
   box-shadow: none !important;
   color: #334155 !important;
   -webkit-text-fill-color: #334155;
@@ -13373,9 +13233,7 @@ footer.rich-footer h3 {
 .rich-footer-col button:active {
   background: transparent !important;
   background-image: none !important;
-  /* ROUND 77: index.css :focus-visible + App.css button:focus-visible paint
-     a 2px indigo outline + 3px indigo halo on focused footer buttons —
-     that ring reads as a box. Neutralized on footer buttons only. */
+  /* Index. css:focus-visible + App. css button:focus-visible paint a 2px indigo outline + 3px indigo halo on focused footer buttons — that ring reads as a box. */
   outline: none !important;
   box-shadow: none !important;
 }
@@ -13383,13 +13241,11 @@ footer.rich-footer h3 {
   background: transparent;
 }
 .rich-footer-bottom {
-  /* ROUND 77: ONLY this strip gets the navbar color #1e1b4b, both themes.
-     Full-bleed: the footer itself has no padding, so this block div spans
-     the footer's full width. Border removed — the indigo block is its own edge. */
+  /* ONLY this strip gets the navbar color #1e1b4b, both themes. Full-bleed: the footer itself has no padding, so this block div spans the footer's full width. */
   border-top: none !important;
   background: #1e1b4b !important;
   background-color: #1e1b4b !important;
-  /* ROUND 139: shorter strip — vertical padding 30px -> 12px. */
+  /* shorter strip — vertical padding 30px -> 12px. */
   padding: 12px 24px;
   text-align: center;
 }
@@ -13407,14 +13263,12 @@ footer.rich-footer .rich-footer-bottom p strong {
 @media (max-width: 768px) {
   .rich-footer-grid {
     grid-template-columns: 1fr;
-    /* ROUND 80: tighter on mobile — gap 28px -> 20px, padding
-       36px 20px 28px -> 20px 20px 16px (saves ~52px of height). */
+    /* tighter on mobile — gap 28px -> 20px, padding 36px 20px 28px -> 20px 20px 16px (saves ~52px of height). */
     gap: 20px;
     padding: 20px 20px 16px;
   }
   .rich-footer-bottom {
-    /* ROUND 78: taller strip on mobile too.
-       ROUND 139: shorter strip — vertical padding 26px -> 12px. */
+    /* taller strip on mobile too.: shorter strip — vertical padding 26px -> 12px. */
     padding: 12px 20px;
   }
 }
@@ -13461,7 +13315,7 @@ html[data-theme="dark"] .rich-footer-col button:hover {
   background: transparent !important;
   background-image: none !important;
   border: none !important;
-  /* ROUND 77: kill the navbar gradient-hover box-shadow here too. */
+  /* kill the navbar gradient-hover box-shadow here too. */
   box-shadow: none !important;
   color: #cbd5e1 !important;
   -webkit-text-fill-color: #cbd5e1;
@@ -13472,15 +13326,14 @@ html[data-theme="dark"] .rich-footer-col button:focus-visible,
 html[data-theme="dark"] .rich-footer-col button:active {
   background: transparent !important;
   background-image: none !important;
-  /* ROUND 77: neutralize the focus-visible outline + halo here too. */
+  /* neutralize the focus-visible outline + halo here too. */
   outline: none !important;
   box-shadow: none !important;
 }
 html[data-theme="dark"] .rich-footer-bottom {
-  /* ROUND 141: thin divider line above the strip — the footer main
-     area is black too since Round 140, so the strip blended into it. */
+  /* thin divider line above the strip — the footer main area is black too since, so the strip blended into it. */
   border-top: 1px solid #334155 !important;
-  /* ROUND 139: black strip in dark mode (was indigo #1e1b4b). */
+  /* black strip in dark mode (was indigo #1e1b4b). */
   background: #000000 !important;
   background-color: #000000 !important;
 }
@@ -13545,7 +13398,7 @@ html body .auth-shell .lp-cta { margin-top: 72px; padding: 52px 24px; border-rad
 html body .auth-shell .lp .lp-cta :is(h2,p) { color: #fff !important; -webkit-text-fill-color: #fff; }
 html body .auth-shell .lp-cta button { margin-top: 10px; padding: 14px 28px; border: 0; border-radius: 12px; background: #fff !important; color: #3730a3 !important; -webkit-text-fill-color: #3730a3; font-weight: 800; cursor: pointer; }
 
-/* ROUND 107: testimonials (welcome page only) + newsletter. */
+/* testimonials (welcome page only) + newsletter. */
 .lp-testimonials-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -13690,7 +13543,7 @@ html body .auth-shell .lp-cta button { margin-top: 10px; padding: 14px 28px; bor
   }
 }
 html[data-theme="dark"] .lp-testimonials-grid figure {
-  /* ROUND 143: pure black card (was #1e293b) — border kept so the card stays distinct. */
+  /* pure black card (was #1e293b) — border kept so the card stays distinct. */
   background: #000000;
   border-color: #334155;
 }
@@ -13705,7 +13558,7 @@ html[data-theme="dark"] .lp-testimonial-who span {
   -webkit-text-fill-color: #94a3b8 !important;
 }
 html[data-theme="dark"] .lp-newsletter-form input {
-  /* ROUND 143: pure black input (was #1e293b); border + text kept. */
+  /* pure black input (was #1e293b); border + text kept. */
   background: #000000;
   border-color: #475569;
   color: #f8fafc;
@@ -13839,20 +13692,7 @@ html body .auth-shell .lp-faq details p { margin: 10px 0 0; line-height: 1.6; }
   html body .auth-shell .lp-flash { min-height: 100px; }
 }
 
-/* ============================================================
-   ROUND 91 — PREMIUM (2026-11-30)
-   Visual pass only. Display type (Plus Jakarta Sans, loaded in
-   index.html), richer color depth, layered shadows, refined
-   buttons/cards, 150-250ms micro-interactions. The indigo
-   navbar (#1e1b4b, square, full-width) and the indigo footer
-   strip are untouched. FAQ (8 items), the "Upload your first
-   lecture" empty state and the generation spinners are kept
-   and styled to match. The converter drop-zone helper text was
-   measured readable in both themes (light #334155 on #f8fafc,
-   dark #cbd5e1 on #16213a) — the old #b9cce5 rule is overridden
-   in both themes, so it is left alone. No sideways scroll was
-   found on any view; overflow-x: clip below is belt-and-braces.
-   ============================================================ */
+/* PREMIUM Visual pass only. Display type (Plus Jakarta Sans, loaded in index. */
 
 /* --- 1. No sideways scroll, anywhere --- */
 html, body { overflow-x: clip; }
@@ -13969,17 +13809,7 @@ html[data-theme="dark"] body .app .dashboard-empty-state { box-shadow: 0 18px 36
   html body .auth-shell .auth-card :is(.primary-auth-button) { transition: none; }
 }
 
-/* ============================================================
-   ROUND 92 — PREMIUM, ATTRACTIVE, PROFESSIONAL (2026-11-30)
-   Second premium pass, built on Round 91 (Jakarta Sans display
-   type, layered shadows, gradient buttons, soft result borders).
-   Visual pass only: no JSX structure changes except the small
-   IntersectionObserver reveal in WelcomePage (adds .in-view).
-   The indigo navbar (#1e1b4b, square, full-width) and footer
-   are untouched. FAQ (8 items), the "Upload your first lecture"
-   empty state and the generation spinners keep their content
-   and are only restyled to match. No fake content anywhere.
-   ============================================================ */
+/* PREMIUM, ATTRACTIVE, PROFESSIONAL Second premium pass, built on (Jakarta Sans display type, layered shadows, gradient buttons, soft result borders). */
 
 /* --- 1. Tokens --- */
 :root {
@@ -14161,10 +13991,7 @@ html[data-theme="dark"] body .app .chatbot-popup {
   background: rgba(30, 41, 59, 0.82) !important;
   border-color: rgba(51, 65, 85, 0.85) !important;
 }
-/* The cookie bar is designed as a dark navy bar with light text in
-   both themes (its gradient background already has blur), so only
-   its shadow is refined here — a light background would make the
-   light text unreadable. */
+/* The cookie bar is designed as a dark navy bar with light text in both themes (its gradient background already has blur), so only its shadow is refined here. */
 html body .cookie-consent-bar {
   box-shadow: 0 18px 40px -20px rgba(15, 23, 42, 0.45), 0 0 20px rgba(59, 130, 246, 0.08) !important;
 }
@@ -14245,26 +14072,9 @@ html body .app .sf2-page { padding: 40px 24px 72px; }
   html.sf-reveal-on body .auth-shell .lp :is(.lp-copy, .lp-preview, .lp-section, .feature-grid > div, .lp-steps li) { opacity: 1 !important; animation: none !important; }
 }
 
-/* ============================================================
-   ROUND 93 — HERO POLISH (2026-11-30)
-   Welcome hero only, from Muhammad's screenshot: the example
-   card's thick gradient border was loud and the card mostly
-   empty; the headline gradient was too saturated (hot pink);
-   the background was a flat wash; three buttons competed;
-   plain green checklist ticks; a big empty band ended the
-   hero. Plus: a back button on the auth card (login + signup).
-   Visual pass only: copy, tab behaviour and the Round 91/92
-   reveal motion are unchanged. No fake content — the Summary
-   key points and the extra Quiz option come from the real
-   sample lecture text (planUtils.js). No floating chips were
-   added: the glow + filled card carry the premium feel
-   without gimmicks.
-   ============================================================ */
+/* HERO POLISH Welcome hero only, from Muhammad's screenshot: the example card's thick gradient border was loud and the card mostly empty. */
 
-/* --- 1. Headline gradient: restrained indigo -> violet, no pink ---
-   NOTE: background-image (not the background shorthand) — the
-   shorthand would reset background-clip: text from the rebuild
-   rule and paint the gradient as a solid block. */
+/* 1. */
 html body .auth-shell .lp h1 span { background-image: linear-gradient(100deg, #4f46e5, #7c3aed); -webkit-background-clip: text; background-clip: text; }
 html[data-theme="dark"] body .auth-shell .lp h1 span { background-image: linear-gradient(100deg, #818cf8, #a78bfa); -webkit-background-clip: text; background-clip: text; }
 
@@ -14338,13 +14148,7 @@ html[data-theme="dark"] body .auth-shell .auth-card .auth-back-button:hover { bo
   html body .auth-shell .auth-card .auth-back-button { transition: none; }
 }
 
-/* ============================================================
-   ROUND 95 (2026-11-30): mode tile headings bolder + bigger.
-   Same Plus Jakarta Sans display family as the hero/section
-   headings (var(--sf-display), weight 800 — the heaviest loaded
-   weight), tighter tracking for punch. Subtitles untouched
-   (Inter, same sizes). Before: 15px Inter, weight 700.
-   ============================================================ */
+/* Mode tile headings bolder + bigger. */
 html body .app .mode strong {
   font-family: var(--sf-display);
   font-size: 18px;
@@ -14356,11 +14160,7 @@ html body .app .mode strong {
   html body .app .mode strong { font-size: 17px; }
 }
 @media (max-width: 380px) {
-  /* 14px, not 16px: measured — the 2-column tiles at 375px leave
-     ~86px for the heading, and "Explanation" needs 93px at 16px
-     (87px at 15px), so anything above 14px overflows the tile.
-     Jakarta 800 at 14px is still visibly bolder than the old
-     14px Inter 700. */
+  /* 14px, not 16px: measured — the 2-column tiles at 375px leave ~86px for the heading, and "Explanation" needs 93px at 16px (87px at 15px). */
   html body .app .mode strong { font-size: 14px; }
 }
 
@@ -14373,12 +14173,7 @@ html body .auth-shell .lp-badge {
   margin-right: auto;
 }
 
-/* --- Hero: full-bleed off-white background in light mode (Dec 2026).
-   The lavender #f7f7fd base + indigo mesh made the hero read purple;
-   light mode is now a flat off-white #faf9f6. Dark mode keeps its own
-   rule below, untouched. The ::before still bleeds to the viewport
-   edges; html/body + .auth-shell already have overflow-x: clip, so
-   the 100vw bleed cannot scroll sideways. --- */
+/* Hero: full-bleed off-white background in light mode (Dec 2026). */
 html body .auth-shell .lp-hero::before {
   top: 0;
   bottom: 0;
@@ -14406,18 +14201,7 @@ html body .auth-shell .lp-section::before {
   width: 100%;
 }
 
-/* ============================================================
-   ROUND 95 FIX (2026-11-30): "AI-powered learning" badge centered
-   on the SCREEN, not just in the left column. The badge is now a
-   direct child of .lp-hero in its own full-width row (App.jsx),
-   above a new .lp-hero-grid wrapper that carries the old 2-column
-   grid (1.1fr / .9fr, 56px gap, vertically centered). .lp-hero
-   itself is display:block; its padding (72px top desktop, 36px
-   mobile) stays. The badge's bottom margin is 0 because the h1's
-   20px top margin already provides the badge-to-headline gap —
-   the same 20px as before. At mobile the hero is one column, so
-   screen-center and column-center coincide there too.
-   ============================================================ */
+/* FIX: "AI-powered learning" badge centered on the SCREEN, not just in the left column. */
 html body .auth-shell .lp-hero { display: block; }
 html body .auth-shell .lp-hero-grid { display: grid; grid-template-columns: 1.1fr .9fr; gap: 56px; align-items: center; }
 html body .auth-shell .lp-badge { display: block; width: max-content; margin: 0 auto; }
@@ -14428,16 +14212,7 @@ html body .auth-shell .lp-badge { display: block; width: max-content; margin: 0 
   html body .auth-shell .lp-hero-grid { grid-template-columns: minmax(0, 1fr); justify-items: center; }
 }
 
-/* ============================================================
-   ROUND 96 (2026-11-30): bold & modern UI innovation for
-   market launch. Glass cards, a living hero (drifting orbs,
-   floating example card, shimmer headline, stats strip),
-   richer tiles / dashboard / results, consistent polish on
-   Plans / Settings / Planner / Auth. CSS + tiny JS only
-   (AnimatedNumber in App.jsx); no new fonts, no new assets,
-   no behavior change, indigo identity kept. Every animation
-   is guarded by prefers-reduced-motion.
-   ============================================================ */
+/* Bold & modern UI innovation for market launch. */
 
 /* --- 0. Motion keyframes --- */
 @keyframes r96-float { 0%, 100% { translate: 0 0; } 50% { translate: 0 -7px; } }
@@ -14452,8 +14227,7 @@ html body .auth-shell .lp-badge { display: block; width: max-content; margin: 0 
 @media (prefers-reduced-motion: no-preference) {
   html body .auth-shell .lp-hero::after {
     content: ""; position: absolute; inset: 0; z-index: 0; pointer-events: none;
-    /* Round 128 (2026-12-07): no light-mode orbs — they tinted the
-       off-white hero purple. Dark-mode orbs (next rule) are untouched. */
+    /* no light-mode orbs — they tinted the off-white hero purple. Dark-mode orbs (next rule) are untouched. */
     background: none;
     animation: r96-orb 16s ease-in-out infinite alternate;
   }
@@ -14467,8 +14241,7 @@ html body .auth-shell .lp-badge { display: block; width: max-content; margin: 0 
      fights the sf-reveal entrance, which animates transform; the
      .in-view rule re-declares both animations together. */
   html body .auth-shell .lp-preview { animation: r96-float 7s ease-in-out infinite; }
-  /* :is() carries .feature-grid > div's (0,1,1) so this ties the
-     Round 92 reveal rule's specificity and wins on source order. */
+  /* is carries.feature-grid > div's (0,1,1) so this ties the reveal rule's specificity and wins on source order. */
   html.sf-reveal-on body .auth-shell .lp :is(.lp-preview, .feature-grid > div).in-view { animation: sf-reveal 0.7s var(--sf-ease-out) backwards, r96-float 7s ease-in-out 0.8s infinite; }
   html body .auth-shell .lp-badge { animation: r96-badge-pulse 3.4s ease-in-out infinite; }
   html body .app section.dashboard-section > div.dashboard-welcome {
@@ -14526,8 +14299,7 @@ html body .auth-shell .lp .feature-grid > div::before {
 html body .auth-shell .lp .feature-grid > div:hover { transform: translateY(-4px); border-color: rgba(165, 180, 252, 0.9) !important; box-shadow: 0 2px 4px rgba(15, 23, 42, 0.05), 0 28px 46px -20px rgba(79, 70, 229, 0.45); }
 html body .auth-shell .lp .feature-grid > div:hover::before { opacity: 1; }
 html[data-theme="dark"] body .auth-shell .lp .feature-grid > div {
-  /* ROUND 145: pure black (was a navy glass gradient) — the glass
-     gradient beat --lp-card, so the cards stayed navy. Border kept. */
+  /* pure black (was a navy glass gradient) — the glass gradient beat --lp-card, so the cards stayed navy. Border kept. */
   background: #000000 !important;
   border: 1px solid rgba(129, 140, 248, 0.28) !important;
   box-shadow: 0 1px 2px rgba(0, 0, 0, 0.4), 0 18px 34px -20px rgba(0, 0, 0, 0.65);
@@ -14540,8 +14312,7 @@ html body .auth-shell .lp-steps li {
   border: 1px solid rgba(255, 255, 255, 0.75) !important;
 }
 html[data-theme="dark"] body .auth-shell .lp-steps li {
-  /* ROUND 145: pure black (was the same navy glass gradient as the
-     feature cards). Border kept. */
+  /* pure black (was the same navy glass gradient as the feature cards). Border kept. */
   background: #000000 !important;
   border: 1px solid rgba(129, 140, 248, 0.28) !important;
 }
@@ -14563,9 +14334,7 @@ html body .app .mode-buttons .mode:not(.active):hover {
 html body .app .mode-buttons .mode > span { transition: transform 0.2s var(--sf-ease); }
 html body .app .mode-buttons .mode:hover > span { transform: scale(1.1) rotate(-4deg); }
 html body .app .mode-buttons .mode.active { box-shadow: 0 0 0 4px rgba(99, 102, 241, 0.18), 0 18px 34px -16px rgba(79, 70, 229, 0.55) !important; }
-/* Doubled classes below beat the Round 92 dark :is() top-highlight
-   rule (0,4,3), which would otherwise replace every dark glass
-   gradient with its faint white fade. */
+/* Doubled classes below beat the dark:is top-highlight rule (0,4,3), which would otherwise replace every dark glass gradient with its faint white fade. */
 html[data-theme="dark"] body .app .mode-buttons .mode.mode:not(.active) {
   background: linear-gradient(160deg, rgba(38, 46, 84, 0.70), rgba(21, 27, 49, 0.55)) !important;
   border: 1px solid rgba(129, 140, 248, 0.30) !important;
@@ -14664,7 +14433,7 @@ html[data-theme="dark"] body .app .sf-planner-card.sf-planner-card:hover { borde
 html body .auth-shell .auth-card { box-shadow: 0 30px 70px -30px rgba(49, 46, 129, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.7) !important; }
 html[data-theme="dark"] body .auth-shell .auth-card { box-shadow: 0 30px 70px -30px rgba(0, 0, 0, 0.7), inset 0 1px 0 rgba(255, 255, 255, 0.08) !important; }
 
-/* --- 10. Reduced motion: all Round 96 motion off --- */
+/* 10. Reduced motion: all motion off --- */
 @media (prefers-reduced-motion: reduce) {
   html body .auth-shell .lp-hero::after,
   html body .auth-shell .lp-preview,
@@ -14679,19 +14448,7 @@ html[data-theme="dark"] body .auth-shell .auth-card { box-shadow: 0 30px 70px -3
   html body .app .mode-buttons .mode > span { transition: none; }
 }
 
-/* ============================================================
-   ROUND 98 (2026-11-30): dividers + hero background TRULY
-   full-screen (viewport-wide, not container-wide).
-   Diagnosis (measured at 1920px, before this block): .lp is
-   min(1140px, 92%), so Round 95's width:100% divider spanned
-   only 1140px with 385px blank on each side. The hero ::before
-   bleed DID reach the viewport edges (left -5px, right 1915px
-   at 1920w — provably always covers the visible width), but its
-   base #f7f7fd (247,247,253) is indistinguishable from white,
-   so the band read as white at the sides. Fix: bleed the
-   dividers to 100vw, and deepen the hero base lavender so the
-   band reads as lavender edge to edge. Indigo theme kept.
-   ============================================================ */
+/* Dividers + hero background TRULY full-screen (viewport-wide, not container-wide). */
 
 /* --- 1. Section dividers: full viewport width, every section --- */
 html body .auth-shell .lp-section::before {
@@ -14700,17 +14457,11 @@ html body .auth-shell .lp-section::before {
   margin-right: 0;
 }
 
-/* --- 2. Hero background: off-white, full screen (Round 128,
-   2026-12-07: the Round 98 lavender mesh below used to win over
-   the Round 126 off-white fix because it comes later in the file;
-   the mesh + #eae7fb base are now replaced with flat #faf9f6). --- */
+/* 2. */
 html body .auth-shell .lp-hero::before {
   background: #faf9f6;
 }
-/* Round 96 orbs (::after) bleed to the viewport too, so the whole
-   hero field — not just its base — spans the screen. (Under
-   prefers-reduced-motion the ::after has no content, so this is
-   a no-op there.) */
+/* Orbs (::after) bleed to the viewport too, so the whole hero field — not just its base — spans the screen. */
 html body .auth-shell .lp-hero::after {
   left: calc(50% - 50vw);
   right: calc(50% - 50vw);
@@ -14725,12 +14476,7 @@ html body .auth-shell .lp-hero::after {
   }
 }
 
-/* On-screen notifications (replace browser alert/confirm dialogs).
-   Fixed just below the 95px sticky navbar (95px + 16px gap), so the
-   message is always visible where the user is looking — in the part
-   of the page currently on screen — and never covers the nav buttons.
-   Absolute positioning hid it at the top of the document when the
-   user had scrolled down the page. */
+/* On-screen notifications (replace browser alert/confirm dialogs). */
 .sq-toast-wrap {
   position: fixed;
   left: 50%;
@@ -14772,9 +14518,7 @@ html body .auth-shell .lp-hero::after {
 }
 .sq-toast-success .sq-toast-icon { background: #16a34a; }
 .sq-toast-message { flex: 1; }
-/* ROUND 138: the "Upgrade your Plan" link inside a limit toast.
-   The toast is dark navy in both modes, so the link is light indigo
-   (same as the dark-mode "View Plans" link) for contrast. */
+/* the "Upgrade your Plan" link inside a limit toast. The toast is dark navy in both modes, so the link is light indigo (same as the dark-mode "View Plans" link) for contrast. */
 .sq-toast-plans-link {
   padding: 0;
   border: 0;
@@ -14895,13 +14639,7 @@ html body .message-content p:empty {
   }
 }
 
-/* Chatbot colors — theme-aware (Dec 2026). The chatbot's bubble and
-   input colors used to be dark-only values with no theme qualifier,
-   so in light mode the assistant's text (#e4e4e7 on a light surface)
-   was nearly invisible and the input bar was dark navy inside a white
-   popup. Light mode now gets light bubbles/input; dark mode keeps its
-   existing dark look, made explicit here so it wins over the old
-   unqualified rules. */
+/* Chatbot colors — theme-aware (Dec 2026). */
 html body .app .assistant-message .message-content {
   background: #f1f5f9;
   color: #0f172a;
@@ -14971,16 +14709,7 @@ html[data-theme="dark"] body .app .message-avatar {
   border-color: rgba(148, 163, 184, 0.35);
 }
 
-/* Chat bubbles — one bubble per message (Dec 2026). The message ROW
-   used to carry its own background (indigo gradient for the user,
-   surface for the assistant) while the inner .message-content had a
-   different one, and the content is capped at 80% of the row — so
-   every bubble rendered as two overlapping shapes, a blue bubble
-   with a purple tab in both modes. The row is now transparent; only
-   the inner bubble is painted. The user text color is forced with
-   !important (including -webkit-text-fill-color) because the user's
-   question was rendering dark slate (#334155) on the blue bubble in
-   light mode even though the plain color rules said white. */
+/* Chat bubbles — one bubble per message (Dec 2026). */
 html body .app .chat-message.assistant-message,
 html body .app .chat-message.user-message {
   background: transparent !important;
@@ -15006,56 +14735,24 @@ html[data-theme="dark"] body .app .assistant-message .message-content {
   border: 1px solid rgba(255, 255, 255, 0.06) !important;
 }
 
-/* ============================================================
-   ROUND 128 (2026-12-07) + ROUND 133 fix: welcome hero
-   off-white in light mode. The hero has several layered
-   ::before/::after rules (Rounds 95-98 lavender mesh +
-   drifting orbs); the last same-selector rule wins, which is
-   how the Round 98 lavender kept beating the Round 126
-   off-white fix. This final override pins the outcome in
-   light mode only: flat off-white hero, no light-mode orbs,
-   off-white page base.
-   ROUND 133 CORRECTION: the first version used plain
-   selectors with !important, and !important beats the
-   higher-specificity dark-mode rules even when they carry
-   html[data-theme="dark"] — so the override also painted
-   the hero off-white in DARK mode (white text on a light
-   hero, dark card), exactly the bug in Muhammad's 2026-12-07
-   screenshot. The :not([data-theme="dark"]) scope below
-   means these rules never match in dark mode at all, so
-   dark mode is genuinely untouched now.
-   ============================================================ */
+/* + fix: welcome hero off-white in light mode. */
 html:not([data-theme="dark"]) body .auth-shell { background: #faf9f6 !important; }
 html:not([data-theme="dark"]) body .auth-shell .lp-hero::before { background: #faf9f6 !important; }
 html:not([data-theme="dark"]) body .auth-shell .lp-hero::after { background: none !important; }
 
-/* ROUND 133 (2026-12-07): the chat popup header subtitle
-   ("Ask from your material") must be white. The header is an
-   indigo gradient in both modes, but `.app small` (0,1,1)
-   outranks `.chatbot-popup-header *` (0,1,0), so the subtitle
-   rendered in muted dark slate on the indigo header. White
-   in both modes, full opacity. */
+/* The chat popup header subtitle ("Ask from your material") must be white. */
 html body .app .chatbot-popup-header .chatbot-popup-title small {
   color: #ffffff !important;
   -webkit-text-fill-color: #ffffff !important;
   opacity: 1 !important;
 }
 
-/* ROUND 134 (2026-12-07): the chat "Study material is ready"
-   bar must have square corners — no radius. It inherited
-   border-radius: var(--sf-radius-sm) from the grouped
-   .transcription-selected-file, .chat-material-status rule.
-   (The transcription file chip keeps its radius.) */
+/* The chat "Study material is ready" bar must have square corners — no radius. */
 .chatbot-popup .chat-material-status {
   border-radius: 0 !important;
 }
 
-/* ROUND 136 (2026-12-07): in dark mode the "How it works" section
-   background is black. The section has no background of its own (it
-   sits on the dark page background), and its ::before is already the
-   gradient divider, so the black layer is a full-bleed ::after behind
-   the content — same full-bleed trick as the hero. `isolation` keeps
-   the layer above the page background. Light mode untouched. */
+/* In dark mode the "How it works" section background is black. */
 html[data-theme="dark"] body .auth-shell .lp-how {
   position: relative;
   isolation: isolate;
@@ -15067,34 +14764,16 @@ html[data-theme="dark"] body .auth-shell .lp-how::after {
   bottom: 0;
   left: calc(50% - 50vw);
   right: calc(50% - 50vw);
-  /* ROUND 147: sample-matched washes — bigger (900px) and stronger
-     (0.32 violet) so they read like the purple gradient he sent. */
+  /* sample-matched washes — bigger (900px) and stronger (0.32 violet) so they read like the purple gradient he sent. */
   background: radial-gradient(900px 480px at 30% 20%, rgba(139, 92, 246, 0.32), transparent 68%), radial-gradient(560px 320px at 90% 100%, rgba(99, 102, 241, 0.14), transparent 65%), #000000;
   z-index: -1;
 }
 
-/* ROUND 142 (2026-12-07): in dark mode every welcome-page section is
-   black, with a small purple gradient wash at a different spot in each
-   section. The page base is already black (Round 140); the section
-   rule below makes it explicit, and each section gets a full-bleed
-   ::after glow behind its content (its ::before is the divider, so the
-   glow uses ::after). Cards keep their dark surfaces; the hero keeps
-   its own glows/orbs; the CTA keeps its purple gradient. Light mode
-   untouched. */
-/* ROUND 142: every section black in dark mode. ROUND 145: !important
-   added — the section backgrounds were still showing the navy body
-   color in his browser, so the section black now wins outright. */
+/* In dark mode every welcome-page section is black, with a small purple gradient wash at a different spot in each section. */
+/* Every section black in dark mode.: ! */
 html[data-theme="dark"] body .auth-shell .lp-section { background: #000000 !important; }
 
-/* ROUND 146 (2026-12-07): the welcome-page canvas was still navy
-   even though the cards had gone black. The cause was an older rule
-   with an ID selector that beat the black .auth-shell rule:
-   html[data-theme=dark] #root>div.auth-shell sets
-   background-color #0f172a + a #312e81 gradient, both !important.
-   An ID (1,2,2) beats a class selector (0,2,2), so this override
-   uses the same #root ID (same specificity, later in the file) to
-   make the canvas pure black in dark mode. The logged-in app
-   (#root>div.app) is deliberately untouched. Light mode untouched. */
+/* The welcome-page canvas was still navy even though the cards had gone black. */
 html[data-theme="dark"] #root,
 html[data-theme="dark"] #root > div.auth-shell {
   background: #000000 !important;
@@ -15122,40 +14801,21 @@ html[data-theme="dark"] body .auth-shell .lp-newsletter::after {
   z-index: -1;
   pointer-events: none;
 }
-/* ROUND 147 (2026-12-07): the Round 144 washes were still too small
-   and dim — each section now gets a big soft violet wash like the
-   purple gradient sample he sent (center ~#342159, ~0.32 violet over
-   black, 860-900px, fading at 68%), at a different spot per section. */
+/* The washes were still too small and dim — each section now gets a big soft violet wash like the purple gradient sample he sent (center ~#342159, ~0. */
 html[data-theme="dark"] body .auth-shell .lp-features::after { background: radial-gradient(880px 460px at 65% 35%, rgba(139, 92, 246, 0.32), transparent 68%), radial-gradient(560px 320px at 8% 95%, rgba(99, 102, 241, 0.14), transparent 65%); }
 html[data-theme="dark"] body .auth-shell .lp-testimonials::after { background: radial-gradient(900px 480px at 50% 45%, rgba(124, 58, 237, 0.30), transparent 68%), radial-gradient(560px 320px at 92% 8%, rgba(99, 102, 241, 0.14), transparent 65%); }
 html[data-theme="dark"] body .auth-shell .lp-faq::after { background: radial-gradient(860px 460px at 35% 25%, rgba(99, 102, 241, 0.32), transparent 68%), radial-gradient(560px 320px at 90% 95%, rgba(139, 92, 246, 0.14), transparent 65%); }
 html[data-theme="dark"] body .auth-shell .lp-newsletter::after { background: radial-gradient(880px 460px at 60% 40%, rgba(139, 92, 246, 0.32), transparent 68%), radial-gradient(560px 320px at 10% 10%, rgba(99, 102, 241, 0.14), transparent 65%); }
 
-/* ROUND 143 (2026-12-07): in dark mode the call-to-action block is
-   black like every other welcome section (was a full purple gradient),
-   with one small violet wash baked into its background — same pattern
-   as the other sections' glows. The white button and white text are
-   untouched. The ID selector beats the earlier #lp-cta !important
-   gradient rules; light mode untouched. */
+/* In dark mode the call-to-action block is black like every other welcome section (was a full purple gradient), with one small violet wash baked into its background. */
 html[data-theme="dark"] body .auth-shell #lp-cta.lp-cta {
   background-color: #000000 !important;
   background-image: radial-gradient(860px 460px at 50% 30%, rgba(139, 92, 246, 0.36), transparent 68%), radial-gradient(560px 320px at 8% 95%, rgba(99, 102, 241, 0.14), transparent 65%) !important;
 }
 
-/* ================================================================
-   ROUND 148 (2026-12-07): logged-in app entirely black in dark
-   mode. Same technique as Rounds 145-146 — one final override
-   block at the end of the file, same or higher specificity, so it
-   beats the navy/slate surface rules. Text, borders and accent /
-   semantic colors are KEPT, so nothing becomes unreadable:
-   primary indigo buttons, user chat bubble (#2563eb), selected
-   states (#312e81), green success, amber warnings and red danger
-   tints all stay. Light mode untouched.
-   ================================================================ */
+/* Logged-in app entirely black in dark mode. */
 
-/* App canvas: black base with three SMALL soft purple washes at random
-   spots (top-left violet, right indigo, lower-left violet) — Round
-   149, like the welcome page's small washes but for the app. */
+/* App canvas: black base with three SMALL soft purple washes at random spots (top-left violet, right indigo, lower-left violet) —, like the welcome page's small washes but for the app. */
 html[data-theme="dark"] #root > div.app {
   background:
     radial-gradient(420px 260px at 10% 6%, rgba(139, 92, 246, 0.20), transparent 65%),
@@ -15170,7 +14830,7 @@ html[data-theme="dark"] .app {
   --sf-surface: #000000;
   --sf-surface-soft: #000000;
   --sf-surface-tint: #000000;
-  /* ROUND 149: same small washes as the #root>div.app rule above. */
+  /* same small washes as the #root>div.app rule above. */
   background:
     radial-gradient(420px 260px at 10% 6%, rgba(139, 92, 246, 0.20), transparent 65%),
     radial-gradient(380px 240px at 92% 32%, rgba(99, 102, 241, 0.18), transparent 65%),
@@ -15178,10 +14838,7 @@ html[data-theme="dark"] .app {
     #000000 !important;
 }
 
-/* Navbar: ROUND 150 — back to indigo #1e1b4b in dark mode (Muhammad
-   wants the logged-in navbar indigo again; Round 148 had made it
-   black). The border-bottom #312e81 and shadow from the original
-   rule still apply. Mobile menu panel indigo too. */
+/* Navbar: — back to indigo #1e1b4b in dark mode (Muhammad wants the logged-in navbar indigo again; had made it black). */
 html[data-theme="dark"] .app-navbar,
 html[data-theme="dark"] .app-navbar .app-nav-links.mobile-open {
   background: #1e1b4b !important;
@@ -15252,13 +14909,7 @@ html[data-theme="dark"] #root .ai-detector-source-row {
   background-image: none !important;
 }
 
-/* ================================================================
-   ROUND 149 (2026-12-07): small purple washes in the logged-in
-   app, dark mode only. The app canvas (above) gets three small
-   washes at random spots; the main dashboard panel and the chat
-   popup each get one small wash in a corner. Same selectors as
-   Round 148, later in the file, so these win. Light mode untouched.
-   ================================================================ */
+/* Small purple washes in the logged-in app, dark mode only. */
 html[data-theme="dark"] body .app .dashboard-panel {
   background: radial-gradient(320px 200px at 92% 0%, rgba(139, 92, 246, 0.14), transparent 65%), #000000 !important;
   background-image: radial-gradient(320px 200px at 92% 0%, rgba(139, 92, 246, 0.14), transparent 65%) !important;
@@ -15268,22 +14919,7 @@ html[data-theme="dark"] #root .chatbot-popup {
   background-image: radial-gradient(240px 160px at 85% 0%, rgba(99, 102, 241, 0.16), transparent 65%) !important;
 }
 
-/* ================================================================
-   ROUND 151 (2026-12-07): off-white borders on the dashboard boxes
-   in dark mode, and blacken the two surfaces Round 148 missed.
-   The app's boxes run on the --w-* variables (defined line ~13749):
-   --w-card was #151b31, --w-tint #1b2240, --w-line #2c3457 — that
-   is why the paste textarea, upload zone and mode cards still
-   showed navy in his screenshots. Setting --w-card/--w-tint to
-   black and --w-line to off-white (#ffffff) fixes the input card,
-   paste textarea, upload zone, mode cards and stat cards in one
-   move. The transcription card used direct #1e293b/#334155 values,
-   so it gets its own override; same for the language select
-   (#0f1b3d) and the choose-file button. ROUND 152: the borders are
-   now pure white (#ffffff), not off-white. The selected mode card
-   keeps its purple 2px border (it marks the selection), and the
-   stat cards keep their purple top accent. Light mode untouched.
-   ================================================================ */
+/* Off-white borders on the dashboard boxes in dark mode, and blacken the two surfaces missed. */
 html[data-theme="dark"] body .app:not(.shared-result-page) {
   --w-card: #000000;
   --w-tint: #000000;
@@ -15304,17 +14940,7 @@ html[data-theme="dark"] body .app .transcription-choose-button {
   border-color: #ffffff !important;
 }
 
-/* ================================================================
-   ROUND 152 (2026-12-07): white borders on ALL app boxes in dark
-   mode. Muhammad said the border color should be white, not
-   off-white — so every app surface that had a dark #334155 /
-   #2c3457 border now gets a white one: dashboard panels, history,
-   stat cards, file rows, planner, plans/settings, mindmap, modals,
-   chatbot popup, detector rows, secondary buttons. KEPT: the
-   selected mode card's purple border, the stat cards' purple top
-   accent, selected planner weekdays, the indigo navbar border,
-   green/amber/red semantic tints. Light mode untouched.
-   ================================================================ */
+/* White borders on ALL app boxes in dark mode. */
 html[data-theme="dark"] body .app .dashboard-panel,
 html[data-theme="dark"] body .app .dashboard-history-panel,
 html[data-theme="dark"] body .app .dashboard-history-empty,
@@ -15356,52 +14982,22 @@ html[data-theme="dark"] #root .ai-detector-source-row {
   border-color: #ffffff !important;
 }
 
-/* ================================================================
-   ROUND 153 (2026-12-07): bigger hero doodle on desktop only.
-   The study-doodle artwork (background.webp) behind the logged-in
-   dashboard heading was 300x300px. On desktop (min-width 1101px)
-   it is now clamp(380px, 30vw, 540px) — noticeably bigger on wide
-   screens, only slightly bigger on small desktops so it never
-   crowds the heading. Same selector as the original rule, later
-   in the file, so it wins. Mobile/tablet (max-width 1100px) keep
-   the centered faint 300px version. Both light and dark modes
-   (the rule is theme-agnostic; dark opacity 0.2 stays as is).
-   ================================================================ */
+/* Bigger hero doodle on desktop only. The study-doodle artwork (background. */
 @media (min-width: 1101px) {
   #root .app section.hero::before {
     width: clamp(260px, 20vw, 340px);
     height: clamp(260px, 20vw, 340px);
-    /* ROUND 156: nudge the doodle a little above center (was top 50%). */
+    /* nudge the doodle a little above center (was top 50%). */
     top: 42%;
   }
 }
 
-/* ================================================================
-   ROUND 155 (2026-12-07): white border on the Study Material
-   section itself in dark mode. The section is .input-card#inputcard
-   — its border comes from var(--w-line) (white since Round 152),
-   but an older rule (line ~13791) sets it to 1px solid #000
-   !important with an ID selector, which beats the variable rule —
-   so the section had no visible border at all. This override uses
-   the same ID plus the dark-theme attribute, so it wins. Light
-   mode keeps its black border on the white card.
-   ================================================================ */
+/* White border on the Study Material section itself in dark mode. The section is. */
 html[data-theme="dark"] body .app:not(.shared-result-page) .input-card#inputcard {
   border: 1px solid #ffffff !important;
 }
 
-/* ================================================================
-   ROUND 159 (2026-12-07): reduce the big empty gaps above and
-   below the Study Material section. The gaps came from the tall
-   hero: Round 153 grew the doodle to 540px and Round 154 grew the
-   hero to fit it (~588px), so ~440px of the hero was empty space
-   around the short centered heading. The doodle is now 440px max
-   (still ~47% bigger than the original 300px) and the hero shrinks
-   to match, so the doodle stays whole and the gaps shrink ~100px.
-   The "What would you like to do?" section also moves closer to
-   the card (margin-top 45px -> 24px), and the page bottom padding
-   is tightened (80px -> 40px). Both light and dark modes.
-   ================================================================ */
+/* Reduce the big empty gaps above and below the Study Material section. */
 .app main.container > section.hero { position: relative; text-align: center; }
 
 @media (min-width: 1101px) {
@@ -15418,19 +15014,7 @@ html[data-theme="dark"] body .app:not(.shared-result-page) .input-card#inputcard
 html body .app .action-section { margin-top: 24px !important; }
 html body .app main.container { padding-bottom: 40px !important; }
 
-/* ================================================================
-   ROUND 161 (2026-12-07): MORE small purple washes in the
-   logged-in app, dark mode only — Muhammad asked again for small
-   purple gradients at random places (Round 149 put them on the app
-   canvas, dashboard panel and chat popup). These four go on the
-   surfaces he actually looks at: the Study Material card
-   (top-left), the "What would you like to do?" section
-   (top-right), the transcription card (bottom-left) and the
-   history panel (bottom-right). Same small sizes and soft fade as
-   Round 149, a touch stronger (0.16) so they are actually visible.
-   Same selectors as the earlier rounds, appended last so they win.
-   Light mode untouched.
-   ================================================================ */
+/* MORE small purple washes in the logged-in app, dark mode only — Muhammad asked again for small purple gradients at random places (put them on the app canvas. */
 html[data-theme="dark"] body .app .input-card {
   background: radial-gradient(340px 340px at 78% 35%, rgba(139, 92, 246, 0.35) 0%, rgba(139, 92, 246, 0.18) 60%, transparent 75%), radial-gradient(380px 240px at 50% 55%, rgba(139, 92, 246, 0.22), transparent 65%), radial-gradient(300px 190px at 6% 0%, rgba(139, 92, 246, 0.16), transparent 65%), #000000 !important;
   background-image: radial-gradient(340px 340px at 78% 35%, rgba(139, 92, 246, 0.35) 0%, rgba(139, 92, 246, 0.18) 60%, transparent 75%), radial-gradient(380px 240px at 50% 55%, rgba(139, 92, 246, 0.22), transparent 65%), radial-gradient(300px 190px at 6% 0%, rgba(139, 92, 246, 0.16), transparent 65%) !important;
@@ -15447,46 +15031,13 @@ html[data-theme="dark"] body .app .dashboard-history-panel {
   background-image: radial-gradient(280px 180px at 98% 88%, rgba(99, 102, 241, 0.16), transparent 65%) !important;
 }
 
-/* ================================================================
-   ROUND 169 (2026-12-07) + ROUND 171 (2026-12-07) + ROUND 172
-   (2026-12-07) + ROUND 174 (2026-12-07): a purple gradient in a
-   CIRCLE shape in the logged-in hero, dark mode only. (Round 165's
-   big diffuse washes were reverted in Round 166.) Round 169 put a
-   soft 400px circle at 18% 50% — but it read as a diffuse wash, not
-   a circle, so Round 171 replaced it with a DEFINED round orb
-   centred behind the heading. Round 172: Muhammad asked for the
-   gradient to sit on the LEFT side instead of behind the heading, so
-   the orb moved to 15% 50% (same size and edge). Round 174: he asked
-   for the circle to fill the FULL LEFT side, so the orb grew to
-   900px centred on the left edge (0% 50%). The heading/paragraph
-   keep z-index 1 and the doodle ::before sits above the gradient, so
-   both stay visible. Light mode untouched.
-   ================================================================ */
+/* + + +: a purple gradient in a CIRCLE shape in the logged-in hero, dark mode only. */
 html[data-theme="dark"] #root section.hero {
   background: radial-gradient(900px 900px at 0% 50%, rgba(139, 92, 246, 0.40) 0%, rgba(139, 92, 246, 0.20) 60%, transparent 75%), transparent !important;
   background-image: radial-gradient(900px 900px at 0% 50%, rgba(139, 92, 246, 0.40) 0%, rgba(139, 92, 246, 0.20) 60%, transparent 75%) !important;
 }
 
-/* ================================================================
-   ROUND 179 (2026-12-07): make the logged-in gradients VISIBLE.
-   Muhammad's screenshot showed the logged-in page with no visible
-   gradient anywhere, even though the gradients are in the live CSS.
-   Root cause: the gradients are painted on the card/section
-   backgrounds, but the cards' solid black children cover them —
-   the paste textarea and upload box (var(--w-tint) = black) hide
-   the Study Material card's circle, and the mode cards
-   (var(--w-card) = black) hide the mode-cards section's circles.
-   Only the thin padding slivers and the gaps between sections
-   showed anything, so the page read as plain black.
-   Fixes, dark mode only:
-   (1) The app-canvas washes (Round 149) are strengthened so purple
-   shows clearly in the empty gaps between sections.
-   (2) The paste textarea and upload box go transparent, so the
-   Study Material card's circle shows through them.
-   (3) Non-active mode cards go transparent (the active card keeps
-   its tint so the selection is still marked), so the section's
-   circles show through the cards. Light mode untouched.
-   ================================================================ */
+/* Make the logged-in gradients VISIBLE. */
 html[data-theme="dark"] #root > div.app {
   background:
     radial-gradient(900px 560px at 10% 6%, rgba(139, 92, 246, 0.35), transparent 68%),
@@ -15509,7 +15060,7 @@ html[data-theme="dark"] body .app .mode-buttons .mode.mode:not(.active) {
   background: transparent !important;
 }
 
-/* ROUND 184: dark purple glow below the Study Material input card (dark mode only). The user sent a reference image of a soft dark-purple radial glow sitting just below a card with a dashed-border upload box, and asked for the same under the Study Material card. A ::after ellipse hangs below the card so the glow follows the card at any viewport width (no percentage-of-page guessing). */
+/* Dark purple glow below the Study Material input card (dark mode only). */
 html[data-theme="dark"] body .app .input-card {
   position: relative;
 }
@@ -15525,13 +15076,13 @@ html[data-theme="dark"] body .app .input-card::after {
   pointer-events: none;
 }
 
-/* ROUND 185: the 150px bottom padding on the mode-cards section is dark-mode only. It was added in Round 178 to give the dark-mode gradient circles room below the cards, but it was unscoped, so in light mode (where no gradients exist) it showed as a huge empty white gap above the Lecture Transcribing section. Light mode now uses the normal 24px padding (set on the base rule); dark mode keeps 150px so the gradients still have room. */
-/* ROUND 186: dark-mode gap reduced too — Muhammad said the gap above Lecture Transcribing is too big in dark mode as well. Dark padding 150px → 80px: the gap roughly halves, and the gradients (full-width band at 100%, circles at 88%) still have room to show. */
+/* The 150px bottom padding on the mode-cards section is dark-mode only. */
+/* Dark-mode gap reduced too — Muhammad said the gap above Lecture Transcribing is too big in dark mode as well. */
 html[data-theme="dark"] body .app .action-section {
   padding: 24px 24px 80px !important;
 }
 
-/* ROUND 187: small dark purple circle above the footer (dark mode only). The user sent a screenshot of the empty black area just above the footer (Privacy Policy links below, a card corner above) and asked for a dark purple gradient in a small circle shape there. A ::before ellipse hangs above the footer into that gap, so the circle follows the footer on every page. */
+/* Small dark purple circle above the footer (dark mode only). */
 html[data-theme="dark"] body footer.rich-footer {
   position: relative;
 }
@@ -15548,14 +15099,7 @@ html[data-theme="dark"] body footer.rich-footer::before {
 }
 
 
-/* ================================================================
-   ROUND 192 (2026-12-08): more gradients on the logged-in page,
-   dark mode only. The dashboard panel, history panel and chatbot
-   popup only had small faint washes (0.14-0.16); give each a
-   prominent dark-purple circle like the ones on the mode cards.
-   Same selectors as the winning rules, placed last, so these win.
-   Light mode untouched.
-   ================================================================ */
+/* More gradients on the logged-in page, dark mode only. The dashboard panel, history panel and chatbot popup only had small faint washes (0. */
 html[data-theme="dark"] body .app .dashboard-panel {
   background: radial-gradient(420px 420px at 85% 15%, rgba(109, 40, 217, 0.45) 0%, rgba(109, 40, 217, 0.20) 60%, transparent 75%), #000000 !important;
   background-image: radial-gradient(420px 420px at 85% 15%, rgba(109, 40, 217, 0.45) 0%, rgba(109, 40, 217, 0.20) 60%, transparent 75%) !important;
@@ -15569,14 +15113,7 @@ html[data-theme="dark"] #root .chatbot-popup {
   background-image: radial-gradient(300px 300px at 85% 8%, rgba(109, 40, 217, 0.40) 0%, rgba(109, 40, 217, 0.18) 60%, transparent 75%) !important;
 }
 
-/* ============================================================
-   ROUND 207: Privacy / About / Terms pages — beautiful,
-   attractive document design, in BOTH light and dark mode.
-   The article becomes a polished card, the title gets a
-   gradient accent bar, section headings get an indigo
-   marker, the subtitle is indigo, and the lead paragraph
-   and bold lead-ins stand out.
-   ============================================================ */
+/* Privacy / About / Terms pages — beautiful, attractive document design, in BOTH light and dark mode. */
 
 /* Title accent: a short indigo-to-violet gradient bar under the h1. */
 .sf2-page h1::after {
@@ -15651,13 +15188,7 @@ html[data-theme="dark"] .sf2-legal p strong {
   }
 }
 
-/* ============================================================
-   ROUND 208: Auth pages — two-column split on DESKTOP ONLY
-   (like the reference). Left: brand headline + feature card.
-   Right: the form, no card chrome. Mobile and tablet keep
-   the current centred-card view unchanged. Both light and
-   dark modes.
-   ============================================================ */
+/* Auth pages — two-column split on DESKTOP ONLY (like the reference). Left: brand headline + feature card. */
 
 /* Hidden below desktop. */
 .auth-brand-panel {
@@ -15792,11 +15323,7 @@ html[data-theme="dark"] .sf2-legal p strong {
   html[data-theme="dark"] .auth-brand-feature-icon--violet { background: rgba(124, 58, 237, 0.25); color: #a78bfa; }
 }
 
-/* ============================================================
-   ROUND 209: Auth checkboxes — "Remember me" (login page) and
-   the Terms/Privacy agreement (signup page). Used on both the
-   desktop split and the mobile centred card.
-   ============================================================ */
+/* Auth checkboxes — "Remember me" (login page) and the Terms/Privacy agreement (signup page). */
 .auth-card .auth-checkbox-row {
   display: flex;
   align-items: flex-start;
@@ -15844,15 +15371,7 @@ html[data-theme="dark"] .auth-card .auth-consent-link {
   color: inherit;
 }
 
-/* ============================================================
-   ROUND 211: Checkbox focus ring — the auth form's
-   `.auth-card input:focus` rule paints a light-blue ring
-   (border-color + box-shadow: var(--sf-ring)) around every
-   input, including the checkboxes. That ring is the light
-   blue border seen around the ticked box. Remove it (and any
-   native border) for the checkbox only; text inputs keep
-   their focus ring.
-   ============================================================ */
+/* Checkbox focus ring — the auth form's `. */
 .auth-card .auth-checkbox-row input[type="checkbox"] {
   border: none;
   outline: none;
@@ -15864,7 +15383,7 @@ html[data-theme="dark"] .auth-card .auth-consent-link {
   outline: none;
 }
 
-/* ROUND 229 — OTP verification: 6 single-digit boxes on the auth card. */
+/* OTP verification: 6 single-digit boxes on the auth card. */
 .otp-boxes {
   display: flex;
   gap: 8px;
@@ -15888,12 +15407,7 @@ html[data-theme="dark"] .auth-card .auth-consent-link {
   box-shadow: 0 0 0 3px rgba(129, 140, 248, 0.35);
 }
 
-/* ROUND 229e — centre the auth card on mobile. The old grid
-   place-items:center with asymmetric padding (40px top / 70px
-   bottom) left the tall signup form top-anchored and running off
-   the bottom of the screen. Flex + margin:auto centres the card
-   and, when it is taller than the screen, lets it start at the top
-   and scroll instead of clipping. */
+/* Centre the auth card on mobile. */
 @media (max-width: 700px) {
   .auth-page {
     min-height: calc(100vh - 70px);

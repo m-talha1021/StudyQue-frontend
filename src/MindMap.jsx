@@ -2,18 +2,8 @@ import { forwardRef, useCallback, useEffect, useImperativeHandle, useMemo, useRe
 import { createRoot } from "react-dom/client";
 import { flushSync } from "react-dom";
 
-// ============================================================
-// MIND MAP — interactive concept tree
-// Renders a horizontal tree: central topic on the left, concepts
-// branching to the right. Nodes expand/collapse on click, the
-// canvas pans by dragging and zooms with buttons or the wheel.
-// Pure layout helpers are exported so they can be unit-tested.
-// Download PNG: the component exposes downloadPng() through its
-// ref. The export renders the FULL tree (every branch open) onto
-// a 2x canvas, reading computed styles from a temporary
-// off-screen fully-expanded copy, so the PNG matches the screen
-// in light and dark mode without touching the visible map.
-// ============================================================
+// MIND MAP — interactive concept tree Renders a horizontal tree: central topic on the
+// left, concepts branching to the right.
 
 const NODE_WIDTH = 200;
 const NODE_WIDTH_COMPACT = 150;
@@ -282,13 +272,8 @@ const MindMap = forwardRef(function MindMap({ tree, collapsedOverride = null }, 
     setCollapsed(ids);
   }, [tree]);
 
-  // --- Download PNG: full tree, always fully expanded -----------
-  // Renders a temporary off-screen copy of this map with an empty
-  // collapsed set, reads that copy's computed styles (so light and
-  // dark mode export exactly as shown), draws the whole tree onto
-  // a 2x canvas, and triggers a browser download. The visible map
-  // is never touched: its collapsed state, zoom and pan are left
-  // exactly as they were.
+  // Download PNG: full tree, always fully expanded Renders a temporary off-screen copy of
+  // this map with an empty collapsed set.
   const downloadPng = useCallback(
     async (filename) => {
       if (!tree || typeof tree !== "object" || !tree.topic) {

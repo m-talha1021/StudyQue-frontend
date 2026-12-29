@@ -1,25 +1,11 @@
-// ========================================================
-// STUDYFLOW AI — STUDY PLANNER
-// ========================================================
-// Local, deterministic exam planner: no AI call. A plan lives in
-// users/{uid}/studyPlans. Creating a plan is limited server-side to
-// 1 a day on the Free plan (POST /api/plan-check); editing a plan or
-// ticking off days is never limited.
-//   { name, examDate (ISO "YYYY-MM-DD"), topics[],
-//     minutesPerDay, studyDays [0-6, JS getDay()],
-//     schedule [{ date, topic, minutes, done }], createdAt }
-// Schedule: study days run from tomorrow through the day
-// before the exam, only on the chosen weekdays. Topics are
-// dealt one per day, cycling when they run out; the last 2
-// study days before the exam are "Revision" (no new topic).
-// ========================================================
+// StudyQue — STUDY PLANNER Local, deterministic exam planner: no AI call.
 
 import { useEffect, useState } from "react";
 import { getFirebase } from "./firebase";
 import { SubPageShell } from "./phase2.jsx";
 import { showToast, showConfirm } from "./toast.jsx";
 
-// Same backend base as App.jsx (plan-check, Round 127).
+// Same backend base as App.jsx (plan-check,).
 const API_BASE_URL =
   (import.meta.env?.VITE_API_BASE_URL ||
     "https://studyque-backend.vercel.app").replace(/\/+$/, "");
@@ -244,13 +230,8 @@ export function StudyPlannerPage({ user, onBack }) {
       );
       return;
     }
-    // Free plan: 1 study plan a day, counted server-side
-    // (POST /api/plan-check, server clock — changing the device clock
-    // cannot reset it). A 429 means today's plan is already used.
-    // Fail closed: any other failure (non-2xx status, network error,
-    // backend hiccup) blocks the create too — the plan is only saved
-    // after the check positively allows it, so a broken check can
-    // never be used to slip past the daily limit.
+    // Free plan: 1 study plan a day, counted server-side (POST /api/plan-check, server clock —
+    // changing the device clock cannot reset it).
     try {
       const headers = await planCheckHeaders();
       const check = await fetch(`${API_BASE_URL}/api/plan-check`, {

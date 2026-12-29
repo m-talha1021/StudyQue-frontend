@@ -19,9 +19,7 @@
 .transcription-selected-file strong { overflow-wrap: anywhere; font-size: 13px; }
 .transcription-selected-file small { color: #aab7cb; font-size: 12px; }
 .transcription-selected-file > button { width: 32px; height: 32px; border: 0; border-radius: 8px; background: rgba(239, 68, 68, .12); color: #fecaca; cursor: pointer; font-size: 20px; }
-/* Round 137: in light mode the remove (×) button is indigo to match
-   the theme — the pale pink × on the red tint washed out on the light
-   chip. Dark mode keeps the red-tinted look above. */
+/* in light mode the remove (×) button is indigo to match the theme — the pale pink × on the red tint washed out on the light chip. Dark mode keeps the red-tinted look above. */
 html:not([data-theme="dark"]) .transcription-selected-file > button { background: rgba(79, 70, 229, .12); color: #4f46e5; }
 .transcription-progress { display: flex; align-items: center; gap: 10px; margin-top: 15px; color: #bfdbfe; font-size: 13px; }
 .transcription-spinner { width: 17px; height: 17px; flex: 0 0 17px; border: 2px solid rgba(147, 197, 253, .3); border-top-color: #60a5fa; border-radius: 50%; animation: transcription-spin .8s linear infinite; }
@@ -232,12 +230,7 @@ html:not([data-theme="dark"]) .transcription-selected-file > button { background
   }
 }
 
-/* ============================================================
-   StudyQue — Transcribing redesign layer (2026-11-24)
-   Visual-only overrides aligned with the App.css redesign
-   tokens (indigo/violet + slate, light surfaces). All original
-   rules above are preserved; layout properties are untouched.
-   ============================================================ */
+/* StudyQue — Transcribing redesign layer Visual-only overrides aligned with the App. */
 
 .transcription-section,
 .transcription-card {
@@ -360,17 +353,7 @@ html:not([data-theme="dark"]) .transcription-selected-file > button { background
   color: #0f172a;
 }
 
-/* ============================================================
-   ROUND 63 (2026-11-27) — Light / dark mode
-   Dark overrides for the transcription section. The light
-   rules above are untouched; these apply only when the root
-   carries data-theme="dark" (theme state in App.jsx, saved
-   in localStorage under "sf-theme", OS setting as default).
-   The section/card turn deep slate, inputs stay dark with
-   light text, and every muted note stays above 4.5:1 on its
-   surface. (This file is imported after App.css, so these
-   rules also win on document order.)
-   ============================================================ */
+/* Light / dark mode Dark overrides for the transcription section. */
 html[data-theme="dark"] .transcription-section,
 html[data-theme="dark"] .transcription-card {
   background: #1e293b;

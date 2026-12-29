@@ -85,10 +85,7 @@ select {
   }
 }
 
-/* Display type: Plus Jakarta Sans (variable, latin subset) — self-hosted
-   as a real file (public/fonts/) so the CSS parses without the font
-   payload; preloaded in index.html. Body text stays on the
-   Inter/system stack. */
+/* Display type: Plus Jakarta Sans (variable, latin subset) — self-hosted as a real file (public/fonts/) so the CSS parses without the font payload; preloaded in index. */
 @font-face {
   font-family: "Plus Jakarta Sans";
   font-style: normal;

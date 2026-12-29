@@ -1,21 +1,4 @@
-// PWA install (Round 167, 2026-12-07): StudyQue installs on MOBILE
-// only. Muhammad wants the hero "Install .apk" button to install the
-// app on a phone, never on desktop — and Chrome's own install button
-// (the omnibox install icon) gone on desktop too.
-//
-// How that is enforced: a site is only installable when it has a
-// manifest AND a registered service worker. So the service worker is
-// registered on mobile only; on desktop any old registration is
-// removed, which makes the site not installable there — no
-// beforeinstallprompt event and no omnibox install icon, and the
-// hero install button is not rendered at all.
-//
-// The deferred beforeinstallprompt event is captured here (it fires
-// at page load, before React renders) and held until the user taps
-// the install button, which is the user gesture prompt() needs.
-// preventDefault() stops Chrome's automatic mini-infobar — the
-// button drives the install. The user can still install from
-// Chrome's menu; that path is the browser's, not the site's.
+// PWA install: StudyQue installs on MOBILE only. Muhammad wants the hero "Install.
 
 let deferredPrompt = null;
 
@@ -74,11 +57,8 @@ export function setupPwaInstall() {
     deferredPrompt = null;
   });
 
-  // Service worker (Round 109): the worker itself is deliberately
-  // conservative — hashed /assets/ files cache-first, page loads
-  // network-first, API calls never cached — so a deploy is never
-  // masked by a stale shell. Registered on mobile only (PROD only),
-  // so the app is installable there and not on desktop.
+  // Service worker: the worker itself is deliberately conservative — hashed /assets/ files
+  // cache-first, page loads network-first, API calls never cached.
   if (!import.meta.env.PROD || !('serviceWorker' in navigator)) return;
   if (isMobileDevice()) {
     window.addEventListener('load', () => {

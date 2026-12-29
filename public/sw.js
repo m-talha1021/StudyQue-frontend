@@ -1,13 +1,4 @@
-// StudyQue service worker (Round 109).
-// Conservative by design:
-// - Page loads (navigations): network-first, cache only as an offline
-//   fallback, so a new deploy is never hidden behind a stale shell.
-// - Hashed build assets (/assets/*) and the self-hosted font:
-//   cache-first — the asset filename changes every deploy, so a cached
-//   copy can never be the wrong version. EXCEPTION (Round 228):
-//   /assets/app.js and /assets/app.css have stable filenames and are
-//   never cached, so a new deploy always reaches the user.
-// - Everything else (API calls, uploads, auth): untouched.
+// StudyQue service worker.
 const CACHE = "studyque-v1";
 
 self.addEventListener("install", () => {
@@ -46,10 +37,7 @@ self.addEventListener("fetch", (event) => {
     return;
   }
 
-  // Hashed assets + font: safe to serve from cache.
-  // Round 228: /assets/app.js and /assets/app.css have STABLE filenames
-  // (they change content every deploy), so they must NEVER be cached —
-  // they fall through to the network below.
+  // Hashed assets + font: safe to serve from cache.: /assets/app. js and /assets/app.
   if (
     (url.pathname.startsWith("/assets/") || url.pathname.startsWith("/fonts/")) &&
     url.pathname !== "/assets/app.js" &&

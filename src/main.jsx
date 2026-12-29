@@ -29,11 +29,8 @@ function initAnalytics() {
 
 initAnalytics()
 
-// Service worker (Round 109) + mobile-only install (Round 167):
-// setupPwaInstall registers the worker on mobile only (so the app is
-// installable there) and removes it on desktop (so Chrome stops
-// offering to install it there). It also captures the
-// beforeinstallprompt event for the hero install button.
+// Service worker + mobile-only install: setupPwaInstall registers the worker on mobile
+// only (so the app is installable there) and removes it on desktop (so Chrome stops.
 setupPwaInstall()
 
 // Shown instead of the app when Firebase env vars are missing, so a

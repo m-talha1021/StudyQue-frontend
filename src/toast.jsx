@@ -34,11 +34,8 @@ export function ToastHost() {
   const [confirmState, setConfirmState] = useState(null);
   const timerRef = useRef(null);
 
-  // ROUND 138: "Upgrade your Plan" inside a limit toast is a link to
-  // the Plans page. The toast lives outside App (main.jsx), so the
-  // click asks App to navigate via a window event instead of calling
-  // setAppView directly. The toast is dismissed so it does not linger
-  // over the Plans page.
+  // "Upgrade your Plan" inside a limit toast is a link to the Plans page. The toast lives
+  // outside App (main.
   const openPlansFromToast = () => {
     setToast(null);
     window.dispatchEvent(new CustomEvent("studyque:view-plans"));

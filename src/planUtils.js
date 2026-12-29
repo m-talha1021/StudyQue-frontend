@@ -7,12 +7,8 @@ export function getPlanId(planValue) {
   return planValue === "pro" ? "pro" : "free";
 }
 
-// --------------------------------------------------------
-// SAMPLE LECTURE (onboarding)
-// --------------------------------------------------------
-// A short general-knowledge lecture, embedded as text so a
-// new user can try Summary / Flashcards / Quiz instantly
-// without uploading anything.
+// SAMPLE LECTURE (onboarding) A short general-knowledge lecture, embedded as text so a new
+// user can try Summary / Flashcards / Quiz instantly without uploading anything.
 
 export const SAMPLE_LECTURE_TEXT = `Photosynthesis: How Plants Make Food from Sunlight
 
