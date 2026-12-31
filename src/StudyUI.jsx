@@ -178,7 +178,7 @@ export function ModePicker({mode,select}) {
     </div>
     <div className="sq-orbit-ring">
       {modes.map(([value,title,i],n)=>
-        <button type="button" key={value} onClick={()=>pick(value)} aria-pressed={value===mode}
+        <button type="button" key={value} onPointerDown={e=>{if(e.button===0)pick(value)}} onClick={()=>pick(value)} aria-pressed={value===mode}
           style={{left:orbitPos[n][0]+'%',top:orbitPos[n][1]+'%'}}>
           <TileIcon index={i} size={19}/><span>{title}</span>
           {value===mode&&<CircleCheck className="sq-selected" size={16}/>}
