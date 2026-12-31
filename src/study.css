@@ -894,3 +894,21 @@ html[data-theme] body #root>div.app.sq-work {display:block!important;padding:70p
   left:50%!important;top:50%!important;transform:translate(-50%,-50%)!important;
   align-items:center;justify-content:center;text-align:center;margin:0;z-index:3;pointer-events:none;
 }
+
+/* Study tools orbit: full-width centering wrapper (wide screens included). */
+#root .sq-actions-card .sq-orbit-wrap{
+  width:100%!important;max-width:100%;align-self:stretch!important;
+  display:flex!important;justify-content:center!important;align-items:center;
+  margin:0!important;padding:0;box-sizing:border-box;
+}
+#root .sq-actions-card .sq-orbit-wrap .sq-orbit-picker{
+  width:min(500px,100%)!important;flex:0 1 auto!important;
+  margin:0 auto -30px!important;align-self:center!important;justify-self:center;
+  left:auto!important;right:auto!important;transform:none!important;
+}
+@media(max-width:760px){
+  #root .sq-actions-card .sq-orbit-wrap .sq-orbit-picker{width:min(400px,100%)!important;margin-bottom:-22px!important}
+}
+@media(prefers-reduced-motion:reduce){
+  #root .sq-actions-card .sq-orbit-wrap .sq-orbit-picker{width:100%!important;margin-bottom:0!important}
+}

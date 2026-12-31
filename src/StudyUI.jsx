@@ -172,7 +172,7 @@ const orbitPos = [[50,10],[78.3,21.7],[90,50],[78.3,78.3],[50,90],[21.7,78.3],[1
 export function ModePicker({mode,select}) {
   const pick = value => select(value)
   const selected = modes.find(m=>m[0]===mode)
-  return <div className="sq-orbit-picker" role="group" aria-label="Study tools">
+  return <div className="sq-orbit-wrap"><div className="sq-orbit-picker" role="group" aria-label="Study tools">
     <div className="sq-orbit-center" aria-hidden="true">
       {selected
         ? <><TileIcon index={selected[2]} size={24}/><strong>{selected[1]}</strong><span>selected</span></>
@@ -186,7 +186,7 @@ export function ModePicker({mode,select}) {
           {value===mode&&<CircleCheck className="sq-selected" size={16}/>}
         </button>)}
     </div>
-  </div>
+  </div></div>
 }
 export function GenerateLabel({mode,busy,checking}) {
   const selected = modes.find(m=>m[0]===mode)
