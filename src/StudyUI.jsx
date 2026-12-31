@@ -150,7 +150,13 @@ export function Greeting({user,quote,stats,openProgress}) {
         <h1>Welcome back{user.displayName?', '+user.displayName.trim().split(/\s+/)[0]:''}!</h1>
         <p>{quote||'Add your notes, choose a tool and start studying.'}</p>
       </div>
-      <img src={buddy} alt="" loading="lazy" decoding="async"/>
+      <div className="sq-greet-visual" aria-hidden="true">
+        <img src={buddy} alt="" loading="lazy" decoding="async"/>
+        <div className="sq-greet-ring">
+          {[[1,'Summaries',3,32.9],[3,'Mind Maps',51.7,0],[4,'Flashcards',98,36.2],[5,'Quizzes',77.9,91.5],[8,'Planner',19.2,89.4]].map(([i,name,x,y])=>
+            <span key={i} className="sq-float sq-greet-badge" style={{left:x+'%',top:y+'%'}}><TileIcon index={i} size={13}/><span>{name}</span></span>)}
+        </div>
+      </div>
     </section>
     <button type="button" className="sq-stats" onClick={openProgress} aria-label="View detailed dashboard">
       {[[Files,'Materials',stats.totalMaterials,'purple'],[BookOpen,'Study sessions',stats.studySessions,'blue']].map(([Icon,label,value,color])=>
