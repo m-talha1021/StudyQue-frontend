@@ -92,6 +92,11 @@ function FirebaseSetupNeeded() {
 
 createRoot(document.getElementById('root')).render(
   <StrictMode>
+    <svg width="0" height="0" aria-hidden="true" style={{position:"absolute"}}>
+      <defs><filter id="sq-cutout" colorInterpolationFilters="sRGB">
+        <feComponentTransfer><feFuncA type="table" tableValues="0 0 0 0.05 0.6 1 1 1 1 1 1"/></feComponentTransfer>
+      </filter></defs>
+    </svg>
     <ErrorBoundary>
       {firebaseConfigError ? <FirebaseSetupNeeded /> : <App />}
       <ToastHost />

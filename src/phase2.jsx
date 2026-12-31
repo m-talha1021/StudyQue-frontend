@@ -63,7 +63,7 @@ export function SubPageShell({ title, subtitle, onBack, backLabel = "Go back", h
   return (
     <main className="sf2-page">
       <button type="button" className="sf2-back-button" onClick={onBack}>
-        ← {backLabel}
+        {backLabel}
       </button>
       <div className="sf2-page-head">
         <div>

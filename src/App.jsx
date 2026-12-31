@@ -9,7 +9,7 @@ import { getFirebase } from "./firebase";
 
 
 import { LOGO_PNG_DATA_URI } from "./logoPng.js";
-import { AGENT_ICON_DATA_URI } from "./agentIcon.js";
+
 import { mindmapToText } from "./mindmapText.js";
 import { detectAIText, aiDetectionReportAsText, remainingAIDetectorChecks, recordAIDetectorCheck, AI_DETECTOR_DAILY_LIMIT } from "./plagiarism.js";
 import { getPlanId, SAMPLE_LECTURE_TEXT } from "./planUtils.js";
@@ -25,6 +25,10 @@ import {
 
 import "./App.css";
 import "./Transcribing.css";
+import { WelcomeTop, Logo, StudyNav, Greeting, ModePicker, GenerateLabel, TileIcon } from "./StudyUI.jsx";
+import { Camera, UploadCloud, Type, FileUp, AudioLines, Cookie, FileText, BookOpen, X } from "lucide-react";
+import buddy from "./assets/studyBuddy.js";
+import "./study.css";
 
 // Code-split the first-load bundle.
 const MindMap = lazy(() => import("./MindMap.jsx"));
@@ -638,9 +642,7 @@ function RichFooter({ loggedIn, onTool, onPricing, onFeatures, onFeedback, onPri
           <button type="button" onClick={onGuide}>User Guide</button>
           <button type="button" onClick={onPricing}>Pricing</button>
           <button type="button" onClick={onFeatures}>Features</button>
-          {loggedIn && (
-            <button type="button" onClick={onFeedback}>Feedback</button>
-          )}
+          <button type="button" onClick={onFeedback}>Feedback</button>
           {loggedIn && (
             <button type="button" onClick={onHistory}>Content History</button>
           )}
@@ -664,10 +666,11 @@ function RichFooter({ loggedIn, onTool, onPricing, onFeatures, onFeedback, onPri
 function ExampleCard() {
   const [tab, setTab] = useState("Summary");
   const [flipped, setFlipped] = useState(false);
+  const [answer, setAnswer] = useState("");
   return (
-    <div className="lp-preview">
+    <div className="sq-preview">
       <div className="lp-window">
-        <div className="lp-file">📄 Example: Biology lecture</div>
+        <div className="lp-file"><FileText size={18}/> Sample biology lecture</div>
         <div className="lp-tabs">
           {["Summary", "Quiz", "Flashcards"].map((name) => (
             <button type="button" key={name} aria-pressed={tab === name} onClick={() => { setTab(name); setFlipped(false); }}>
@@ -687,9 +690,9 @@ function ExampleCard() {
           <div className="lp-question">
             <small>Quick check</small>
             <strong>Where does photosynthesis happen?</strong>
-            <span className="lp-right">Chloroplast ✓</span>
-            <span>Mitochondrion</span>
-            <span>Nucleus</span>
+            {["Chloroplast", "Mitochondrion", "Nucleus"].map(choice=>
+              <button key={choice} aria-pressed={answer===choice} onClick={()=>setAnswer(choice)}>{choice}</button>)}
+            {answer && <p role="status">{answer==="Chloroplast"?"Correct! Chloroplasts contain chlorophyll.":"Try again. Look for the organelle that contains chlorophyll."}</p>}
           </div>
         )}
         {tab === "Flashcards" && (
@@ -1147,7 +1150,7 @@ function appendPdfBodyLines(body, textContent) {
   }
 }
 
-function WelcomePage({ onLogin, onSignup, onPrivacy, onTerms, onFeedback, onPlans, onAbout, onGuide, theme, onToggleTheme }) {
+function WelcomePage({ preview, onLogin, onSignup, onPrivacy, onTerms, onFeedback, onPlans, onAbout, onGuide, theme, onToggleTheme }) {
   const [featureDetail, setFeatureDetail] = useState(null);
   // mobile-only install. The "Install.apk" button is rendered on phones only (never on
   // desktop), and hidden once the app is installed (standalone mode) or the install was
@@ -1210,161 +1213,26 @@ function WelcomePage({ onLogin, onSignup, onPrivacy, onTerms, onFeedback, onPlan
       setNewsletterError(error?.message || "Could not subscribe. Try again later.");
     }
   };
-  // Staggered reveal — IntersectionObserver adds. in-view as welcome sections/cards enter
-  // the viewport.
-  useEffect(() => {
-    if (
-      typeof window === "undefined" ||
-      !("IntersectionObserver" in window) ||
-      (window.matchMedia &&
-        window.matchMedia("(prefers-reduced-motion: reduce)").matches)
-    ) {
-      return undefined;
-    }
-    document.documentElement.classList.add("sf-reveal-on");
-    const root = document.querySelector(".lp");
-    if (!root) return undefined;
-    const els = root.querySelectorAll(
-      ".lp-copy, .lp-preview, .lp-section, .feature-grid > div, .lp-steps li"
-    );
-    const io = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            entry.target.classList.add("in-view");
-            io.unobserve(entry.target);
-          }
-        });
-      },
-      { threshold: 0.12, rootMargin: "0px 0px -8% 0px" }
-    );
-    els.forEach((el) => io.observe(el));
-    // Safety net: never leave content hidden if observation stalls.
-    const t = setTimeout(
-      () => els.forEach((el) => el.classList.add("in-view")),
-      5000
-    );
-    return () => {
-      io.disconnect();
-      clearTimeout(t);
-    };
-  }, []);
   return (
-    <div className="auth-shell">
-      <nav className="public-navbar">
-        <BrandMark />
-        <div className="public-nav-actions">
-          <button type="button" className="nav-link-button" onClick={onPlans}>
-            Pricing
-          </button>
-          <button
-            type="button"
-            className="nav-link-button"
-            onClick={() =>
-              document.getElementById("features")?.scrollIntoView({ behavior: "smooth" })
-            }
-          >
-            Features
-          </button>
-          <button type="button" className="nav-link-button" onClick={onLogin}>
-            Login
-          </button>
-          <button type="button" className="nav-signup-button" onClick={onSignup}>
-            Sign Up
-          </button>
-          <ThemeToggle theme={theme} onToggle={onToggleTheme} />
-        </div>
-      </nav>
-
-      <main className="lp">
-        <section className="lp-hero">
-          <div className="lp-badge">✦ StudyQue AI Learning</div>
-          <div className="lp-hero-grid">
-          <div className="lp-copy">
-            <h1>
-              Study smarter,<br />
-              <span>understand faster.</span>
-            </h1>
-            <p>
-              StudyQue turns your notes, documents and images into summaries,
-              explanations, quizzes, flashcards and an interactive study assistant.
-            </p>
-            <div className="lp-actions">
-              <button type="button" className="lp-primary" onClick={onSignup}>
-                Sign Up
-              </button>
-              <button type="button" className="lp-secondary" onClick={onLogin}>
-                I already have an account
-              </button>
-            {showInstallButton && (
-            <button type="button" className="download-apk" onClick={handleInstallClick}>
-              <svg
-                xmlns="http://w3.org"
-                viewBox="0 0 24 24"
-                height="24px"
-                width="24px"
-                fill="#ffffff"
-                stroke="#ffffff"
-                strokeWidth="1.2"
-              >
-                <path d="M12,16L7,11L8.4,9.55l2.6,2.6V4h2v8.15l2.6-2.6L17,11l-5,5ZM6,20q-0.82,0-1.41-0.59T4,18V15H6v3H18V15h2v3q0,0.82-0.59,1.41T18,20H6Z" />
-              </svg>
-              Install .apk
-            </button>
-            )}
+    <div className="auth-shell sq-public">
+      <WelcomeTop themeControl={<ThemeToggle theme={theme} onToggle={onToggleTheme} />}
+        onSignup={onSignup} onLogin={onLogin} onPlans={onPlans} preview={preview}
+        install={showInstallButton ? handleInstallClick : null}
+        details={FEATURE_DETAILS} choose={setFeatureDetail}/>
+      <main className="sq-lower">
+        <section className="sq-example" id="how">
+          <div className="sq-wrap sq-example-grid">
+            <div>
+              <h2>How it works</h2>
+              <ol className="sq-steps">
+                <li><b>Add your material</b><span>Upload a file, paste your notes or transcribe a lecture.</span></li>
+                <li><b>Pick a study tool</b><span>Start with a summary, then switch to a quiz or flashcards.</span></li>
+                <li><b>Review at your own pace</b><span>Save your results and revisit them in your history.</span></li>
+              </ol>
             </div>
-            <ul className="lp-points">
-              <li>English, Urdu and Arabic summaries</li>
-              <li>PDF, Word, slides and images</li>
-              <li>Lecture audio and video</li>
-            </ul>
-          </div>
-
-          <ExampleCard />
+            <ExampleCard/>
           </div>
         </section>
-
-        <section className="lp-section lp-how">
-          <h2>How it works</h2>
-          <ol className="lp-steps">
-            <li><b>Add your material</b><span>Paste text, upload a document or image, or transcribe a lecture.</span></li>
-            <li><b>Pick a study tool</b><span>Get a summary, explanation, quiz, flashcards or mind map.</span></li>
-            <li><b>Review and test yourself</b><span>Practise, ask questions and return to it from your history.</span></li>
-          </ol>
-        </section>
-
-        <section className="lp-section lp-features">
-          <h2>Everything you need to study</h2>
-          <p className="lp-sub">Select a card to see what it does.</p>
-          <div className="feature-grid" id="features">
-            {FEATURE_DETAILS.map((feature) => (
-              <div
-                key={feature.title}
-                role="button"
-                tabIndex={0}
-                aria-label={`${feature.title} — ${feature.tagline}`}
-                onClick={() => setFeatureDetail(feature)}
-                onKeyDown={(event) => {
-                  if (event.key === "Enter" || event.key === " ") {
-                    event.preventDefault();
-                    setFeatureDetail(feature);
-                  }
-                }}
-              >
-                <span>
-                  {feature.icon === "__agent__" ? (
-                    <img className="feature-agent-icon" src={AGENT_ICON_DATA_URI} alt="StudyQue" />
-                  ) : (
-                    feature.icon
-                  )}
-                </span>
-                <strong>{feature.title}</strong>
-                <small>{feature.tagline}</small>
-              </div>
-            ))}
-          </div>
-        </section>
-
         {/* testimonials — welcome page ONLY. */}
         <section className="lp-section lp-testimonials">
           <h2>What students say</h2>
@@ -1385,8 +1253,8 @@ function WelcomePage({ onLogin, onSignup, onPrivacy, onTerms, onFeedback, onPlan
           </div>
         </section>
 
-        <section className="lp-section lp-faq">
-          <h2>Questions and answers</h2>
+        <section id="faq" className="lp-section lp-faq">
+          <h2>Frequently asked questions</h2>
           {FAQ_ITEMS.map(([question, answer], index) => (
             <details key={question} open={openFaq === index}>
               <summary
@@ -1592,71 +1460,20 @@ function AuthPage({ mode, onModeChange, onSubmit, onForgotPassword, loading, err
 
   return (
     <div className="auth-shell">
-      <nav className="public-navbar">
-        <BrandMark />
-        <div className="public-nav-actions">
-          <ThemeToggle theme={theme} onToggle={onToggleTheme} />
-          <button
-            type="button"
-            className="nav-link-button"
-            onClick={() => onModeChange("welcome")}
-          >
-            Back
-          </button>
-        </div>
-      </nav>
-
-      <main className="auth-page">
-        {/* Desktop-only brand panel (two-column split, like the
-            reference): headline + feature card. Hidden on mobile,
-            where the centred card view stays as it is. */}
-        <aside className="auth-brand-panel">
-          <h2>
-            {isSignup
-              ? "Study smarter, understand faster."
-              : "Pick up right where you left off."}
-          </h2>
-          <p>
-            {isSignup
-              ? "Turn your lectures and notes into summaries, quizzes, flashcards and mind maps — revise faster instead of rewriting the same notes."
-              : "Sign in to pick up your summaries, quizzes, flashcards and study plans right where you left off."}
-          </p>
-          <div className="auth-brand-features">
-            <div className="auth-brand-feature">
-              <span className="auth-brand-feature-icon auth-brand-feature-icon--green" aria-hidden="true">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
-                  <path d="M20 6L9 17l-5-5" />
-                </svg>
-              </span>
-              <div>
-                <h3>Summaries, quizzes &amp; flashcards</h3>
-                <p>Turn any lecture or document into study material in about a minute.</p>
-              </div>
-            </div>
-            <div className="auth-brand-feature">
-              <span className="auth-brand-feature-icon auth-brand-feature-icon--blue" aria-hidden="true">
-                <svg viewBox="0 0 24 24" fill="currentColor">
-                  <path d="M12 2l1.8 5.7L19.5 9l-5.7 1.8L12 16.5l-1.8-5.7L4.5 9l5.7-1.3L12 2z" />
-                </svg>
-              </span>
-              <div>
-                <h3>Chat with your material</h3>
-                <p>Ask questions and get answers grounded in your own notes.</p>
-              </div>
-            </div>
-            <div className="auth-brand-feature">
-              <span className="auth-brand-feature-icon auth-brand-feature-icon--violet" aria-hidden="true">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                  <path d="M12 2l8 3v6c0 5-3.5 9.3-8 11-4.5-1.7-8-6-8-11V5l8-3z" />
-                  <path d="M9 12l2 2 4-4" />
-                </svg>
-              </span>
-              <div>
-                <h3>Your data stays yours</h3>
-                <p>Your notes and results are private to your account — never sold, never used to train models.</p>
-              </div>
-            </div>
+      <header className="sq-header">
+        <div className="sq-head-row sq-wrap">
+          <Logo home={()=>onModeChange("welcome")}/>
+          <div className="sq-access">
+            <ThemeToggle theme={theme} onToggle={onToggleTheme} />
+            <button onClick={()=>onModeChange("welcome")}>Back home</button>
           </div>
+        </div>
+      </header>
+      <main className="sq-auth">
+        <aside>
+          <img src={buddy} alt=""/>
+          <h2>{isSignup ? "Meet your study companion." : "Ready for another lesson?"}</h2>
+          <p>Keep your notes, quizzes and flashcards together. Pick up wherever you left off.</p>
         </aside>
         {otpStep ? (
           <OtpVerifyCard
@@ -1673,10 +1490,6 @@ function AuthPage({ mode, onModeChange, onSubmit, onForgotPassword, loading, err
           />
         ) : (
         <form className="auth-card" onSubmit={onSubmit}>
-          <button type="button" className="auth-back-button" onClick={() => onModeChange("welcome")}>
-            ← Back
-          </button>
-
           <h1>{isSignup ? "Create your account" : "Welcome back"}</h1>
           <p>
             {isSignup
@@ -1911,15 +1724,6 @@ function BackToTopButton() {
   return (
     <button type="button" className="back-to-top-button" aria-label="Back to top" onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}>
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M12 19V5"/><path d="m5 12 7-7 7 7"/></svg>
-    </button>
-  );
-}
-
-function FixedFeedbackButton({ onClick }) {
-  return (
-    <button type="button" className="fixed-feedback-button" onClick={onClick} aria-label="Feedback">
-      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 3h16a1 1 0 0 1 1 1v11a1 1 0 0 1-1 1H8l-5 4V4a1 1 0 0 1 1-1Zm2 2v11.2L7.2 15H19V5H6Z"/></svg>
-      Feedback
     </button>
   );
 }
@@ -2185,13 +1989,7 @@ function FeatureDetailModal({ feature, onClose }) {
       <section className="feature-modal" role="dialog" aria-modal="true" aria-labelledby="feature-modal-title">
         <button className="feature-modal-close" type="button" onClick={onClose} aria-label="Close feature details">×</button>
         <div className="feature-modal-head">
-          <span className="feature-modal-icon">
-            {feature.icon === "__agent__" ? (
-              <img className="feature-agent-icon" src={AGENT_ICON_DATA_URI} alt="StudyQue" />
-            ) : (
-              feature.icon
-            )}
-          </span>
+          <TileIcon index={FEATURE_DETAILS.indexOf(feature)}/>
           <div>
             <h2 id="feature-modal-title">{feature.title}</h2>
             <small>{feature.tagline}</small>
@@ -2283,7 +2081,7 @@ function CookieConsent({ onPrivacy }) {
       aria-label="Cookie consent"
     >
       <div className="cookie-consent-content">
-        <span className="cookie-consent-icon">🍪</span>
+        <Cookie size={24} aria-hidden="true"/>
 
         <p className="cookie-consent-text">
           We use cookies to improve your StudyQue experience.{" "}
@@ -2902,6 +2700,7 @@ function App() {
   // STUDY MATERIAL
   // ========================================================
 
+  const [deskTab,setDeskTab] = useState("upload");
   const [text, setText] = useState("");
   const [mode, setMode] = useState("summary");
   // Quiz question counts (defaults match the previous fixed quiz:
@@ -3895,7 +3694,8 @@ function App() {
     setOtpVerified(false);
     setAuthView(view);
     try {
-      window.history.pushState(null, "", view === "signup" ? "/signup" : "/login");
+      window.history.pushState(null, "", PAGE_PATHS[view] || "/");
+      window.scrollTo({top:0,behavior:"instant"});
     } catch { /* ignore */ }
   };
 
@@ -3927,6 +3727,8 @@ function App() {
   // user can try Summary / Flashcards / Quiz instantly.
   const loadSampleLecture = () => {
     dismissOnboarding();
+    setDeskTab("text");
+    setProcessedMaterialText("");
     setText(SAMPLE_LECTURE_TEXT);
     setFile(null);
     setFiles([]);
@@ -3971,14 +3773,17 @@ function App() {
     setAuthError("");
     setAuthSuccess("");
     setAuthView(page);
+    window.scrollTo({top:0,behavior:"instant"});
     try {
       window.history.pushState(null, "", PAGE_PATHS[page] || "/");
     } catch { /* ignore */ }
   };
 
   const handleLogout = async () => {
+    window.scrollTo({top:0,behavior:"instant"});
     const fb = await getFirebase();
     setMobileMenuOpen(false);
+    setDeskTab("upload");
     setShowDashboard(false);
     setDashboardHistoryType(null);
 
@@ -3989,6 +3794,7 @@ function App() {
     }
 
     setUser(null);
+    setProcessedMaterialText("");
     setAuthView("welcome");
     pinUrlToHome();
     // "Remember me": after logout the login form keeps the saved
@@ -4085,7 +3891,7 @@ function App() {
       setShowDashboard(true);
       setDashboardHistoryType("generated");
       requestAnimationFrame(() => {
-        document.getElementById("dashboard-section")?.scrollIntoView({
+        document.getElementById("dashboard-panel")?.scrollIntoView({
           behavior: "smooth",
           block: "start",
         });
@@ -6559,58 +6365,25 @@ function App() {
   // the welcome/public page immediately; if a session appears, the
   // app takes over.
   if (!user) {
-    if (authView === "privacy") {
+    const PublicView = {
+      privacy: PrivacyPolicyPage, terms: TermsOfServicePage, plans: PlansPage,
+      about: AboutPage, guide: GuidePage
+    }[authView];
+    if (PublicView) {
       return (
-        <div className="auth-shell">
+        <div className="auth-shell sq-subpage">
+          <header className="sq-header">
+            <div className="sq-wrap sq-head-row">
+              <Logo home={()=>openPublicPage("welcome")}/>
+              <div className="sq-access">
+                <ThemeToggle theme={theme} onToggle={toggleTheme}/>
+                <button onClick={()=>openAuth("login")}>Log in</button>
+                <button className="sq-btn primary" onClick={()=>openAuth("signup")}>Sign up free</button>
+              </div>
+            </div>
+          </header>
           <Suspense fallback={<LazyPageFallback />}>
-            <PrivacyPolicyPage onBack={() => openPublicPage("welcome")} />
-          </Suspense>
-          <CookieConsent onPrivacy={() => openPublicPage("privacy")} />
-        </div>
-      );
-    }
-
-    if (authView === "terms") {
-      return (
-        <div className="auth-shell">
-          <Suspense fallback={<LazyPageFallback />}>
-            <TermsOfServicePage onBack={() => openPublicPage("welcome")} />
-          </Suspense>
-          <CookieConsent onPrivacy={() => openPublicPage("privacy")} />
-        </div>
-      );
-    }
-
-    // Plans are viewable without signing in: a visitor simply sees the
-    // plans, with no "current plan" markers (currentPlan={null} hides
-    // the badge and the Free-card button). No user data is read here.
-    if (authView === "plans") {
-      return (
-        <div className="auth-shell">
-          <Suspense fallback={<LazyPageFallback />}>
-            <PlansPage currentPlan={null} onBack={() => openPublicPage("welcome")} backLabel="Back" />
-          </Suspense>
-          <CookieConsent onPrivacy={() => openPublicPage("privacy")} />
-        </div>
-      );
-    }
-
-    if (authView === "about") {
-      return (
-        <div className="auth-shell">
-          <Suspense fallback={<LazyPageFallback />}>
-            <AboutPage onBack={() => openPublicPage("welcome")} />
-          </Suspense>
-          <CookieConsent onPrivacy={() => openPublicPage("privacy")} />
-        </div>
-      );
-    }
-
-    if (authView === "guide") {
-      return (
-        <div className="auth-shell">
-          <Suspense fallback={<LazyPageFallback />}>
-            <GuidePage onBack={() => openPublicPage("welcome")} />
+            <PublicView currentPlan={null} backLabel="Back" onBack={() => openPublicPage("welcome")} />
           </Suspense>
           <CookieConsent onPrivacy={() => openPublicPage("privacy")} />
         </div>
@@ -6712,7 +6485,7 @@ function App() {
           theme={theme}
           onToggleTheme={toggleTheme}
         />
-        <FixedFeedbackButton onClick={() => setFeedbackOpen(true)} />
+
         {feedbackOpen && (
           <FeedbackModal user={user} onClose={() => setFeedbackOpen(false)} />
         )}
@@ -7009,7 +6782,7 @@ function App() {
     setShowDashboard(true);
     setDashboardHistoryType("generated");
     setTimeout(() => {
-      document.getElementById("dashboard-section")?.scrollIntoView({ behavior: "smooth", block: "start" });
+      document.getElementById("dashboard-panel")?.scrollIntoView({ behavior: "smooth", block: "start" });
     }, 150);
   };
   const handleFooterTool = (tool) => {
@@ -7034,23 +6807,15 @@ function App() {
       window.scrollTo({ top: 0 });
     };
     return (
-      <div className="app">
-        <header className="app-navbar">
-          <button
-            type="button"
-            className="brand-mark sf2-brand-button"
-            onClick={goBackToApp}
-            aria-label="StudyQue home"
-          >
-            <img src="/favicon.svg" alt="StudyQue logo" />
-            <span>StudyQue</span>
-          </button>
-          <div className="app-nav-user desktop-nav-user">
-            <span className="sf2-nav-plan">Plan: {getPlanId(userPlan) === "pro" ? "Pro" : "Free"}</span>
-            <ThemeToggle theme={theme} onToggle={toggleTheme} />
-            <button type="button" className="logout-button" onClick={handleLogout}>
-              Logout
-            </button>
+      <div className="app sq-subpage">
+        <header className="sq-header">
+          <div className="sq-head-row sq-wrap">
+            <Logo home={goBackToApp}/>
+            <div className="sq-access">
+              <b className="sq-plan">{getPlanId(userPlan)==="pro"?"Pro":"Free"} plan</b>
+              <ThemeToggle theme={theme} onToggle={toggleTheme} />
+              <button onClick={handleLogout}>Log out</button>
+            </div>
           </div>
         </header>
 
@@ -7098,7 +6863,7 @@ function App() {
         )}
 
         <CookieConsent onPrivacy={() => setAppView("privacy")} />
-        <FixedFeedbackButton onClick={() => setFeedbackOpen(true)} />
+
         {feedbackOpen && (
           <FeedbackModal user={user} onClose={() => setFeedbackOpen(false)} />
         )}
@@ -7123,223 +6888,15 @@ function App() {
   // ========================================================
 
   return (
-    <div className="app">
-
-      {/* LOGGED-IN NAVBAR Desktop: logo + navigation + account Mobile: logo + hamburger menu. */}
-
-      <header ref={appNavbarRef} className="app-navbar">
-        <a
-          className="brand-mark"
-          href="#heroclass"
-          onClick={() => setMobileMenuOpen(false)}
-          aria-label="StudyQue home"
-        >
-          <img src="/favicon.svg" alt="StudyQue logo" />
-          <span>StudyQue</span>
-        </a>
-
-        <nav
-          id="studyflow-mobile-navigation"
-          className={`app-nav-links ${mobileMenuOpen ? "mobile-open" : ""}`}
-          aria-label="Main navigation"
-        >
-          <button
-            type="button"
-            onClick={() => {
-              setMobileMenuOpen(false);
-              setShowDashboard(true);
-              setDashboardHistoryType(null);
-              requestAnimationFrame(() => {
-                document.getElementById("dashboard-section")?.scrollIntoView({
-                  behavior: "smooth",
-                  block: "start",
-                });
-              });
-            }}
-          >
-            Dashboard
-          </button>
-
-
-
-
-          <button
-            type="button"
-            onClick={() => {
-              setMode("summary");
-              setMobileMenuOpen(false);
-              document.getElementById("action-section")?.scrollIntoView({
-                behavior: "smooth",
-                block: "start",
-              });
-            }}
-          >
-            Features
-          </button>
-
-          <button
-            type="button"
-            onClick={() => {
-              setMobileMenuOpen(false);
-              setShowDashboard(true);
-              setDashboardHistoryType("generated");
-              requestAnimationFrame(() => {
-                document.getElementById("dashboard-section")?.scrollIntoView({
-                  behavior: "smooth",
-                  block: "start",
-                });
-              });
-            }}
-          >
-            Content History
-          </button>
-
-          <button
-            type="button"
-            onClick={() => {
-              setMobileMenuOpen(false);
-              setAppView("planner");
-              window.scrollTo({ top: 0 });
-            }}
-          >
-            Study Planner
-          </button>
-
-          <button
-            type="button"
-            onClick={() => {
-              setMobileMenuOpen(false);
-              setAppView("plans");
-              window.scrollTo({ top: 0 });
-            }}
-          >
-            Pricing
-          </button>
-          <button
-            type="button"
-            onClick={() => {
-              setMobileMenuOpen(false);
-              setGamesOpen(true);
-            }}
-          >
-            Fun Zone
-          </button>
-
-          <div
-            ref={convertersRef}
-            className="converters-nav-wrap"
-            onMouseLeave={() => setConvertersMenuOpen(false)}
-          >
-            <button
-              type="button"
-              aria-expanded={convertersMenuOpen}
-              aria-haspopup="true"
-              onClick={() => setConvertersMenuOpen((open) => !open)}
-            >
-              Convert ▼
-            </button>
-
-            {convertersMenuOpen && (
-              <div className="converters-dropdown">
-                {converterOptions.map((option) => (
-                  <button
-                    key={option.id}
-                    type="button"
-                    onClick={() => chooseConverter(option.id)}
-                  >
-                    {option.label}
-                  </button>
-                ))}
-              </div>
-            )}
-          </div>
-
-
-          <div className="mobile-account-block">
-            <span>
-              👤 {user.displayName || user.email || "Account"}
-            </span>
-            <button
-              type="button"
-              className="mobile-logout-button"
-              onClick={handleLogout}
-            >
-              Logout
-            </button>
-          </div>
-        </nav>
-
-        <div className="app-nav-user desktop-nav-user">
-
-          <ThemeToggle theme={theme} onToggle={toggleTheme} />
-
-          <button
-            type="button"
-            className="settings-gear-button"
-            onClick={() => {
-              setMobileMenuOpen(false);
-              setAppView("settings");
-              window.scrollTo({ top: 0 });
-            }}
-            aria-label="Settings"
-            title="Settings"
-          >
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-              <path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z" />
-              <circle cx="12" cy="12" r="3" />
-            </svg>
-          </button>
-
-          <button
-            type="button"
-            className="logout-button"
-            onClick={handleLogout}
-          >
-            Logout
-          </button>
-        </div>
-
-        <ThemeToggle
-          theme={theme}
-          onToggle={toggleTheme}
-          className="theme-toggle-button mobile-header-theme-toggle"
-        />
-
-        <button
-          type="button"
-          className="settings-gear-button mobile-header-settings-button"
-          onClick={() => {
-            setMobileMenuOpen(false);
-            setAppView("settings");
-            window.scrollTo({ top: 0 });
-          }}
-          aria-label="Settings"
-          title="Settings"
-        >
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-            <path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z" />
-            <circle cx="12" cy="12" r="3" />
-          </svg>
-        </button>
-
-        <button
-          type="button"
-          className="navbar-menu-button"
-          onClick={() => setMobileMenuOpen((previous) => !previous)}
-          aria-label={mobileMenuOpen ? "Close navigation menu" : "Open navigation menu"}
-          aria-expanded={mobileMenuOpen}
-          aria-controls="studyflow-mobile-navigation"
-        >
-          <span />
-          <span />
-          <span />
-        </button>
-      </header>
-
-
-      <FixedFeedbackButton onClick={() => setFeedbackOpen(true)} />
-
-
+    <div className="app sq-work">
+      <StudyNav navRef={appNavbarRef} open={mobileMenuOpen} setOpen={setMobileMenuOpen}
+        themeControl={<ThemeToggle theme={theme} onToggle={toggleTheme} />}
+        user={user} plan={getPlanId(userPlan)} panel={showDashboard} historyType={dashboardHistoryType}
+        setPanel={setShowDashboard} setHistory={setDashboardHistoryType}
+        view={page=>{setAppView(page);setMobileMenuOpen(false);window.scrollTo({top:0,behavior:"instant"})}}
+        logout={handleLogout} feedback={()=>setFeedbackOpen(true)} games={()=>setGamesOpen(true)}
+        convertRef={convertersRef} convertOpen={convertersMenuOpen} openConvert={setConvertersMenuOpen}
+        options={converterOptions} convert={chooseConverter} chat={toggleChat}/>
       {feedbackOpen && (
         <FeedbackModal user={user} onClose={() => setFeedbackOpen(false)} />
       )}
@@ -7369,34 +6926,11 @@ function App() {
 
       <section
         id="dashboard-section"
-        className="dashboard-section"
+        className="sq-dash"
       >
-        <div className="dashboard-welcome">
-          <h2>
-            {user?.displayName
-              ? `Welcome back, ${user.displayName}`
-              : "Welcome back"}
-          </h2>
-          {motivationalQuote && (
-            <p
-              className="dashboard-motivational-quote"
-              style={{
-                margin: "12px auto 0",
-                maxWidth: "850px",
-                color: "#c5d8ff",
-                fontSize: "17px",
-                fontWeight: 400,
-                fontStyle: "italic",
-                lineHeight: 1.7,
-                textAlign: "center",
-                opacity: 0.96,
-              }}
-            >
-              <em>“{motivationalQuote}”</em>
-            </p>
-          )}
-        </div>
-
+        <Greeting user={user} quote={motivationalQuote} stats={dashboardStats}
+          openProgress={()=>{setDashboardHistoryType(null);setShowDashboard(true);
+            requestAnimationFrame(()=>document.getElementById("dashboard-panel")?.scrollIntoView())}}/>
         {activeConverter && (
           <section id="converters-section" className="converter-page">
             <div className="converter-header">
@@ -7483,7 +7017,7 @@ function App() {
         )}
 
         {showDashboard && (
-          <div className="dashboard-panel" id="dashboard-section">
+          <div className="dashboard-panel" id="dashboard-panel">
             <div className="dashboard-heading">
               <div className="dashboard-heading-content">
 
@@ -7524,7 +7058,7 @@ function App() {
                   onClick={closeDashboardHistory}
                   aria-label="Close dashboard history"
                 >
-                  ✖
+                  <X size={17}/>
                 </button>
               </div>
             </div>
@@ -7835,61 +7369,25 @@ function App() {
         }
       </section >
 
-      <main className="container">
-
-
-        {/* =================================================
-            HERO
-        ================================================= */}
-
-        <section className="hero" id="heroclass">
-
-          <h1>
-            Study smarter,
-            <br />
-
-            <span className="spann">
-              Understand faster.
-            </span>
-          </h1>
-
-          <p>
-            Upload your study material or paste
-            your notes, then let AI help you learn.
-          </p>
-
-        </section>
-
-        {/* =================================================
-            MATERIAL INPUT
-        ================================================= */}
-
-        <section
-          className="input-card"
-          id="inputcard"
-        >
-
-          <div className="card-header">
-
-            <h2>
-              Study Material
-            </h2>
-
-            <p>
-              Paste your notes or upload a
-              document or image.
-            </p>
-
+      <main className="sq-main">
+        <div className="sq-composer">
+        <section className="sq-material" id="inputcard">
+          <div className="sq-cardhead">
+            <h2>Study material</h2>
+            {(!text && !files.length && !processing) &&
+              <button type="button" onClick={loadSampleLecture}><BookOpen size={16}/> Try sample</button>}
           </div>
-
-          {/* TEXTAREA */}
-
+          <div className="sq-tabs">
+            <button aria-pressed={deskTab==="upload"} disabled={!!text.trim()} onClick={()=>setDeskTab("upload")}><FileUp/>Upload files</button>
+            <button aria-pressed={deskTab==="text"} disabled={!!files.length || processing} onClick={()=>setDeskTab("text")}><Type/>Paste text</button>
+            <button onClick={goToFooterTranscribing}><AudioLines/>Audio</button>
+          </div>
+          {deskTab==="text" && <>
           <textarea
             value={text}
             onChange={(event) => {
-              setText(
-                event.target.value
-              );
+              setText(event.target.value);
+              setProcessedMaterialText("");
 
               setFile(null);
               setFiles([]);
@@ -7905,21 +7403,20 @@ function App() {
 
               stopSpeech();
             }}
-            placeholder="Paste your study material here..."
+            aria-label="Study notes" dir="auto" placeholder="Paste your lecture notes or textbook excerpt here…"
           />
 
-          {/* DIVIDER */}
-
-          <div className="divider">
-            <span>
-              OR
-            </span>
+          <div className="sq-count"><span>{text.trim()?text.trim().split(/\s+/).length:0} words</span>
+            {text.trim() && <button type="button" onClick={async()=>{
+              if (text!==SAMPLE_LECTURE_TEXT && !await showConfirm("Clear your pasted notes?",{confirmLabel:"Clear notes"})) return;
+              setText("");setProcessedMaterialText("");setMaterialReady(false);setResult("");setFlashcards([]);
+              setChatMessages([]);setChatQuestion("");stopSpeech();
+            }}>Clear text</button>}
           </div>
-
-          {/* UPLOAD */}
-
+          </>}
+          {deskTab==="upload" && <>
           <label
-            className={`upload-box${isDraggingFiles ? " upload-box-dragging" : ""}`}
+            className={`sq-upload${isDraggingFiles ? " dragging" : ""}`}
             onDragEnter={handleUploadDragOver}
             onDragOver={handleUploadDragOver}
             onDragLeave={handleUploadDragLeave}
@@ -7927,21 +7424,10 @@ function App() {
             aria-label="Upload documents or images. Drag and drop files here or click to browse."
           >
 
-            <span className="upload-icon">
-              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" height="40px" width="40px" fill="#4338ca"><path d="M11,19h2V14.83l1.6,1.6L16,15l-4-4L8,15l1.43,1.4L11,14.83V19ZM6,22q-0.82,0-1.41-0.59T4,20V4Q4,3.17 4.59,2.59T6,2h8l6,6V20q0,0.82-0.59,1.41T18,22H6ZM13,9V4H6V20H18V9H13ZM6,4V9V4V9V20V4Z" /></svg>
-            </span>
-
-            <strong>
-              {processing
-                ? "Analyzing selected files..."
-                : "Upload your documents or images"}
-            </strong>
-
-            <small>
-              Drag & drop or click to browse multiple PDF, DOCX, PPTX,
-              JPG, PNG, WEBP, HEIC or HEIF files
-            </small>
-
+            <span className="sq-cloud"><UploadCloud size={28}/></span>
+            <strong>{processing ? "Analyzing files…" : "Drop your files here"}</strong>
+            <span>or <b>browse files</b> on your device</span>
+            <small>PDF, DOCX, PPTX or images</small>
             <input
               type="file"
               multiple
@@ -7960,7 +7446,7 @@ function App() {
           <div className="camera-upload">
             <button
               type="button"
-              className="camera-button camera-button-large"
+              className="sq-camera"
               onClick={(event) => {
                 event.preventDefault();
                 event.stopPropagation();
@@ -7970,46 +7456,7 @@ function App() {
               title="Take a photo"
               aria-label="Take a photo"
             >
-              <span className="camera-icon-wrap">
-                <svg
-                  className="camera-svg"
-                  viewBox="0 0 100 100"
-                  xmlns="http://www.w3.org/2000/svg"
-                  aria-hidden="true"
-                >
-                  <path
-                    className="camera-corner"
-                    d="M12 30V12H30 M70 12H88V30 M88 70V88H70 M30 88H12V70"
-                  />
-
-                  <rect
-                    className="camera-body"
-                    x="25"
-                    y="32"
-                    width="50"
-                    height="40"
-                    rx="8"
-                  />
-
-                  <circle
-                    className="camera-lens"
-                    cx="50"
-                    cy="52"
-                    r="11"
-                  />
-
-                  <circle
-                    className="camera-dot"
-                    cx="65"
-                    cy="41"
-                    r="3"
-                  />
-                </svg>
-              </span>
-
-              <span className="camera-text">
-                Take Photo
-              </span>
+              <Camera size={19}/> Take photo
             </button>
 
             <input
@@ -8073,51 +7520,11 @@ function App() {
             </div>
           )}
 
+          {files.length>0 && <div className="sq-count">Remove your files to paste text.</div>}
+          </>}
         </section>
-
-
-
-        {/* =================================================
-            ACTION SECTION
-        ================================================= */}
-
-        <section className="action-section" id="action-section">
-
-          {/* HEADING + CHATBOT ICON */}
-
-          <div className="action-heading-row">
-
-            <h2>
-              What would you like to do?
-            </h2>
-
-            <button
-              type="button"
-              className={`chatbot-heading-button ${chatOpen
-                ? "chatbot-heading-active"
-                : ""
-                }`}
-              onClick={toggleChat}
-              aria-label={
-                chatOpen
-                  ? "Close AI chatbot"
-                  : "Open AI chatbot"
-              }
-              title={
-                chatOpen
-                  ? "Close AI chatbot"
-                  : "Ask StudyQue"
-              }
-            >
-
-              <span className="heading-robot-icon">
-                <img src={AGENT_ICON_DATA_URI} alt="StudyQue" />
-              </span>
-
-            </button>
-
-          </div>
-
+        <section className="sq-actions-card" id="action-section">
+          <div className="sq-cardhead"><h2>Study tools</h2></div>
           {/* Daily limit reached: warn here, where the user chooses what
               to do, instead of only under the Generate button below. */}
           {mode !== "ai-detector" && generationLocked && quota?.generation && (
@@ -8137,231 +7544,9 @@ function App() {
             </p>
           )}
 
-          {/* MODE BUTTONS */}
-
-          <div className="mode-buttons">
-
-            {/* SUMMARY */}
-
-            <button type="button"
-              className={
-                mode === "summary"
-                  ? "mode active"
-                  : "mode"
-              }
-              onClick={() =>
-                setMode("summary")
-              }
-            >
-
-              <span>
-                📝
-              </span>
-
-              <div>
-
-                <strong>
-                  Summary
-                </strong>
-
-                <small>
-                  Key points from your material
-                </small>
-
-              </div>
-
-            </button>
-
-            {/* EXPLAIN */}
-
-            <button type="button"
-              className={
-                mode === "explain"
-                  ? "mode active"
-                  : "mode"
-              }
-              onClick={() =>
-                setMode("explain")
-              }
-            >
-
-              <span>
-                💡
-              </span>
-
-              <div>
-
-                <strong>
-                  Explanation
-                </strong>
-
-                <small>
-                  Understand difficult concepts
-                </small>
-
-              </div>
-
-            </button>
-
-            {/* QUIZ */}
-
-            <button type="button"
-              className={
-                mode === "quiz"
-                  ? "mode active"
-                  : "mode"
-              }
-              onClick={() =>
-                setMode("quiz")
-              }
-            >
-
-              <span>
-                🧠
-              </span>
-
-              <div>
-
-                <strong>
-                  Quiz
-                </strong>
-
-                <small>
-                  Test your knowledge
-                </small>
-
-              </div>
-
-            </button>
-
-            {/* FLASHCARDS */}
-
-            <button type="button"
-              className={
-                mode === "flashcards"
-                  ? "mode active"
-                  : "mode"
-              }
-              onClick={() =>
-                setMode("flashcards")
-              }
-            >
-
-              <span>
-                📚
-              </span>
-
-              <div>
-
-                <strong>
-                  Flashcards
-                </strong>
-
-                <small>
-                  Review key concepts quickly
-                </small>
-
-              </div>
-
-            </button>
-
-            {/* TEST CONCEPTS */}
-
-            <button type="button"
-              className={
-                mode === "test"
-                  ? "mode active"
-                  : "mode"
-              }
-              onClick={() => setMode("test")}
-            >
-              <span>⏱️</span>
-              <div>
-                <strong>Test concepts</strong>
-                <small>MCQ's test from your material</small>
-              </div>
-            </button>
-
-            {/* MIND MAP */}
-
-            <button type="button"
-              className={
-                mode === "mindmap"
-                  ? "mode active"
-                  : "mode"
-              }
-              onClick={() => setMode("mindmap")}
-            >
-              <span>
-                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="25" height="25" aria-hidden="true">
-                  <g stroke="currentColor" strokeWidth="1.4" strokeLinecap="round">
-                    <line x1="12" y1="12" x2="5.4" y2="5.4" />
-                    <line x1="12" y1="12" x2="18.6" y2="5.4" />
-                    <line x1="12" y1="12" x2="5.4" y2="18.6" />
-                    <line x1="12" y1="12" x2="18.6" y2="18.6" />
-                  </g>
-                  <g fill="currentColor">
-                    <circle cx="12" cy="12" r="4" />
-                    <circle cx="5" cy="5" r="2.4" />
-                    <circle cx="19" cy="5" r="2.4" />
-                    <circle cx="5" cy="19" r="2.4" />
-                    <circle cx="19" cy="19" r="2.4" />
-                  </g>
-                </svg>
-              </span>
-              <div>
-                <strong>Mind Map</strong>
-                <small>See your lecture as a concept map</small>
-              </div>
-            </button>
-
-            {/* AI DETECTOR */}
-
-            <button type="button"
-              className={
-                mode === "ai-detector"
-                  ? "mode active"
-                  : "mode"
-              }
-              onClick={() => setMode("ai-detector")}
-            >
-              <span>
-                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="25" height="25" aria-hidden="true">
-                  <g fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
-                    <path d="M12 3l7 3v5c0 4.5-3 8.5-7 10-4-1.5-7-5.5-7-10V6l7-3z" />
-                    <path d="M9 12l2 2 4-4" />
-                  </g>
-                </svg>
-              </span>
-              <div>
-                <strong>Plagiarism Checker</strong>
-                <small>See the AI-written percentage of your text</small>
-              </div>
-            </button>
-
-            {/* ORAL TEST */}
-
-            <button type="button"
-              className={
-                mode === "oral"
-                  ? "mode active"
-                  : "mode"
-              }
-              onClick={() => setMode("oral")}
-            >
-              <span>🎙️</span>
-              <div>
-                <strong>Oral Test</strong>
-                <small>Answer questions by speaking</small>
-              </div>
-            </button>
-
-          </div>
-
-          {/* GENERATE */}
-
+          <ModePicker mode={mode} select={setMode}/>
           <button
-            className="generate-button"
+            className="sq-btn primary sq-generate"
             onClick={() => handleGenerate()}
             disabled={
               processing ||
@@ -8374,23 +7559,8 @@ function App() {
               (mode !== "ai-detector" && generationLocked)
             }
           >
-            {aiDetectionChecking
-              ? "⏳ Checking…"
-              : testLoading
-              ? "⏳ Generating..."
-              : generating || flashcardsLoading || mindmapLoading
-                ? "⏳ Generating..."
-                : mode === "ai-detector"
-                  ? "🔍 Check if AI-written"
-                  : mode === "flashcards"
-                  ? "✨ Generate Flashcards"
-                  : mode === "oral"
-                    ? "🎙️ Start Oral Test"
-                    : mode === "test"
-                      ? "✨ Generate Test"
-                      : mode === "mindmap"
-                        ? "✨ Generate Mind Map"
-                        : `✨ Generate ${mode}`}
+            <GenerateLabel mode={mode} checking={aiDetectionChecking}
+              busy={testLoading || generating || flashcardsLoading || mindmapLoading}/>
           </button>
 
           {/* The remaining-count line lives only under "What would you like to do?" above — not here. */}
@@ -8404,7 +7574,7 @@ function App() {
           )}
 
         </section>
-
+        </div>
 
         {/* =================================================
             GENERATED RESULT
@@ -8579,7 +7749,7 @@ function App() {
                   title="Close result"
                   aria-label="Close result"
                 >
-                  ✖
+                  <X size={17}/>
                 </button>
 
               </div>
@@ -8727,8 +7897,8 @@ function App() {
         <section className="transcription-section" id="transcribing-section">
           <div className="transcription-heading">
             <span className="transcription-kicker">AUDIO TO TEXT</span>
-            <h2>🎙️ Lecture Transcribing</h2>
-            <p>Upload audio/video/recording file & convert it into text.</p>
+            <h2>Lecture transcription</h2>
+            <p>Turn a recorded lecture into text you can review.</p>
           </div>
           <div
             className={`transcription-card${isDraggingTranscription ? " transcription-card-dragging" : ""}`}
@@ -9509,7 +8679,7 @@ function App() {
               </div>
 
               <div className="oral-question-box">
-                <span className="oral-ai-icon"><img src={AGENT_ICON_DATA_URI} alt="StudyQue" /></span>
+                <span className="oral-ai-icon"><img src={buddy} alt="StudyQue" /></span>
                 <p dir={oralExam.language === "arabic" || oralExam.language === "urdu" ? "rtl" : "ltr"}>{oralExam.question}</p>
               </div>
 
@@ -9549,7 +8719,7 @@ function App() {
               <div className="chatbot-popup-title">
 
                 <span className="popup-robot-icon">
-                  <img src={AGENT_ICON_DATA_URI} alt="StudyQue" />
+                  <img src={buddy} alt="StudyQue" />
                 </span>
 
                 <div>
@@ -9559,7 +8729,7 @@ function App() {
                   </strong>
 
                   <small>
-                    Ask from your material
+                    Ask about your material
                   </small>
 
                 </div>
@@ -9664,7 +8834,7 @@ function App() {
 
                       {message.role !== "user" && (
                         <div className="message-avatar">
-                          <img src={AGENT_ICON_DATA_URI} alt="StudyQue" />
+                          <img src={buddy} alt="StudyQue" />
                         </div>
                       )}
 
@@ -9685,7 +8855,7 @@ function App() {
                 <div className="chat-message assistant-message">
 
                   <div className="message-avatar">
-                    <img src={AGENT_ICON_DATA_URI} alt="StudyQue" />
+                    <img src={buddy} alt="StudyQue" />
                   </div>
 
                   <div className="message-content">
