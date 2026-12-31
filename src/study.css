@@ -784,18 +784,18 @@ html[data-theme] body #root>div.app.sq-work {display:block!important;padding:70p
 
 /* Study tools: revolving orbit selector, click an option to select it. */
 #root .sq-orbit-picker{
-  position:relative;width:min(440px,100%);aspect-ratio:1;align-self:center;margin:4px auto 2px;
+  position:relative;width:min(540px,100%);aspect-ratio:1;flex:none;align-self:center;margin:6px auto 4px;
 }
 #root .sq-orbit-picker:before{
   content:'';position:absolute;inset:10%;border-radius:50%;
-  border:1.5px dashed color-mix(in srgb,var(--brand) 34%,var(--edge));
+  border:2.5px dashed color-mix(in srgb,var(--brand) 58%,var(--edge));
 }
 #root .sq-orbit-center{
   position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);
   display:flex;flex-direction:column;align-items:center;gap:5px;text-align:center;
-  pointer-events:none;color:var(--ink);max-width:34%;
+  pointer-events:none;color:var(--ink);max-width:28%;z-index:1;
 }
-#root .sq-orbit-center .sq-icon{width:50px;height:50px;border-radius:16px}
+#root .sq-orbit-center .sq-icon{width:44px;height:44px;border-radius:14px}
 #root .sq-orbit-center strong{font-size:1.02rem;letter-spacing:-.02em;line-height:1.2}
 #root .sq-orbit-center span{font-size:.72rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--soft)}
 #root .sq-orbit-ring{
@@ -803,7 +803,7 @@ html[data-theme] body #root>div.app.sq-work {display:block!important;padding:70p
   animation:36s linear infinite sq-tools-spin;
 }
 #root .sq-orbit-ring button{
-  position:absolute;width:100px;min-height:66px;padding:8px 6px;
+  position:absolute;width:96px;min-height:64px;padding:8px 6px;
   display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;
   border:1px solid var(--edge);border-radius:17px;background:var(--paper);color:var(--ink);
   font-size:.82rem;font-weight:650;line-height:1.15;text-align:center;
@@ -828,11 +828,13 @@ html[data-theme] body #root>div.app.sq-work {display:block!important;padding:70p
 @keyframes sq-tools-spin{from{transform:rotate(0)}to{transform:rotate(360deg)}}
 @keyframes sq-tools-counter{from{transform:translate(-50%,-50%) rotate(0)}to{transform:translate(-50%,-50%) rotate(-360deg)}}
 @media(max-width:560px){
-  #root .sq-orbit-picker{width:min(340px,100%)}
-  #root .sq-orbit-ring button{width:84px;min-height:58px;font-size:.72rem;border-radius:15px;padding:6px 4px}
-  #root .sq-orbit-ring .sq-icon{width:29px;height:29px;border-radius:9px}
-  #root .sq-orbit-center .sq-icon{width:42px;height:42px}
-  #root .sq-orbit-center strong{font-size:.9rem}
+  #root .sq-orbit-picker{width:min(410px,100%)}
+  #root .sq-orbit-ring button{width:72px;min-height:54px;font-size:.66rem;border-radius:14px;padding:5px 3px;gap:3px}
+  #root .sq-orbit-ring .sq-icon{width:25px;height:25px;border-radius:8px}
+  #root .sq-orbit-center{max-width:26%}
+  #root .sq-orbit-center .sq-icon{width:36px;height:36px;border-radius:12px}
+  #root .sq-orbit-center strong{font-size:.82rem}
+  #root .sq-orbit-center span{font-size:.62rem}
 }
 @media(prefers-reduced-motion:reduce){
   #root .sq-orbit-picker{aspect-ratio:auto;width:100%}
