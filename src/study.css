@@ -973,3 +973,53 @@ html[data-theme] body #root>div.app.sq-work {display:block!important;padding:70p
   #root .sf2-delete-actions{flex-direction:column;align-items:stretch}
   #root .sf2-delete-actions .sf2-secondary-button{width:100%;min-height:48px;box-sizing:border-box}
 }
+
+/* Transcribing section: blue tinted card like the Study sessions stat card. */
+#root .sq-work .transcription-section{
+  --tone:#367ef4;position:relative;overflow:hidden;isolation:isolate;
+  border:1px solid color-mix(in srgb,var(--tone) 26%,var(--edge))!important;
+  background:linear-gradient(120deg,color-mix(in srgb,var(--tone) 14%,var(--paper)),color-mix(in srgb,var(--tone) 5%,var(--paper)) 62%,var(--paper))!important;
+  box-shadow:var(--shadow)!important;color:var(--ink)!important;
+}
+#root .sq-work .transcription-section:after{
+  content:'';position:absolute;z-index:-1;right:-44px;top:-58px;
+  width:170px;aspect-ratio:1;border-radius:50%;
+  background:color-mix(in srgb,var(--tone) 16%,transparent);
+}
+#root .sq-work .transcription-section:hover{border-color:color-mix(in srgb,var(--tone) 48%,var(--edge))!important}
+#root .sq-work .transcription-card{
+  background:color-mix(in srgb,var(--tone) 6%,var(--paper))!important;
+  border:1px solid color-mix(in srgb,var(--tone) 22%,var(--edge))!important;
+  box-shadow:none!important;color:var(--ink)!important;
+}
+#root .sq-work .transcription-kicker{color:var(--tone)}
+html[data-theme=dark] #root .sq-work .transcription-kicker{color:color-mix(in srgb,var(--tone) 55%,white)}
+#root .sq-work .transcription-heading p,#root .sq-work .transcription-formats{color:var(--soft)}
+#root .sq-work .transcription-choose-button{
+  background:color-mix(in srgb,var(--tone) 12%,var(--paper))!important;
+  border:1px solid color-mix(in srgb,var(--tone) 45%,var(--edge))!important;color:var(--ink)!important;
+}
+#root .sq-work .transcription-choose-button:hover{background:color-mix(in srgb,var(--tone) 20%,var(--paper))!important}
+#root .sq-work .transcription-submit-button{
+  background:linear-gradient(140deg,var(--tone),color-mix(in srgb,var(--tone) 68%,#3b1d8f))!important;
+  border:0!important;color:#fff!important;
+  box-shadow:0 8px 16px color-mix(in srgb,var(--tone) 32%,transparent)!important;
+}
+#root .sq-work .transcription-secondary-button{
+  background:color-mix(in srgb,var(--tone) 10%,var(--paper))!important;
+  border:1px solid color-mix(in srgb,var(--tone) 35%,var(--edge))!important;color:var(--ink)!important;
+}
+#root .sq-work .transcription-language-select select{
+  background:var(--paper)!important;color:var(--ink)!important;
+  border:1px solid color-mix(in srgb,var(--tone) 40%,var(--edge))!important;
+}
+#root .sq-work .transcription-selected-file{
+  background:color-mix(in srgb,var(--tone) 12%,var(--paper))!important;
+  border:1px solid color-mix(in srgb,var(--tone) 30%,var(--edge))!important;color:var(--ink)!important;
+}
+#root .sq-work .transcription-output{
+  background:color-mix(in srgb,var(--tone) 5%,var(--paper))!important;
+  border:1px solid color-mix(in srgb,var(--tone) 28%,var(--edge))!important;color:var(--ink)!important;
+}
+#root .sq-work .transcription-output:focus{border-color:var(--tone)!important;box-shadow:0 0 0 3px color-mix(in srgb,var(--tone) 22%,transparent)!important}
+#root .sq-work .transcription-spinner{border-color:color-mix(in srgb,var(--tone) 25%,transparent);border-top-color:var(--tone)}
