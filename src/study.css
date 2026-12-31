@@ -1063,3 +1063,65 @@ html[data-theme=dark] #root .sq-work .converter-label{color:color-mix(in srgb,va
   border:0!important;color:#fff!important;
   box-shadow:0 8px 16px color-mix(in srgb,var(--tone) 32%,transparent)!important;
 }
+
+/* Study Planner section: amber tinted card like the Study sessions stat card. */
+#root .sf-planner-section{
+  --tone:#b45309;position:relative;overflow:hidden;isolation:isolate;
+  border:1px solid color-mix(in srgb,var(--tone) 26%,var(--edge))!important;
+  border-radius:20px;padding:22px;
+  background:linear-gradient(120deg,color-mix(in srgb,var(--tone) 14%,var(--paper)),color-mix(in srgb,var(--tone) 5%,var(--paper)) 62%,var(--paper))!important;
+  box-shadow:var(--shadow)!important;color:var(--ink)!important;
+}
+#root .sf-planner-section:after{
+  content:'';position:absolute;z-index:-1;right:-44px;top:-58px;
+  width:170px;aspect-ratio:1;border-radius:50%;
+  background:color-mix(in srgb,var(--tone) 16%,transparent);
+}
+#root .sf-planner-section:hover{border-color:color-mix(in srgb,var(--tone) 48%,var(--edge))!important}
+#root .sf-planner-section :is(.sf-planner-form,.sf-planner-empty,.sf-planner-card,.sf-planner-day-row){
+  background:color-mix(in srgb,var(--tone) 6%,var(--paper))!important;
+  border:1px solid color-mix(in srgb,var(--tone) 22%,var(--edge))!important;
+  box-shadow:none!important;color:var(--ink)!important;
+}
+#root .sf-planner-section :is(.sf-planner-empty h2,.sf-planner-card-top h2,.sf-planner-detail-head h2,.sf-planner-field,.sf-planner-day-date){color:var(--ink)!important}
+#root .sf-planner-section :is(.sf-planner-empty p,.sf-planner-meta,.sf-planner-progress-text,.sf-planner-detail-meta,.sf-planner-field-hint,.sf-planner-day-minutes){color:var(--soft)!important}
+#root .sf-planner-section .sf-planner-empty-icon{stroke:var(--tone)}
+#root .sf-planner-section .sf-planner-field :is(input,textarea){
+  background:var(--paper)!important;color:var(--ink)!important;
+  border:1px solid color-mix(in srgb,var(--tone) 40%,var(--edge))!important;
+}
+#root .sf-planner-section .sf-planner-field :is(input,textarea):focus{
+  border-color:var(--tone)!important;
+  box-shadow:0 0 0 3px color-mix(in srgb,var(--tone) 22%,transparent)!important;
+}
+#root .sf-planner-section .sf-planner-weekday{
+  background:color-mix(in srgb,var(--tone) 8%,var(--paper))!important;
+  border:1px solid color-mix(in srgb,var(--tone) 35%,var(--edge))!important;color:var(--ink)!important;
+}
+#root .sf-planner-section .sf-planner-weekday-checked{
+  background:color-mix(in srgb,var(--tone) 18%,var(--paper))!important;
+  border-color:var(--tone)!important;color:var(--ink)!important;
+}
+#root .sf-planner-section :is(.sf-planner-weekday input,.sf-planner-day-row input[type="checkbox"]){accent-color:var(--tone)}
+#root .sf-planner-section .sf-planner-badge{background:linear-gradient(140deg,var(--tone),#7c2d12)!important;color:#fff!important}
+#root .sf-planner-section .sf-planner-badge-done{background:#16a34a!important}
+#root .sf-planner-section .sf-planner-progress{background:color-mix(in srgb,var(--tone) 16%,var(--edge))!important}
+#root .sf-planner-section .sf-planner-progress-fill{background:linear-gradient(90deg,var(--tone),#f59e0b)!important}
+#root .sf-planner-section .sf2-primary-button{
+  background:linear-gradient(140deg,var(--tone),#7c2d12)!important;
+  border:0!important;color:#fff!important;
+  box-shadow:0 8px 16px color-mix(in srgb,var(--tone) 32%,transparent)!important;
+}
+#root .sf-planner-section .sf2-secondary-button{
+  background:color-mix(in srgb,var(--tone) 10%,var(--paper))!important;
+  border:1px solid color-mix(in srgb,var(--tone) 35%,var(--edge))!important;color:var(--ink)!important;
+}
+#root .sf-planner-section .sf2-secondary-button:hover{background:color-mix(in srgb,var(--tone) 20%,var(--paper))!important}
+#root .sf-planner-section .sf-planner-delete-button{background:color-mix(in srgb,#dc2626 6%,var(--paper))!important}
+#root .sf-planner-section .sf-planner-day-topic{color:var(--ink)!important}
+#root .sf-planner-section .sf-planner-day-topic-revision{color:var(--tone)!important}
+html[data-theme=dark] #root .sf-planner-section .sf-planner-day-topic-revision{color:color-mix(in srgb,var(--tone) 55%,white)!important}
+#root .sf-planner-section .sf-planner-day-done :is(.sf-planner-day-topic,.sf-planner-day-date){color:var(--soft)!important}
+@media (max-width:700px){
+  #root .sf-planner-section{padding:16px;border-radius:16px}
+}

@@ -336,6 +336,7 @@ export function StudyPlannerPage({ user, onBack }) {
       subtitle="Your exam countdown, planned day by day. Schedules are built instantly."
       onBack={onBack}
     >
+      <div className="sf-planner-section">
       {openPlan ? (
         <PlanDetail
           plan={openPlan}
@@ -511,6 +512,7 @@ export function StudyPlannerPage({ user, onBack }) {
           )}
         </>
       )}
+      </div>
     </SubPageShell>
   );
 }
