@@ -607,3 +607,37 @@ html[data-theme] body #root>div.app.sq-work {display:block!important;padding:70p
   #root .sq-lower .lp-newsletter>p{max-width:620px}
   #root .sq-lower .lp-newsletter-form{margin-inline:auto;justify-content:center}
 }
+
+/* Hero tool badges revolve in an orbit around the study buddy.
+   Ring rotates one way, badges counter-rotate so text stays upright. */
+.sq-orbit{inset:auto;width:80%;aspect-ratio:1;left:50%;top:50%;transform:translate(-50%,-50%)}
+#root .sq-orbit-ring{
+  position:absolute;width:80%;aspect-ratio:1;left:50%;top:50%;
+  translate:-50% -50%;z-index:2;pointer-events:none;
+  animation:sq-orbit-spin 28s linear infinite;
+}
+#root .sq-orbit-ring .sq-float{
+  pointer-events:auto;white-space:nowrap;
+  transform:translate(-50%,-50%);
+  animation:sq-orbit-counter 28s linear infinite;
+}
+@keyframes sq-orbit-spin{to{rotate:360deg}}
+@keyframes sq-orbit-counter{
+  from{transform:translate(-50%,-50%) rotate(0deg)}
+  to{transform:translate(-50%,-50%) rotate(-360deg)}
+}
+.sq-visual:hover .sq-orbit-ring,.sq-visual:focus-within .sq-orbit-ring,
+.sq-visual:hover .sq-orbit-ring .sq-float,.sq-visual:focus-within .sq-orbit-ring .sq-float{
+  animation-play-state:paused;
+}
+@media(max-width:760px){
+  .sq-orbit{width:70%}
+  #root .sq-orbit-ring{width:70%}
+  #root .sq-orbit-ring .sq-float{font-size:.72rem;gap:5px;padding:6px 9px 6px 6px}
+  #root .sq-orbit-ring .sq-float .sq-icon{width:24px;height:24px;border-radius:7px}
+}
+@media(prefers-reduced-motion:reduce){
+  #root .sq-orbit-ring,#root .sq-orbit-ring .sq-float{animation:none}
+}
+.sq-orbit.inner{width:auto;aspect-ratio:auto}
+#root .sq-orbit-ring .sq-float:hover{transform:translate(-50%,-50%)}

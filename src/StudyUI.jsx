@@ -70,8 +70,10 @@ export function WelcomeTop({themeControl,onLogin,onSignup,onPlans,install,detail
         <div className="sq-visual">
           <div className="sq-orbit"/><div className="sq-orbit inner"/>
           <img src={buddy} alt="StudyQue’s robot reading a purple textbook" fetchPriority="high" loading="eager" decoding="async"/>
-          {[[1,'Summaries'],[4,'Flashcards'],[5,'Quizzes']].map(([i,name])=>
-            <button key={i} className={'sq-float float'+i} onClick={()=>choose(details[i])}><TileIcon index={i} size={19}/>{name}</button>)}
+          <div className="sq-orbit-ring">
+            {[[1,'Summaries',3,32.9],[3,'Mind Maps',51.7,0],[4,'Flashcards',98,36.2],[5,'Quizzes',77.9,91.5],[8,'Study Planner',19.2,89.4]].map(([i,name,x,y])=>
+              <button key={i} className="sq-float" style={{left:x+'%',top:y+'%'}} onClick={()=>choose(details[i])}><TileIcon index={i} size={19}/>{name}</button>)}
+          </div>
         </div>
       </div>
     </section>
