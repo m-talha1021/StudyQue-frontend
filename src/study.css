@@ -582,3 +582,20 @@ html[data-theme] body #root>div.app.sq-work {display:block!important;padding:70p
     flex:0 0 44px;width:44px;height:44px;min-width:44px;
   }
 }
+
+/* Floating chatbot icon (bottom-right, mobile + desktop, both themes).
+   The only launcher was in the sidebar, hidden on mobile. */
+#root .sq-chat-fab{
+  position:fixed;right:20px;bottom:calc(20px + env(safe-area-inset-bottom,0px));
+  z-index:950;width:56px;height:56px;border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  background:var(--grad);color:#fff;border:2px solid #ffffff66;
+  box-shadow:0 12px 28px #6048ee59;cursor:pointer;
+}
+#root .sq-chat-fab:hover{box-shadow:0 14px 32px #6048ee73}
+/* Keep go-to-top clear of the chatbot icon. */
+#root .go-up-button{bottom:calc(88px + env(safe-area-inset-bottom,0px))!important;right:23px!important}
+@media(max-width:600px){
+  #root .sq-chat-fab{right:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));width:54px;height:54px}
+  #root .go-up-button{right:19px!important;bottom:calc(82px + env(safe-area-inset-bottom,0px))!important}
+}

@@ -25,7 +25,7 @@ import {
 import "./App.css";
 import "./Transcribing.css";
 import { WelcomeTop, Logo, StudyNav, Greeting, ModePicker, GenerateLabel, TileIcon } from "./StudyUI.jsx";
-import { Camera, UploadCloud, Type, FileUp, Cookie, FileText, BookOpen, X } from "lucide-react";
+import { Camera, UploadCloud, Type, FileUp, Cookie, FileText, BookOpen, X, MessagesSquare } from "lucide-react";
 import buddy from "./assets/studyBuddy.js";
 import "./study.css";
 
@@ -8702,6 +8702,15 @@ function App() {
           </section>
         )
       }
+
+      {/* Floating chatbot icon: always visible bottom-right,
+          including mobile where the sidebar is hidden. */}
+      {!chatOpen && (
+        <button type="button" className="sq-chat-fab" onClick={toggleChat}
+          aria-label="Open chatbot" title="Ask StudyQue">
+          <MessagesSquare size={26} />
+        </button>
+      )}
 
       {/* ==================================================
           CHAT POPUP
