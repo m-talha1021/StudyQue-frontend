@@ -2701,7 +2701,7 @@ function App() {
 
   const [deskTab,setDeskTab] = useState("upload");
   const [text, setText] = useState("");
-  const [mode, setMode] = useState("summary");
+  const [mode, setMode] = useState(null);
   // Quiz question counts (defaults match the previous fixed quiz:
   // 10 MCQs, 5 short-answer questions). The picker opens when
   // Generate is pressed in Quiz mode.
@@ -5541,6 +5541,11 @@ function App() {
   // ========================================================
 
   const handleGenerate = async (quizCounts) => {
+    if (!mode) {
+      showToast("Please select a study tool first.");
+      return;
+    }
+
     // Only a real { mcqCount, shortCount } object counts as supplied counts.
     const counts =
       quizCounts &&
@@ -7548,6 +7553,7 @@ function App() {
             className="sq-btn primary sq-generate"
             onClick={() => handleGenerate()}
             disabled={
+              !mode ||
               processing ||
               generating ||
               flashcardsLoading ||

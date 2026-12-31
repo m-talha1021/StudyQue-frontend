@@ -171,10 +171,12 @@ export function Greeting({user,quote,stats,openProgress}) {
 const orbitPos = [[50,10],[78.3,21.7],[90,50],[78.3,78.3],[50,90],[21.7,78.3],[10,50],[21.7,21.7]]
 export function ModePicker({mode,select}) {
   const pick = value => select(value)
-  const [,selectedTitle,selectedIcon] = modes.find(m=>m[0]===mode)||modes[0]
+  const selected = modes.find(m=>m[0]===mode)
   return <div className="sq-orbit-picker" role="group" aria-label="Study tools">
     <div className="sq-orbit-center" aria-hidden="true">
-      <TileIcon index={selectedIcon} size={24}/><strong>{selectedTitle}</strong><span>selected</span>
+      {selected
+        ? <><TileIcon index={selected[2]} size={24}/><strong>{selected[1]}</strong><span>selected</span></>
+        : <><span className="sq-icon purple"><WandSparkles size={24} aria-hidden/></span><strong>Select a tool</strong></>}
     </div>
     <div className="sq-orbit-ring">
       {modes.map(([value,title,i],n)=>
@@ -187,6 +189,6 @@ export function ModePicker({mode,select}) {
   </div>
 }
 export function GenerateLabel({mode,busy,checking}) {
-  const [,title,,action] = modes.find(m=>m[0]===mode)||modes[0]
-  return <><WandSparkles size={19}/>{checking?'Checking…':busy?'Generating…':(action||title)}</>
+  const selected = modes.find(m=>m[0]===mode)
+  return <><WandSparkles size={19}/>{checking?'Checking…':busy?'Generating…':(selected?.[3]||selected?.[1]||'Generate')}</>
 }
