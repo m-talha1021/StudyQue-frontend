@@ -877,3 +877,16 @@ html[data-theme] body #root>div.app.sq-work {display:block!important;padding:70p
 @media(max-width:760px){
   #root .sq-actions-card .sq-orbit-picker{margin-bottom:-7px}
 }
+
+/* Study tools orbit: truly centered in card, Generate moved up under badges. */
+#root .sq-actions-card .sq-orbit-picker{
+  width:min(500px,100%);align-self:center;justify-self:center;
+  margin:0 auto -30px!important;
+}
+#root .sq-actions-card .sq-generate{align-self:center;margin:0 auto!important}
+@media(max-width:760px){
+  #root .sq-actions-card .sq-orbit-picker{width:min(400px,100%);margin-bottom:-22px!important}
+}
+@media(prefers-reduced-motion:reduce){
+  #root .sq-actions-card .sq-orbit-picker{width:100%;margin-bottom:0!important}
+}
