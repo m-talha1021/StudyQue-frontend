@@ -544,3 +544,9 @@ html[data-theme] body #root>div.app.sq-work {display:block!important;padding:70p
 @media(max-width:1050px){
   .sq-side{width:min(260px,84vw)}
 }
+
+/* Bordered hamburger button (mobile top bar + landing menu). */
+#root .sq-menu{
+  border:1px solid var(--edge)!important;border-radius:10px;
+  background:var(--paper)!important;color:var(--ink)!important;cursor:pointer
+}
