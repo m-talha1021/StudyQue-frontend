@@ -103,3 +103,10 @@ createRoot(document.getElementById('root')).render(
     </ErrorBoundary>
   </StrictMode>,
 )
+
+// Remove the boot overlay once React has painted the new UI.
+requestAnimationFrame(() => {
+  requestAnimationFrame(() => {
+    document.getElementById('boot-overlay')?.remove()
+  })
+})

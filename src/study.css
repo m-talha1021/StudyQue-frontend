@@ -523,3 +523,13 @@ html[data-theme] body #root>div.app.sq-work {display:block!important;padding:70p
   #root .sq-work .dashboard-stats-grid {grid-template-columns:1fr!important}
   #root .sq-work .dashboard-rank-card {grid-column:auto}
 }
+
+/* Mobile/tablet: sidebar is an overlay, so content must not keep the
+   desktop sidebar offset (later --side width rules overrode the reset). */
+@media(max-width:1050px){
+  :root{--side:0px}
+  html[data-theme] body #root>div.app.sq-work{padding-left:0!important}
+  .sq-top{inset:0 0 auto 0}
+  .sq-side{width:min(292px,86vw)}
+  #root .sq-greeting h1,#root .sq-greeting p{word-break:normal;overflow-wrap:break-word}
+}
