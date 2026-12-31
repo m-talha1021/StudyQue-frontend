@@ -599,3 +599,11 @@ html[data-theme] body #root>div.app.sq-work {display:block!important;padding:70p
   #root .sq-chat-fab{right:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));width:54px;height:54px}
   #root .go-up-button{right:19px!important;bottom:calc(82px + env(safe-area-inset-bottom,0px))!important}
 }
+
+/* Newsletter block centered on desktop (heading, subtext, form). */
+@media(min-width:761px){
+  #root .sq-lower .lp-newsletter{text-align:center}
+  #root .sq-lower .lp-newsletter :is(h2,p){margin-inline:auto;text-align:center}
+  #root .sq-lower .lp-newsletter>p{max-width:620px}
+  #root .sq-lower .lp-newsletter-form{margin-inline:auto;justify-content:center}
+}
