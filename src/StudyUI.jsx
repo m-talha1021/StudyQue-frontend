@@ -1,4 +1,4 @@
-import {useState} from 'react'
+import {useRef,useState} from 'react'
 import {
   GraduationCap, Play, CheckCircle2, Files, FileText, BookOpen, ListChecks,
   Mic, Network, Layers, Lightbulb, Brain, MessagesSquare, CalendarDays,
@@ -168,11 +168,28 @@ export function Greeting({user,quote,stats,openProgress}) {
     </button>
   </>
 }
+const orbitPos = [[50,10],[78.3,21.7],[90,50],[78.3,78.3],[50,90],[21.7,78.3],[10,50],[21.7,21.7]]
 export function ModePicker({mode,select}) {
-  return <div className="sq-modes">{modes.map(([value,title,i])=>
-    <button type="button" key={value} onClick={()=>select(value)} aria-pressed={value===mode}>
-      <TileIcon index={i} size={19}/>{title}{mode===value&&<CircleCheck className="sq-selected" size={16}/>}
-    </button>)}</div>
+  const [paused,setPaused] = useState(false)
+  const timer = useRef(null)
+  const pick = value => {
+    select(value); setPaused(true)
+    clearTimeout(timer.current); timer.current = setTimeout(()=>setPaused(false),4000)
+  }
+  const [,selectedTitle,selectedIcon] = modes.find(m=>m[0]===mode)||modes[0]
+  return <div className={'sq-orbit-picker'+(paused?' paused':'')} role="group" aria-label="Study tools">
+    <div className="sq-orbit-center" aria-hidden="true">
+      <TileIcon index={selectedIcon} size={24}/><strong>{selectedTitle}</strong><span>selected</span>
+    </div>
+    <div className="sq-orbit-ring">
+      {modes.map(([value,title,i],n)=>
+        <button type="button" key={value} onClick={()=>pick(value)} aria-pressed={value===mode}
+          style={{left:orbitPos[n][0]+'%',top:orbitPos[n][1]+'%'}}>
+          <TileIcon index={i} size={19}/><span>{title}</span>
+          {value===mode&&<CircleCheck className="sq-selected" size={16}/>}
+        </button>)}
+    </div>
+  </div>
 }
 export function GenerateLabel({mode,busy,checking}) {
   const [,title,,action] = modes.find(m=>m[0]===mode)||modes[0]
