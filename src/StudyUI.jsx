@@ -134,11 +134,13 @@ export function StudyNav({navRef,open,setOpen,themeControl,user,plan,panel,histo
         </div>
         {item(Gamepad2,'Fun Zone',games)}
       </div>
-      </div>
-      <div className="sq-side-group sq-bottom">
+      <div className="sq-side-group">
         {item(WalletCards,plan==='pro'?'Pro plan':'Free plan',()=>view('plans'))}
         {item(MessageSquareText,'Feedback',feedback)}
         {item(Settings,'Settings',()=>view('settings'))}
+      </div>
+      </div>
+      <div className="sq-side-group sq-bottom">
         {item(LogOut,'Log out',logout)}
       </div>
     </nav>
