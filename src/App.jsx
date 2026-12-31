@@ -2901,6 +2901,10 @@ function App() {
   useEffect(() => {
     let unsubscribe = null;
     let cancelled = false;
+    // Failsafe: never hold the boot splash forever if Firebase hangs.
+    const failsafe = setTimeout(() => {
+      if (!cancelled) setAuthChecked(true);
+    }, 5000);
     getFirebase()
       .then((fb) => {
         if (cancelled) return;
@@ -2927,6 +2931,7 @@ function App() {
 
     return () => {
       cancelled = true;
+      clearTimeout(failsafe);
       if (unsubscribe) unsubscribe();
     };
   }, []);
@@ -6366,9 +6371,9 @@ function App() {
     );
   }
 
-  // While Firebase resolves in the background, a public visitor sees
-  // the welcome/public page immediately; if a session appears, the
-  // app takes over.
+  // Public pages render immediately below. The welcome/app view waits
+  // for the first auth callback behind the boot splash, so a signed-in
+  // refresh goes splash -> workspace with no welcome flash.
   if (!user) {
     const PublicView = {
       privacy: PrivacyPolicyPage, terms: TermsOfServicePage, plans: PlansPage,
@@ -6391,6 +6396,16 @@ function App() {
             <PublicView currentPlan={null} backLabel="Back" onBack={() => openPublicPage("welcome")} />
           </Suspense>
           <CookieConsent onPrivacy={() => openPublicPage("privacy")} />
+        </div>
+      );
+    }
+
+    if (!authChecked && authView !== "login" && authView !== "signup") {
+      return (
+        <div className="boot-loading" role="status" aria-label="Loading StudyQue">
+          <img src="/favicon.svg" alt="" />
+          <span>StudyQue</span>
+          <span className="boot-loading-text">Loading...</span>
         </div>
       );
     }
