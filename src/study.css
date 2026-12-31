@@ -872,3 +872,12 @@ html[data-theme] body #root>div.app.sq-work {display:block!important;padding:70p
   #root .sf-progress-section{padding:14px 15px}
   #root .sf-progress-chart{min-height:92px;gap:5px}
 }
+
+/* Study tools orbit: centered in its card, tighter gap to Generate. */
+#root .sq-actions-card .sq-orbit-picker{
+  align-self:center;margin:0 auto -10px;box-sizing:border-box;
+}
+#root .sq-actions-card .sq-generate{align-self:center;margin-top:0}
+@media(max-width:760px){
+  #root .sq-actions-card .sq-orbit-picker{margin-bottom:-7px}
+}
