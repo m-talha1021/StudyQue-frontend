@@ -26,7 +26,7 @@ import {
 import "./App.css";
 import "./Transcribing.css";
 import { WelcomeTop, Logo, StudyNav, Greeting, ModePicker, GenerateLabel, TileIcon } from "./StudyUI.jsx";
-import { Camera, UploadCloud, Type, FileUp, AudioLines, Cookie, FileText, BookOpen, X } from "lucide-react";
+import { Camera, UploadCloud, Type, FileUp, Cookie, FileText, BookOpen, X } from "lucide-react";
 import buddy from "./assets/studyBuddy.js";
 import "./study.css";
 
@@ -1465,7 +1465,7 @@ function AuthPage({ mode, onModeChange, onSubmit, onForgotPassword, loading, err
           <Logo home={()=>onModeChange("welcome")}/>
           <div className="sq-access">
             <ThemeToggle theme={theme} onToggle={onToggleTheme} />
-            <button onClick={()=>onModeChange("welcome")}>Back home</button>
+            <button type="button" className="sq-outline-btn" onClick={()=>onModeChange("welcome")}>Back home</button>
           </div>
         </div>
       </header>
@@ -6814,7 +6814,7 @@ function App() {
             <div className="sq-access">
               <b className="sq-plan">{getPlanId(userPlan)==="pro"?"Pro":"Free"} plan</b>
               <ThemeToggle theme={theme} onToggle={toggleTheme} />
-              <button onClick={handleLogout}>Log out</button>
+              <button type="button" className="sq-outline-btn" onClick={handleLogout}>Log out</button>
             </div>
           </div>
         </header>
@@ -7380,7 +7380,6 @@ function App() {
           <div className="sq-tabs">
             <button aria-pressed={deskTab==="upload"} disabled={!!text.trim()} onClick={()=>setDeskTab("upload")}><FileUp/>Upload files</button>
             <button aria-pressed={deskTab==="text"} disabled={!!files.length || processing} onClick={()=>setDeskTab("text")}><Type/>Paste text</button>
-            <button onClick={goToFooterTranscribing}><AudioLines/>Audio</button>
           </div>
           {deskTab==="text" && <>
           <textarea
