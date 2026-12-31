@@ -58,7 +58,7 @@ export function WelcomeTop({themeControl,onLogin,onSignup,onPlans,install,detail
       <div className="sq-wrap sq-hero">
         <div className="sq-copy">
           <span className="sq-badge"><GraduationCap size={20}/> Your AI study companion</span>
-          <h1>Study smarter.<br/><span>Remember more.</span></h1>
+          <h1>Study smarter.<br/><span>Learn better.</span></h1>
           <p>Turn your notes, PDFs and lectures into clear summaries, flashcards and practice quizzes with StudyQue.</p>
           <div className="sq-actions">
             <button className="sq-btn primary" onClick={onSignup}>Get started for free</button>
