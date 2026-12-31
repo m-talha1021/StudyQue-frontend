@@ -168,7 +168,7 @@ export function Greeting({user,quote,stats,openProgress}) {
     </button>
   </>
 }
-const orbitPos = [[50,10],[78.3,21.7],[90,50],[78.3,78.3],[50,90],[21.7,78.3],[10,50],[21.7,21.7]]
+const orbitPos = [[50,13],[76.2,23.8],[87,50],[76.2,76.2],[50,87],[23.8,76.2],[13,50],[23.8,23.8]]
 export function ModePicker({mode,select}) {
   const pick = value => select(value)
   const selected = modes.find(m=>m[0]===mode)
