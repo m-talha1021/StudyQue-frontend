@@ -151,7 +151,7 @@ export function Greeting({user,quote,stats,openProgress}) {
       <img src={buddy} alt=""/>
     </section>
     <button type="button" className="sq-stats" onClick={openProgress} aria-label="View detailed dashboard">
-      {[[Files,'Materials',stats.totalMaterials,'purple'],[BookOpen,'Study sessions',stats.studySessions,'blue'],[Layers,'Flashcards',stats.flashcardsCreated,'mint'],[CircleCheck,'Quizzes taken',stats.completedQuizzes,'sun']].map(([Icon,label,value,color])=>
+      {[[Files,'Materials',stats.totalMaterials,'purple'],[BookOpen,'Study sessions',stats.studySessions,'blue']].map(([Icon,label,value,color])=>
         <span className="sq-metric" key={label}><span className={'sq-icon '+color}><Icon size={22}/></span><span><strong>{value}</strong>{label}</span></span>)}
     </button>
   </>
