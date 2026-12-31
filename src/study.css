@@ -954,3 +954,22 @@ html[data-theme] body #root>div.app.sq-work {display:block!important;padding:70p
 @media(prefers-reduced-motion:reduce){
   #root .sq-actions-card .sq-orbit-wrap .sq-orbit-picker{margin-bottom:0!important}
 }
+
+/* Settings page mobile: clean stacked layout, no squeezed rows/overflow. */
+@media(max-width:640px){
+  #root .sf2-page{padding:18px 14px 40px;box-sizing:border-box;overflow-x:hidden}
+  #root .sf2-page-head{flex-wrap:wrap;gap:10px}
+  #root .sf2-page-head h1{font-size:1.55rem}
+  #root .sf2-page-subtitle{margin-bottom:16px;font-size:.92rem}
+  #root .sf2-signout-button{margin-top:14px;min-height:44px}
+  #root .sf2-settings-section{padding:16px;margin-bottom:14px;box-sizing:border-box}
+  #root .sf2-settings-email{overflow-wrap:anywhere}
+  #root .sf2-settings-form{flex-direction:column;align-items:stretch;gap:10px}
+  #root .sf2-settings-form label,#root .sf2-delete-confirm label{min-width:0;width:100%;max-width:none;flex:none}
+  #root .sf2-settings-form input,#root .sf2-delete-confirm input{width:100%;box-sizing:border-box;font-size:16px;min-height:48px}
+  #root .sf2-settings-section :is(.sf2-primary-button,.sf2-danger-button){width:100%;min-height:48px;box-sizing:border-box}
+  #root .sf2-plan-row{flex-direction:column;align-items:stretch;gap:12px}
+  #root .sf2-plan-row .sf2-secondary-button{width:100%;min-height:48px;box-sizing:border-box}
+  #root .sf2-delete-actions{flex-direction:column;align-items:stretch}
+  #root .sf2-delete-actions .sf2-secondary-button{width:100%;min-height:48px;box-sizing:border-box}
+}
