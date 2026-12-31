@@ -4,7 +4,7 @@ import {
   Mic, Network, Layers, Lightbulb, Brain, MessagesSquare, CalendarDays,
   ScanText, Repeat2, Share2, History, Menu, X, ChevronDown, CircleCheck,
   LayoutGrid, ChartNoAxesCombined, Gamepad2, Settings, LogOut, PanelsTopLeft,
-  MessageSquareText, AudioLines, WalletCards, ChevronUp, Globe2, WandSparkles
+  MessageSquareText, AudioLines, WalletCards, ChevronUp, Globe2, WandSparkles, Download
 } from 'lucide-react'
 import buddy from './assets/studyBuddy.js'
 
@@ -63,9 +63,9 @@ export function WelcomeTop({themeControl,onLogin,onSignup,onPlans,install,detail
           <div className="sq-actions">
             <button className="sq-btn primary" onClick={onSignup}>Get started for free</button>
             <button className="sq-btn outline" onClick={preview || (()=>go('how'))}><Play size={17} fill="currentColor"/>{import.meta.env.MODE==='study-preview'?'Try dashboard':'Try a lesson'}</button>
+            {install && <button className="sq-btn outline sq-install-apk" onClick={install}><Download size={17}/>Install .Apk</button>}
           </div>
           <div className="sq-perks"><span><CheckCircle2/> No credit card required</span><span><Globe2/> English, Urdu &amp; Arabic</span></div>
-          {install && <button className="sq-install" onClick={install}>Install StudyQue</button>}
         </div>
         <div className="sq-visual">
           <div className="sq-orbit"/><div className="sq-orbit inner"/>
