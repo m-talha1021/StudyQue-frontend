@@ -178,7 +178,7 @@ export function ModePicker({mode,select}) {
         ? <><TileIcon index={selected[2]} size={24}/><strong>{selected[1]}</strong><span>selected</span></>
         : <><span className="sq-icon purple"><WandSparkles size={24} aria-hidden/></span><strong>Select a tool</strong></>}
     </div>
-    <div className="sq-orbit-ring">
+    <div className="sq-tools-ring">
       {modes.map(([value,title,i],n)=>
         <button type="button" key={value} onPointerDown={e=>{if(e.button===0)pick(value)}} onClick={()=>pick(value)} aria-pressed={value===mode}
           style={{left:orbitPos[n][0]+'%',top:orbitPos[n][1]+'%'}}>
