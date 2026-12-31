@@ -81,9 +81,9 @@ export function SubPageShell({ title, subtitle, onBack, backLabel = "Go back", h
 // LEGAL PAGES
 // --------------------------------------------------------
 
-function LegalPage({ title, updated, onBack, children }) {
+function LegalPage({ title, updated, onBack, pageClass = "", children }) {
   return (
-    <SubPageShell title={title} subtitle={`Last updated: ${updated}`} onBack={onBack}>
+    <SubPageShell title={title} subtitle={`Last updated: ${updated}`} onBack={onBack} pageClass={pageClass}>
       <article className="sf2-legal">{children}</article>
     </SubPageShell>
   );
@@ -91,7 +91,7 @@ function LegalPage({ title, updated, onBack, children }) {
 
 export function PrivacyPolicyPage({ onBack }) {
   return (
-    <LegalPage title="Privacy Policy" updated="26 November 2026" onBack={onBack}>
+    <LegalPage title="Privacy Policy" updated="26 November 2026" onBack={onBack} pageClass="sf-privacy-page">
       <p>
         StudyQue (“we”, “the website/app”) helps you turn your study material —
         notes, documents, images, and lecture recordings — into summaries,
@@ -188,7 +188,7 @@ export function PrivacyPolicyPage({ onBack }) {
 
 export function TermsOfServicePage({ onBack }) {
   return (
-    <LegalPage title="Terms of Service" updated="26 November 2026" onBack={onBack}>
+    <LegalPage title="Terms of Service" updated="26 November 2026" onBack={onBack} pageClass="sf-terms-page">
       <p>
         These Terms of Service (“Terms”) govern your use of StudyQue.
         By creating an account or using the website/app, you agree to these Terms.
