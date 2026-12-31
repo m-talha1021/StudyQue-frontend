@@ -778,3 +778,6 @@ html[data-theme] body #root>div.app.sq-work {display:block!important;padding:70p
 @media(max-width:380px){
   #root .sq-dash .sq-stats{grid-template-columns:1fr}
 }
+@media(max-width:760px){
+  #root .sq-dash .sq-metric:nth-child(odd){border:1px solid color-mix(in srgb,var(--tone) 26%,var(--edge))}
+}
