@@ -164,7 +164,7 @@ export function Greeting({user,quote,stats,openProgress}) {
     </section>
     <button type="button" className="sq-stats" onClick={openProgress} aria-label="View detailed dashboard">
       {[[Files,'Materials',stats.totalMaterials,'purple'],[BookOpen,'Study sessions',stats.studySessions,'blue']].map(([Icon,label,value,color])=>
-        <span className="sq-metric" key={label}><span className={'sq-icon '+color}><Icon size={22}/></span><span><strong>{value}</strong>{label}</span></span>)}
+        <span className={'sq-metric '+color} key={label}><span className={'sq-icon '+color}><Icon size={22}/></span><span><strong>{value}</strong>{label}</span></span>)}
     </button>
   </>
 }
