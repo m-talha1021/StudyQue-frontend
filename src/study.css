@@ -819,12 +819,6 @@ html[data-theme] body #root>div.app.sq-work {display:block!important;padding:70p
 }
 #root .sq-orbit-ring .sq-icon{width:34px;height:34px;border-radius:11px}
 #root .sq-orbit-ring .sq-selected{position:absolute;top:6px;right:6px;margin:0;color:var(--brand)}
-#root .sq-orbit-picker:hover .sq-orbit-ring,
-#root .sq-orbit-picker:hover .sq-orbit-ring button,
-#root .sq-orbit-picker:focus-within .sq-orbit-ring,
-#root .sq-orbit-picker:focus-within .sq-orbit-ring button,
-#root .sq-orbit-picker.paused .sq-orbit-ring,
-#root .sq-orbit-picker.paused .sq-orbit-ring button{animation-play-state:paused}
 @keyframes sq-tools-spin{from{transform:rotate(0)}to{transform:rotate(360deg)}}
 @keyframes sq-tools-counter{from{transform:translate(-50%,-50%) rotate(0)}to{transform:translate(-50%,-50%) rotate(-360deg)}}
 @media(max-width:560px){

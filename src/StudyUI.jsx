@@ -170,14 +170,9 @@ export function Greeting({user,quote,stats,openProgress}) {
 }
 const orbitPos = [[50,10],[78.3,21.7],[90,50],[78.3,78.3],[50,90],[21.7,78.3],[10,50],[21.7,21.7]]
 export function ModePicker({mode,select}) {
-  const [paused,setPaused] = useState(false)
-  const timer = useRef(null)
-  const pick = value => {
-    select(value); setPaused(true)
-    clearTimeout(timer.current); timer.current = setTimeout(()=>setPaused(false),4000)
-  }
+  const pick = value => select(value)
   const [,selectedTitle,selectedIcon] = modes.find(m=>m[0]===mode)||modes[0]
-  return <div className={'sq-orbit-picker'+(paused?' paused':'')} role="group" aria-label="Study tools">
+  return <div className="sq-orbit-picker" role="group" aria-label="Study tools">
     <div className="sq-orbit-center" aria-hidden="true">
       <TileIcon index={selectedIcon} size={24}/><strong>{selectedTitle}</strong><span>selected</span>
     </div>
