@@ -447,8 +447,8 @@ html[data-theme] body #root>div.app.sq-work {display:block!important;padding:70p
 
 /* UI tweaks: bordered header buttons, smaller auth/generate, wider sidebar,
    dashboard + uploaded materials matched to the redesign palette */
-:root {--side:264px}
-@media(max-width:1180px){:root{--side:240px}}
+:root {--side:300px}
+@media(max-width:1180px){:root{--side:268px}}
 #root .sq-access button.sq-outline-btn {
   border:1px solid var(--edge)!important;background:var(--paper)!important;color:var(--ink)!important;
   border-radius:11px;padding:9px 16px;min-height:42px;font-size:.92rem;font-weight:650;cursor:pointer;white-space:nowrap
@@ -506,7 +506,7 @@ html[data-theme] body #root>div.app.sq-work {display:block!important;padding:70p
 #root .games-panel-close {border:1px solid var(--edge)!important;background:var(--surface)!important;color:var(--soft)!important}
 #root .games-panel-close:hover {transform:none;background:var(--tint)!important;color:var(--accent)!important}
 #root .games-grid>* {background:var(--surface)!important;border:1px solid var(--edge)!important;color:var(--ink)!important;border-radius:16px}
-@media(max-width:1050px){.sq-side{width:min(272px,86vw)}}
+@media(max-width:1050px){.sq-side{width:min(292px,86vw)}}
 @media(max-width:760px){
   #root .sq-access button.sq-outline-btn {padding:8px 12px;min-height:38px;font-size:.85rem}
   #root .sq-auth .auth-card .auth-submit {width:100%!important;max-width:320px!important}
