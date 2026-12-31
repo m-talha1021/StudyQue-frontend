@@ -8081,10 +8081,10 @@ footer p {
 /* Convert and download button */
 
 .converter-submit-btn {
-    width: 300px;
-    margin-left: 230px; 
+    display: block;
+    width: min(300px, 100%);
     min-height: 58px;
-    margin-top: 24px;
+    margin: 24px auto 0;
     padding: 14px 20px;
     color: #ffffff;
     background: linear-gradient(135deg, #3479d3, #2457a5);
@@ -8121,7 +8121,8 @@ footer p {
       background-color: #1B49BF !important;
    }
 .converter-submit-btn{
- margin-left: 7px;  
+ margin-left: auto;
+ margin-right: auto;
 }
     .converter-header h2 {
         font-size: 22px;
