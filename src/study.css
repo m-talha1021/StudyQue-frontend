@@ -613,15 +613,24 @@ html[data-theme] body #root>div.app.sq-work {display:block!important;padding:70p
 .sq-orbit{inset:auto;width:80%;aspect-ratio:1;left:50%;top:50%;transform:translate(-50%,-50%)}
 #root .sq-orbit-ring{
   position:absolute;width:80%;aspect-ratio:1;left:50%;top:50%;
-  translate:-50% -50%;z-index:2;pointer-events:none;
-  animation:sq-orbit-spin 28s linear infinite;
+  z-index:2;pointer-events:none;
+  transform:translate(-50%,-50%) rotate(0deg);
+  will-change:transform;backface-visibility:hidden;
+  animation:sq-orbit-spin 32s linear infinite;
 }
 #root .sq-orbit-ring .sq-float{
   pointer-events:auto;white-space:nowrap;
   transform:translate(-50%,-50%);
-  animation:sq-orbit-counter 28s linear infinite;
+  /* No transition/backdrop blur on moving badges: both repaint every frame and stutter. */
+  transition:none!important;backdrop-filter:none;-webkit-backdrop-filter:none;
+  background:var(--paper);box-shadow:0 8px 20px -8px #38257c33;
+  will-change:transform;backface-visibility:hidden;
+  animation:sq-orbit-counter 32s linear infinite;
 }
-@keyframes sq-orbit-spin{to{rotate:360deg}}
+@keyframes sq-orbit-spin{
+  from{transform:translate(-50%,-50%) rotate(0deg)}
+  to{transform:translate(-50%,-50%) rotate(360deg)}
+}
 @keyframes sq-orbit-counter{
   from{transform:translate(-50%,-50%) rotate(0deg)}
   to{transform:translate(-50%,-50%) rotate(-360deg)}
