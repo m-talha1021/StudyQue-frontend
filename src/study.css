@@ -1179,8 +1179,8 @@ html[data-theme=dark] #root .sf-about-sec h2{border-left-color:color-mix(in srgb
   #root .sf-about-sec{padding:18px}
 }
 
-/* Privacy / Terms colored backgrounds (same treatment as About) */
-#root :is(.sf-privacy-page,.sf-terms-page){
+/* Privacy / Terms / Guide colored backgrounds (same treatment as About) */
+#root :is(.sf-privacy-page,.sf-terms-page,.sf-guide-page){
   position:relative;isolation:isolate;overflow:hidden;
   max-width:980px;margin:26px auto 52px;border-radius:28px;
   padding:36px clamp(20px,4.5vw,52px) 52px;
@@ -1193,42 +1193,48 @@ html[data-theme=dark] #root .sf-about-sec h2{border-left-color:color-mix(in srgb
 }
 #root .sf-privacy-page{--tone:#367ef4}
 #root .sf-terms-page{--tone:#0d9488}
-#root :is(.sf-privacy-page,.sf-terms-page):before{
+#root .sf-guide-page{--tone:#b45309}
+#root :is(.sf-privacy-page,.sf-terms-page,.sf-guide-page):before{
   content:'';position:absolute;z-index:-1;right:-70px;top:-90px;
   width:240px;aspect-ratio:1;border-radius:50%;
   background:color-mix(in srgb,var(--tone) 18%,transparent);
 }
-#root :is(.sf-privacy-page,.sf-terms-page):after{
+#root :is(.sf-privacy-page,.sf-terms-page,.sf-guide-page):after{
   content:'';position:absolute;z-index:-1;left:-80px;bottom:-110px;
   width:260px;aspect-ratio:1;border-radius:50%;
   background:color-mix(in srgb,var(--brand) 15%,transparent);
 }
-#root :is(.sf-privacy-page,.sf-terms-page) h1{
+#root :is(.sf-privacy-page,.sf-terms-page,.sf-guide-page) h1{
   background:var(--headgrad);background-clip:text;-webkit-background-clip:text;
   -webkit-text-fill-color:transparent;color:transparent!important;
 }
-#root :is(.sf-privacy-page,.sf-terms-page) .sf2-page-subtitle{color:var(--soft)!important;opacity:1}
-#root :is(.sf-privacy-page,.sf-terms-page) .sf2-back-button{
+#root :is(.sf-privacy-page,.sf-terms-page,.sf-guide-page) .sf2-page-subtitle{color:var(--soft)!important;opacity:1}
+#root :is(.sf-privacy-page,.sf-terms-page,.sf-guide-page) .sf2-back-button{
   background:color-mix(in srgb,var(--tone) 10%,var(--paper))!important;
   border:1px solid color-mix(in srgb,var(--tone) 35%,var(--edge))!important;
   color:var(--ink)!important;
 }
-#root :is(.sf-privacy-page,.sf-terms-page) .sf2-legal{
+#root :is(.sf-privacy-page,.sf-terms-page,.sf-guide-page) .sf2-legal{
   background:color-mix(in srgb,var(--paper) 74%,transparent)!important;
   border:1px solid color-mix(in srgb,var(--tone) 20%,var(--edge))!important;
   border-radius:22px;box-shadow:var(--shadow)!important;color:var(--soft);
 }
-#root :is(.sf-privacy-page,.sf-terms-page) .sf2-legal h2{
+#root :is(.sf-privacy-page,.sf-terms-page,.sf-guide-page) .sf2-legal h2{
   color:var(--ink)!important;border-left:4px solid var(--tone);padding-left:14px;
 }
-html[data-theme=dark] #root :is(.sf-privacy-page,.sf-terms-page) .sf2-legal h2{
+html[data-theme=dark] #root :is(.sf-privacy-page,.sf-terms-page,.sf-guide-page) .sf2-legal h2{
   border-left-color:color-mix(in srgb,var(--tone) 60%,white);
 }
-#root :is(.sf-privacy-page,.sf-terms-page) .sf2-legal>p:first-of-type{color:var(--ink)!important}
-#root :is(.sf-privacy-page,.sf-terms-page) .sf2-legal p strong{color:var(--tone)!important}
-html[data-theme=dark] #root :is(.sf-privacy-page,.sf-terms-page) .sf2-legal p strong{
+#root :is(.sf-privacy-page,.sf-terms-page,.sf-guide-page) .sf2-legal>p:first-of-type{color:var(--ink)!important}
+#root :is(.sf-privacy-page,.sf-terms-page,.sf-guide-page) .sf2-legal p strong{color:var(--tone)!important}
+html[data-theme=dark] #root :is(.sf-privacy-page,.sf-terms-page,.sf-guide-page) .sf2-legal p strong{
   color:color-mix(in srgb,var(--tone) 55%,white)!important;
 }
 @media (max-width:700px){
-  #root :is(.sf-privacy-page,.sf-terms-page){margin:16px 12px 40px;padding:24px 16px 36px;border-radius:22px}
+  #root :is(.sf-privacy-page,.sf-terms-page,.sf-guide-page){margin:16px 12px 40px;padding:24px 16px 36px;border-radius:22px}
+}
+
+#root .sf-guide-page .sf2-legal li strong{color:var(--tone)!important}
+html[data-theme=dark] #root .sf-guide-page .sf2-legal li strong{
+  color:color-mix(in srgb,var(--tone) 55%,white)!important;
 }

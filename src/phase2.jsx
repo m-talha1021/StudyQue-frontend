@@ -713,7 +713,7 @@ export function AboutPage({ onBack }) {
 
 export function GuidePage({ onBack }) {
   return (
-    <SubPageShell title="User Guide" subtitle="How to use StudyQue, step by step." onBack={onBack}>
+    <SubPageShell title="User Guide" subtitle="How to use StudyQue, step by step." onBack={onBack} pageClass="sf-guide-page">
       <article className="sf2-legal sf2-about">
         <p>
           StudyQue turns your lectures and notes into study material —
