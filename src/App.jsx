@@ -8,10 +8,9 @@ import {
 import { getFirebase } from "./firebase";
 
 
-import { LOGO_PNG_DATA_URI } from "./logoPng.js";
 
 import { mindmapToText } from "./mindmapText.js";
-import { detectAIText, aiDetectionReportAsText, remainingAIDetectorChecks, recordAIDetectorCheck, AI_DETECTOR_DAILY_LIMIT } from "./plagiarism.js";
+import { aiDetectionReportAsText, remainingAIDetectorChecks, recordAIDetectorCheck, AI_DETECTOR_DAILY_LIMIT } from "./detectorUsage.js";
 import { getPlanId, SAMPLE_LECTURE_TEXT } from "./planUtils.js";
 import { showToast, showConfirm } from "./toast.jsx";
 import {
@@ -1471,7 +1470,7 @@ function AuthPage({ mode, onModeChange, onSubmit, onForgotPassword, loading, err
       </header>
       <main className="sq-auth">
         <aside>
-          <img src={buddy} alt=""/>
+          <img src={buddy} alt="" loading="lazy" decoding="async"/>
           <h2>{isSignup ? "Meet your study companion." : "Ready for another lesson?"}</h2>
           <p>Keep your notes, quizzes and flashcards together. Pick up wherever you left off.</p>
         </aside>
@@ -4084,6 +4083,7 @@ function App() {
     try {
       // Local and synchronous — one tick so the "Checking…" state paints.
       await new Promise((resolve) => setTimeout(resolve, 50));
+      const { detectAIText } = await import("./plagiarism.js");
       const report = detectAIText(documentText);
       if (serverRemaining !== null) {
         setAiDetectionRemaining(serverRemaining);
@@ -4170,7 +4170,7 @@ function App() {
 
       // Embedded PNG data URI: html2canvas cannot render SVG <img>
       // elements reliably, so the SVG came out as a broken-image mark.
-      logo.src = LOGO_PNG_DATA_URI;
+      logo.src = (await import("./logoPng.js")).LOGO_PNG_DATA_URI;
       logo.alt = "StudyQue Logo";
 
       logo.style.cssText = `
@@ -5916,7 +5916,7 @@ function App() {
       const brandHeader = document.createElement("div");
       brandHeader.style.cssText = "display: flex; align-items: center; justify-content: center; gap: 12px; margin-bottom: 18px; width: 100%;";
       const logo = document.createElement("img");
-      logo.src = LOGO_PNG_DATA_URI;
+      logo.src = (await import("./logoPng.js")).LOGO_PNG_DATA_URI;
       logo.alt = "StudyQue Logo";
       logo.style.cssText = "width: 48px; height: 48px; object-fit: contain;";
       const heading = document.createElement("h1");
@@ -8678,7 +8678,7 @@ function App() {
               </div>
 
               <div className="oral-question-box">
-                <span className="oral-ai-icon"><img src={buddy} alt="StudyQue" /></span>
+                <span className="oral-ai-icon"><img src={buddy} alt="StudyQue" loading="lazy" decoding="async" /></span>
                 <p dir={oralExam.language === "arabic" || oralExam.language === "urdu" ? "rtl" : "ltr"}>{oralExam.question}</p>
               </div>
 
@@ -8718,7 +8718,7 @@ function App() {
               <div className="chatbot-popup-title">
 
                 <span className="popup-robot-icon">
-                  <img src={buddy} alt="StudyQue" />
+                  <img src={buddy} alt="StudyQue" loading="lazy" decoding="async" />
                 </span>
 
                 <div>
@@ -8833,7 +8833,7 @@ function App() {
 
                       {message.role !== "user" && (
                         <div className="message-avatar">
-                          <img src={buddy} alt="StudyQue" />
+                          <img src={buddy} alt="StudyQue" loading="lazy" decoding="async" />
                         </div>
                       )}
 
@@ -8854,7 +8854,7 @@ function App() {
                 <div className="chat-message assistant-message">
 
                   <div className="message-avatar">
-                    <img src={buddy} alt="StudyQue" />
+                    <img src={buddy} alt="StudyQue" loading="lazy" decoding="async" />
                   </div>
 
                   <div className="message-content">

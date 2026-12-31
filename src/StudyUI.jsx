@@ -69,7 +69,7 @@ export function WelcomeTop({themeControl,onLogin,onSignup,onPlans,install,detail
         </div>
         <div className="sq-visual">
           <div className="sq-orbit"/><div className="sq-orbit inner"/>
-          <img src={buddy} alt="StudyQue’s robot reading a purple textbook" fetchPriority="high"/>
+          <img src={buddy} alt="StudyQue’s robot reading a purple textbook" fetchPriority="high" loading="eager" decoding="async"/>
           {[[1,'Summaries'],[4,'Flashcards'],[5,'Quizzes']].map(([i,name])=>
             <button key={i} className={'sq-float float'+i} onClick={()=>choose(details[i])}><TileIcon index={i} size={19}/>{name}</button>)}
         </div>
@@ -148,7 +148,7 @@ export function Greeting({user,quote,stats,openProgress}) {
         <h1>Welcome back{user.displayName?', '+user.displayName.trim().split(/\s+/)[0]:''}!</h1>
         <p>{quote||'Add your notes, choose a tool and start studying.'}</p>
       </div>
-      <img src={buddy} alt=""/>
+      <img src={buddy} alt="" loading="lazy" decoding="async"/>
     </section>
     <button type="button" className="sq-stats" onClick={openProgress} aria-label="View detailed dashboard">
       {[[Files,'Materials',stats.totalMaterials,'purple'],[BookOpen,'Study sessions',stats.studySessions,'blue']].map(([Icon,label,value,color])=>

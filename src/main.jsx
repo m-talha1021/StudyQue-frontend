@@ -27,7 +27,13 @@ function initAnalytics() {
   }
 }
 
-initAnalytics()
+// Defer analytics until the browser is idle so it never competes
+// with first paint.
+if (typeof window !== 'undefined' && 'requestIdleCallback' in window) {
+  window.requestIdleCallback(() => initAnalytics(), { timeout: 4000 })
+} else if (typeof window !== 'undefined') {
+  window.addEventListener('load', () => setTimeout(initAnalytics, 1500), { once: true })
+}
 
 // Service worker + mobile-only install: setupPwaInstall registers the worker on mobile
 // only (so the app is installable there) and removes it on desktop (so Chrome stops.
