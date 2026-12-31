@@ -198,7 +198,7 @@ export function DashboardAnalytics({
                     style={{
                       height: `${Math.max(
                         bucket.count > 0 ? 8 : 3,
-                        Math.round((bucket.count / maxBucket) * 110)
+                        Math.round((bucket.count / maxBucket) * 78)
                       )}px`,
                     }}
                   />
