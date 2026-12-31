@@ -116,6 +116,7 @@ export function StudyNav({navRef,open,setOpen,themeControl,user,plan,panel,histo
     </div>
     <nav className={'sq-side'+(open?' opened':'')} id="sq-sidebar" aria-label="Study navigation">
       <Logo home={home}/>
+      <div className="sq-side-scroll">
       <div className="sq-side-group">
         <strong>Workspace</strong>
         {item(LayoutGrid,'Study desk',home,!panel)}
@@ -132,6 +133,7 @@ export function StudyNav({navRef,open,setOpen,themeControl,user,plan,panel,histo
           {convertOpen && <div className="sq-choices">{options.map(o=><button key={o.id} onClick={()=>convert(o.id)}>{o.label}</button>)}</div>}
         </div>
         {item(Gamepad2,'Fun Zone',games)}
+      </div>
       </div>
       <div className="sq-side-group sq-bottom">
         {item(WalletCards,plan==='pro'?'Pro plan':'Free plan',()=>view('plans'))}
