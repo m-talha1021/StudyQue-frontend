@@ -110,9 +110,9 @@ createRoot(document.getElementById('root')).render(
   </StrictMode>,
 )
 
-// Remove the boot overlay once React has painted the new UI.
-requestAnimationFrame(() => {
-  requestAnimationFrame(() => {
-    document.getElementById('boot-overlay')?.remove()
-  })
-})
+// The boot overlay is removed by App once auth resolves (single
+// splash, no flip). Only clear it here for the setup-error screen;
+// the inline 8s failsafe in index.html covers any other hang.
+if (firebaseConfigError) {
+  document.getElementById('boot-overlay')?.remove()
+}

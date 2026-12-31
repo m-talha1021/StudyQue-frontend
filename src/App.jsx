@@ -2539,12 +2539,25 @@ function App() {
   });
   useEffect(() => {
     document.documentElement.setAttribute("data-theme", theme);
+    document.documentElement.style.background = theme === "dark" ? "#101120" : "#fafaff";
+    document.documentElement.style.colorScheme = theme;
     try {
       localStorage.setItem("sf-theme", theme);
     } catch (e) {}
   }, [theme]);
   const toggleTheme = () =>
     setTheme((current) => (current === "dark" ? "light" : "dark"));
+  // Single splash: the HTML boot overlay stays until auth resolves
+  // (or immediately on public/auth pages), so refresh never shows
+  // two splash screens or a color flip between them.
+  useEffect(() => {
+    const immediate = ["privacy", "terms", "plans", "about", "guide", "login", "signup"].includes(authView);
+    if (!authChecked && !immediate) return;
+    const raf = requestAnimationFrame(() => {
+      document.getElementById("boot-overlay")?.remove();
+    });
+    return () => cancelAnimationFrame(raf);
+  }, [authChecked, authView]);
   // Plan from users/{uid}.plan; a missing field means "free".
   const [userPlan, setUserPlan] = useState("free");
   // Daily quota from GET /api/quota (null = not loaded yet).
