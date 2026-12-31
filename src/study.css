@@ -650,3 +650,7 @@ html[data-theme] body #root>div.app.sq-work {display:block!important;padding:70p
 }
 .sq-orbit.inner{width:auto;aspect-ratio:auto}
 #root .sq-orbit-ring .sq-float:hover{transform:translate(-50%,-50%)}
+/* Log in button: border appears on hover, no layout shift */
+#root .sq-login{padding:9px 16px;border:1px solid transparent;border-radius:11px;background:transparent;transition:border-color .18s ease,color .18s ease}
+#root .sq-login:hover{border-color:var(--accent)}
+#root .sq-login:focus-visible{border-color:var(--accent);outline:none}
