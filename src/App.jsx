@@ -25,7 +25,7 @@ import {
 import "./App.css";
 import "./Transcribing.css";
 import { WelcomeTop, Logo, StudyNav, Greeting, ModePicker, GenerateLabel, TileIcon } from "./StudyUI.jsx";
-import { Camera, UploadCloud, Type, FileUp, Cookie, FileText, BookOpen, X, MessagesSquare } from "lucide-react";
+import { Camera, UploadCloud, Type, FileUp, Cookie, FileText, BookOpen, X, MessagesSquare, Lock, Mail, ShieldCheck, ArrowRight, Check } from "lucide-react";
 import buddy from "./assets/studyBuddy.js";
 import "./study.css";
 
@@ -1335,11 +1335,21 @@ function WelcomePage({ preview, onLogin, onSignup, onPrivacy, onTerms, onFeedbac
 // step opens, so the boxes start empty and the first box is focused.
 function OtpVerifyCard({ email, error, info, verifying, verified, resending, resendIn, onVerify, onResend, onBack }) {
   const [digits, setDigits] = useState(["", "", "", "", "", ""]);
+  const [focused, setFocused] = useState(0);
+  const [shake, setShake] = useState(false);
   const boxRefs = useRef([]);
 
   useEffect(() => {
     boxRefs.current[0]?.focus();
   }, []);
+
+  // Shake the boxes once each time a new error arrives.
+  useEffect(() => {
+    if (!error) return undefined;
+    setShake(true);
+    const timer = setTimeout(() => setShake(false), 500);
+    return () => clearTimeout(timer);
+  }, [error]);
 
   const handleDigitChange = (index, value) => {
     const digit = value.replace(/\D/g, "").slice(-1);
@@ -1370,28 +1380,34 @@ function OtpVerifyCard({ email, error, info, verifying, verified, resending, res
   };
 
   const code = digits.join("");
+  const resendClock = `00:${String(resendIn).padStart(2, "0")}`;
 
   return (
-    <div className="auth-card">
+    <div className="auth-card sq-otp-card">
+      <span className="sq-otp-tile sq-otp-tile-mail" aria-hidden="true"><Mail size={17} /></span>
+      <span className="sq-otp-tile sq-otp-tile-shield" aria-hidden="true"><ShieldCheck size={17} /></span>
       <button type="button" className="auth-back-button" onClick={onBack}>
         ← Back
       </button>
 
-      <h1>Check your email</h1>
+      <span className="sq-otp-lock" aria-hidden="true">
+        {verified ? <Check size={26} /> : <Lock size={24} />}
+      </span>
+      <h1>Verify your OTP</h1>
       <p>
         Enter the 6-digit code we sent to <strong>{email}</strong>. It expires in 10 minutes. If you don't find it, check your spam folder.
       </p>
 
-      {error && <div className="auth-error" role="alert">{error}</div>}
+      {error && <div className="auth-error sq-otp-error" role="alert">{error}</div>}
 
-      <div className="otp-boxes" role="group" aria-label="6-digit verification code">
+      <div className={`otp-boxes${shake ? " sq-otp-shake" : ""}`} role="group" aria-label="6-digit verification code">
         {digits.map((digit, index) => (
           <input
             key={index}
             ref={(element) => {
               boxRefs.current[index] = element;
             }}
-            className="otp-box"
+            className={`otp-box${digit ? " is-filled" : ""}${focused === index && !verified ? " is-active" : ""}${error ? " is-error" : ""}${verified ? " is-success" : ""}`}
             type="text"
             inputMode="numeric"
             autoComplete="one-time-code"
@@ -1399,6 +1415,7 @@ function OtpVerifyCard({ email, error, info, verifying, verified, resending, res
             value={digit}
             disabled={verified}
             aria-label={`Digit ${index + 1}`}
+            onFocus={() => setFocused(index)}
             onChange={(event) => handleDigitChange(index, event.target.value)}
             onKeyDown={(event) => handleDigitKeyDown(index, event)}
             onPaste={handlePaste}
@@ -1408,15 +1425,16 @@ function OtpVerifyCard({ email, error, info, verifying, verified, resending, res
 
       <button
         type="button"
-        className="primary-auth-button auth-submit"
+        className="primary-auth-button auth-submit sq-otp-verify"
         disabled={verifying || verified || code.length !== 6}
         onClick={() => onVerify(code)}
       >
         {verifying ? "Verifying..." : verified ? "Verified" : "Verify"}
+        {!verified && <ArrowRight size={19} aria-hidden="true" />}
       </button>
 
       {info && (
-        <div className="auth-success" role="status" style={{ marginTop: "14px" }}>
+        <div className="auth-success sq-otp-info" role="status">
           {info}
         </div>
       )}
@@ -1424,17 +1442,18 @@ function OtpVerifyCard({ email, error, info, verifying, verified, resending, res
       {verified && (
         <button
           type="button"
-          className="primary-auth-button auth-submit"
+          className="primary-auth-button auth-submit sq-otp-verify"
           style={{ marginTop: "16px" }}
           onClick={onBack}
         >
           Login now
+          <ArrowRight size={19} aria-hidden="true" />
         </button>
       )}
 
       {!verified && (
-        <p className="auth-switch">
-          Didn&apos;t get the code?{" "}
+        <p className="auth-switch sq-otp-resend">
+          Didn&apos;t receive code?{" "}
           <button
             type="button"
             onClick={onResend}
@@ -1443,7 +1462,7 @@ function OtpVerifyCard({ email, error, info, verifying, verified, resending, res
             {resending
               ? "Sending..."
               : resendIn > 0
-                ? `Resend code in ${resendIn}s`
+                ? `Resend in ${resendClock}`
                 : "Resend code"}
           </button>
         </p>
