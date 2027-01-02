@@ -1327,3 +1327,42 @@ html[data-theme=dark] #root .sq-auth .auth-card.sq-otp-card input.otp-box.is-fil
   #root .sq-auth .auth-card.sq-otp-card,#root .sq-otp-lock,#root .sq-otp-tile,#root .sq-otp-shake{animation:none!important}
   #root .sq-auth .auth-card.sq-otp-card input.otp-box,#root .sq-auth .auth-card.sq-otp-card .sq-otp-verify{transition:none!important}
 }
+
+/* Aurora login/signup: borealis sky, glass card, keystroke pulses. */
+#root .sq-aurora-shell{position:relative;min-height:100dvh;overflow:hidden;background:#070b1e!important;color:#f4f6ff}
+#root .sq-aurora-scene{position:absolute;inset:0;overflow:hidden;background:linear-gradient(180deg,#05081a 0%,#0a1230 45%,#10203e 72%,#081226 100%)}
+#root .sq-aurora-stars{position:absolute;inset:0;background-image:radial-gradient(1.5px 1.5px at 12% 18%,#fff9,transparent),radial-gradient(1px 1px at 28% 9%,#fffc,transparent),radial-gradient(1.5px 1.5px at 46% 22%,#fff8,transparent),radial-gradient(1px 1px at 63% 12%,#fffb,transparent),radial-gradient(1.5px 1.5px at 78% 20%,#fff9,transparent),radial-gradient(1px 1px at 90% 8%,#fffc,transparent),radial-gradient(1px 1px at 36% 34%,#fff7,transparent),radial-gradient(1.5px 1.5px at 70% 38%,#fff6,transparent),radial-gradient(1px 1px at 5% 42%,#fff7,transparent),radial-gradient(1px 1px at 95% 45%,#fff6,transparent)}
+#root .sq-aurora-curtain{position:absolute;top:-18%;height:72%;width:65%;border-radius:50%;filter:blur(38px);mix-blend-mode:screen;opacity:.75;transition:opacity .8s,filter .8s;animation:sq-aurora-drift 11s ease-in-out infinite alternate}
+#root .sq-aurora-c1{left:-8%;background:linear-gradient(180deg,rgba(52,255,170,.75),rgba(45,212,191,.35) 55%,transparent);transform:skewX(-14deg)}
+#root .sq-aurora-c2{left:24%;background:linear-gradient(180deg,rgba(94,234,212,.65),rgba(96,165,250,.3) 55%,transparent);transform:skewX(-9deg);animation-delay:-4s}
+#root .sq-aurora-c3{right:-10%;background:linear-gradient(180deg,rgba(192,132,252,.7),rgba(129,140,248,.32) 55%,transparent);transform:skewX(-17deg);animation-delay:-7s}
+@keyframes sq-aurora-drift{from{translate:-3% 0;rotate:-2deg}to{translate:4% 2.5%;rotate:2.5deg}}
+#root .sq-aurora-shell.is-bright .sq-aurora-curtain{opacity:.95;filter:blur(30px) brightness(1.35)}
+#root .sq-aurora-shell.is-flood .sq-aurora-curtain{opacity:1;filter:blur(24px) brightness(1.9) saturate(1.4)}
+#root .sq-aurora-shell.is-storm .sq-aurora-curtain{opacity:.95;filter:blur(30px) hue-rotate(118deg) saturate(1.7) brightness(1.15)}
+#root .sq-aurora-pulse{position:absolute;bottom:26%;width:10px;height:10px;border-radius:50%;background:radial-gradient(circle,#fff,rgba(110,255,205,.85) 45%,transparent 72%);box-shadow:0 0 26px 10px rgba(80,255,190,.5);animation:sq-aurora-pulse 1.55s ease-out both;pointer-events:none}
+@keyframes sq-aurora-pulse{0%{transform:translateY(0) scale(.6);opacity:0}18%{opacity:1}100%{transform:translateY(-46vh) scale(1.9);opacity:0}}
+#root .sq-aurora-mountains{position:absolute;left:0;right:0;bottom:7%;width:100%;height:24%;pointer-events:none}
+#root .sq-aurora-water{position:absolute;left:0;right:0;bottom:0;height:9%;background:linear-gradient(180deg,rgba(45,212,191,.28),rgba(99,102,241,.18) 45%,rgba(4,8,24,.92));filter:blur(1px)}
+#root .sq-aurora-vignette{position:absolute;inset:0;box-shadow:inset 0 0 180px 40px rgba(2,4,16,.72);transition:box-shadow .35s;pointer-events:none}
+#root .sq-aurora-shell.is-storm .sq-aurora-vignette{box-shadow:inset 0 0 190px 70px rgba(220,38,38,.5)}
+#root .sq-aurora-shell .sq-header{position:relative;z-index:2;background:transparent!important;border-color:transparent!important}
+#root .sq-aurora-shell .sq-auth{position:relative;z-index:1}
+#root .sq-aurora-shell .sq-auth aside{background:none}
+#root .sq-aurora-shell .sq-auth aside h2{color:#fff!important;text-shadow:0 2px 24px rgba(52,255,170,.35)}
+#root .sq-aurora-shell .sq-auth aside p{color:#c9d4f5!important}
+#root .sq-aurora-shell .sq-auth .auth-card.sq-aurora-card{background:linear-gradient(160deg,rgba(255,255,255,.13),rgba(255,255,255,.05))!important;border:1px solid rgba(190,242,255,.32)!important;color:#f4f6ff!important;backdrop-filter:blur(18px) saturate(1.35);-webkit-backdrop-filter:blur(18px) saturate(1.35);box-shadow:0 24px 70px rgba(2,6,24,.55),0 0 44px rgba(52,255,170,.14),inset 0 1px 0 rgba(255,255,255,.28)!important;animation:sq-otp-in .6s cubic-bezier(.22,1,.36,1) both}
+#root .sq-aurora-shell .auth-card.sq-aurora-card :is(h1,label){color:#fff!important;-webkit-text-fill-color:#fff!important}
+#root .sq-aurora-shell .auth-card.sq-aurora-card>p{color:#c9d4f5!important}
+#root .sq-aurora-shell .auth-card.sq-aurora-card input:not([type=checkbox]){background:rgba(8,14,38,.55)!important;color:#fff!important;border:1px solid rgba(190,242,255,.3)!important}
+#root .sq-aurora-shell .auth-card.sq-aurora-card input::placeholder{color:#93a3cf!important}
+#root .sq-aurora-shell .auth-card.sq-aurora-card input:focus{border-color:#34ffaa!important;box-shadow:0 0 0 3px rgba(52,255,170,.28),0 0 20px rgba(52,255,170,.3)!important;outline:none}
+#root .sq-aurora-shell .auth-card.sq-aurora-card button:not(.primary-auth-button){color:#7ef0c9!important}
+#root .sq-aurora-shell .auth-card.sq-aurora-card .primary-auth-button{background:linear-gradient(100deg,#10b981,#06b6d4 55%,#8b5cf6)!important;color:#fff!important;box-shadow:0 10px 34px rgba(16,185,129,.42)!important}
+#root .sq-aurora-shell .auth-card.sq-aurora-card .auth-checkbox-row,#root .sq-aurora-shell .auth-card.sq-aurora-card .auth-consent-note,#root .sq-aurora-shell .auth-card.sq-aurora-card .auth-switch{color:#c9d4f5!important}
+#root .sq-aurora-shake{animation:sq-aurora-shake .5s ease-in-out!important}
+@keyframes sq-aurora-shake{0%,100%{transform:translateX(0)}18%{transform:translateX(-11px)}36%{transform:translateX(10px)}54%{transform:translateX(-7px)}72%{transform:translateX(6px)}88%{transform:translateX(-3px)}}
+@media (max-width:760px){#root .sq-aurora-curtain{width:95%;height:58%}#root .sq-aurora-mountains{height:17%}}
+@media (prefers-reduced-motion:reduce){#root .sq-aurora-curtain,#root .sq-aurora-pulse,#root .sq-aurora-shell .auth-card.sq-aurora-card{animation:none!important}#root .sq-aurora-pulse{display:none}}
+#root .sq-aurora-shell .sq-logo{color:#fff!important}
+#root .sq-aurora-shell .sq-outline-btn{background:rgba(255,255,255,.1)!important;color:#fff!important;border:1px solid rgba(190,242,255,.4)!important;backdrop-filter:blur(10px)}

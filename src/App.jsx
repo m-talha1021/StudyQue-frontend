@@ -1475,9 +1475,43 @@ function AuthPage({ mode, onModeChange, onSubmit, onForgotPassword, loading, err
   const isSignup = mode === "signup";
   const [showPassword, setShowPassword] = useState(false);
   const [showConfirmPassword, setShowConfirmPassword] = useState(false);
+  // Aurora sky: keystroke pulses, red storm on error, bright flood on success.
+  const [pulses, setPulses] = useState([]);
+  const [storm, setStorm] = useState(false);
+  const pulseAt = useRef(0);
+  const sendPulse = () => {
+    const now = Date.now();
+    if (now - pulseAt.current < 140) return;
+    pulseAt.current = now;
+    const id = now + Math.random();
+    setPulses((prev) => [...prev.slice(-7), { id, x: 18 + Math.random() * 64 }]);
+    setTimeout(() => setPulses((prev) => prev.filter((pulse) => pulse.id !== id)), 1600);
+  };
+  useEffect(() => {
+    if (!error) return;
+    setStorm(true);
+    const timer = setTimeout(() => setStorm(false), 1100);
+    return () => clearTimeout(timer);
+  }, [error]);
+  const auroraState = storm ? " is-storm" : successMessage || otpVerified ? " is-flood" : loading ? " is-bright" : "";
 
   return (
-    <div className="auth-shell">
+    <div className={`auth-shell sq-aurora-shell${auroraState}`}>
+      <div className="sq-aurora-scene" aria-hidden="true">
+        <span className="sq-aurora-stars" />
+        <span className="sq-aurora-curtain sq-aurora-c1" />
+        <span className="sq-aurora-curtain sq-aurora-c2" />
+        <span className="sq-aurora-curtain sq-aurora-c3" />
+        {pulses.map((pulse) => (
+          <span key={pulse.id} className="sq-aurora-pulse" style={{ left: `${pulse.x}%` }} />
+        ))}
+        <svg className="sq-aurora-mountains" viewBox="0 0 1440 220" preserveAspectRatio="none">
+          <path d="M0 220 L180 90 L320 160 L520 40 L700 150 L900 60 L1080 165 L1260 80 L1440 170 L1440 220 Z" fill="#0b1026" opacity=".88" />
+          <path d="M0 220 L240 140 L430 195 L660 110 L880 190 L1120 125 L1440 200 L1440 220 Z" fill="#060a1c" />
+        </svg>
+        <span className="sq-aurora-water" />
+        <span className="sq-aurora-vignette" />
+      </div>
       <header className="sq-header">
         <div className="sq-head-row sq-wrap">
           <Logo home={()=>onModeChange("welcome")}/>
@@ -1507,7 +1541,7 @@ function AuthPage({ mode, onModeChange, onSubmit, onForgotPassword, loading, err
             onBack={onOtpBack}
           />
         ) : (
-        <form className="auth-card" onSubmit={onSubmit}>
+        <form className={`auth-card sq-aurora-card${storm ? " sq-aurora-shake" : ""}`} onSubmit={onSubmit}>
           <h1>{isSignup ? "Create your account" : "Welcome back"}</h1>
           <p>
             {isSignup
@@ -1545,12 +1579,13 @@ function AuthPage({ mode, onModeChange, onSubmit, onForgotPassword, loading, err
               <input
                 type="text"
                 value={form.name}
-                onChange={(event) =>
+                onChange={(event) => {
+                  sendPulse();
                   setForm((previous) => ({
                     ...previous,
                     name: event.target.value,
-                  }))
-                }
+                  }));
+                }}
                 placeholder="Your full name"
                 autoComplete="name"
                 required
@@ -1563,12 +1598,13 @@ function AuthPage({ mode, onModeChange, onSubmit, onForgotPassword, loading, err
             <input
               type="email"
               value={form.email}
-              onChange={(event) =>
+              onChange={(event) => {
+                sendPulse();
                 setForm((previous) => ({
                   ...previous,
                   email: event.target.value,
-                }))
-              }
+                }));
+              }}
               placeholder="you@example.com"
               autoComplete="email"
               required
@@ -1581,12 +1617,13 @@ function AuthPage({ mode, onModeChange, onSubmit, onForgotPassword, loading, err
               <input
                 type={showPassword ? "text" : "password"}
                 value={form.password}
-                onChange={(event) =>
+                onChange={(event) => {
+                  sendPulse();
                   setForm((previous) => ({
                     ...previous,
                     password: event.target.value,
-                  }))
-                }
+                  }));
+                }}
                 placeholder="your password"
                 autoComplete={isSignup ? "new-password" : "current-password"}
                 required
@@ -1638,12 +1675,13 @@ function AuthPage({ mode, onModeChange, onSubmit, onForgotPassword, loading, err
               <input
                 type="password"
                 value={form.confirmPassword}
-                onChange={(event) =>
+                onChange={(event) => {
+                  sendPulse();
                   setForm((previous) => ({
                     ...previous,
                     confirmPassword: event.target.value,
-                  }))
-                }
+                  }));
+                }}
                 placeholder="Repeat your password"
                 autoComplete="new-password"
                 required
