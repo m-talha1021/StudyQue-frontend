@@ -1383,7 +1383,7 @@ function OtpVerifyCard({ email, error, info, verifying, verified, resending, res
   const resendClock = `00:${String(resendIn).padStart(2, "0")}`;
 
   return (
-    <div className="auth-card sq-otp-card">
+    <div className={`auth-card sq-otp-card${verified ? " sq-aurora-wipe" : ""}`}>
       <span className="sq-otp-tile sq-otp-tile-mail" aria-hidden="true"><Mail size={17} /></span>
       <span className="sq-otp-tile sq-otp-tile-shield" aria-hidden="true"><ShieldCheck size={17} /></span>
       <button type="button" className="auth-back-button" onClick={onBack}>
@@ -1471,7 +1471,7 @@ function OtpVerifyCard({ email, error, info, verifying, verified, resending, res
   );
 }
 
-function AuthPage({ mode, onModeChange, onSubmit, onForgotPassword, loading, error, successMessage, form, setForm, onPrivacy, onTerms, theme, onToggleTheme, rememberMe, setRememberMe, otpStep, otpEmail, otpError, otpInfo, otpVerifying, otpVerified, otpResending, otpResendIn, onVerifyOtp, onResendOtp, onOtpBack }) {
+function AuthPage({ mode, onModeChange, onSubmit, onForgotPassword, loading, error, successMessage, form, setForm, onPrivacy, onTerms, theme, onToggleTheme, rememberMe, setRememberMe, otpStep, otpEmail, otpError, otpInfo, otpVerifying, otpVerified, otpResending, otpResendIn, onVerifyOtp, onResendOtp, onOtpBack, auroraWipe }) {
   const isSignup = mode === "signup";
   const [showPassword, setShowPassword] = useState(false);
   const [showConfirmPassword, setShowConfirmPassword] = useState(false);
@@ -1493,7 +1493,7 @@ function AuthPage({ mode, onModeChange, onSubmit, onForgotPassword, loading, err
     const timer = setTimeout(() => setStorm(false), 1100);
     return () => clearTimeout(timer);
   }, [error]);
-  const auroraState = storm ? " is-storm" : successMessage || otpVerified ? " is-flood" : loading ? " is-bright" : "";
+  const auroraState = auroraWipe ? " is-flood is-wipe" : storm ? " is-storm" : successMessage || otpVerified ? " is-flood" : loading ? " is-bright" : "";
 
   return (
     <div className={`auth-shell sq-aurora-shell${auroraState}`}>
@@ -1511,6 +1511,7 @@ function AuthPage({ mode, onModeChange, onSubmit, onForgotPassword, loading, err
         </svg>
         <span className="sq-aurora-water" />
         <span className="sq-aurora-vignette" />
+        {auroraWipe && <span className="sq-aurora-sweep" />}
       </div>
       <header className="sq-header">
         <div className="sq-head-row sq-wrap">
@@ -1541,7 +1542,7 @@ function AuthPage({ mode, onModeChange, onSubmit, onForgotPassword, loading, err
             onBack={onOtpBack}
           />
         ) : (
-        <form className={`auth-card sq-aurora-card${storm ? " sq-aurora-shake" : ""}`} onSubmit={onSubmit}>
+        <form className={`auth-card sq-aurora-card${storm ? " sq-aurora-shake" : ""}${auroraWipe ? " sq-aurora-wipe" : ""}`} onSubmit={onSubmit}>
           <h1>{isSignup ? "Create your account" : "Welcome back"}</h1>
           <p>
             {isSignup
@@ -2658,6 +2659,17 @@ function App() {
   // so a second tap cannot overwrite the success message with an
   // error while the redirect to login is pending.
   const [otpVerified, setOtpVerified] = useState(false);
+  // Aurora flood wipe plays before entering the app on login success.
+  const [auroraWipe, setAuroraWipe] = useState(false);
+  const loginSubmitRef = useRef(false);
+  const wipeTimerRef = useRef(null);
+  const playAuroraWipe = (done) => {
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (reduced) { done(); return; }
+    setAuroraWipe(true);
+    clearTimeout(wipeTimerRef.current);
+    wipeTimerRef.current = setTimeout(() => { setAuroraWipe(false); done(); }, 1150);
+  };
 
   // Tick the OTP resend cooldown down once a second while it runs.
   useEffect(() => {
@@ -2983,6 +2995,7 @@ function App() {
           setAuthChecked(true);
 
           if (firebaseUser?.emailVerified) {
+            if (loginSubmitRef.current) return;
             const nextQuote = pickMotivationalQuote(previousQuoteRef.current);
             previousQuoteRef.current = nextQuote;
             setMotivationalQuote(nextQuote);
@@ -3532,6 +3545,15 @@ function App() {
     }
   };
 
+  useEffect(() => {
+    if (!otpVerified) return undefined;
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (reduced) return undefined;
+    const timer = setTimeout(() => { handleOtpBack(); }, 1600);
+    return () => clearTimeout(timer);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [otpVerified]);
+
   const handleOtpBack = async () => {
     const fb = await getFirebase();
     try {
@@ -3571,6 +3593,7 @@ function App() {
     }
 
     setAuthLoading(true);
+    if (!isSignup) loginSubmitRef.current = true;
 
     try {
       // Remember me (login only): local persistence keeps the user signed in across browser
@@ -3668,6 +3691,8 @@ function App() {
         }
 
         setUser(credential.user);
+        await new Promise((resolve) => playAuroraWipe(resolve));
+        loginSubmitRef.current = false;
         enterApp();
       }
 
@@ -3721,6 +3746,7 @@ function App() {
           setAuthError(error.message || "Authentication failed.");
       }
     } finally {
+      loginSubmitRef.current = false;
       setAuthLoading(false);
     }
   };
@@ -6553,6 +6579,7 @@ function App() {
           onVerifyOtp={handleVerifyOtp}
           onResendOtp={handleSendOtp}
           onOtpBack={handleOtpBack}
+          auroraWipe={auroraWipe}
           onPrivacy={() => openPublicPage("privacy")}
           onTerms={() => openPublicPage("terms")}
           theme={theme}
